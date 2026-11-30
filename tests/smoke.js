@@ -46,6 +46,12 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
   check('youtube link becomes a click-to-play video', media.yt === 'wee9U_bLc_4' && /youtube-nocookie\.com\/embed\/wee9U_bLc_4/.test(media.ifr), media);
   check('links in posts are clickable and open a new tab', media.a.includes('đây|_blank') && media.a.includes('https://nyaa.land/|_blank'), media.a);
   await p.evaluate(() => openBook(bookOf(POSTS[0]), POSTS[0].s)); await p.waitForTimeout(300);
+  await p.evaluate(() => { location.hash = '#nuoc'; }); await p.waitForTimeout(400); await p.evaluate(() => { location.hash = '#bai-cach-don-dung-luong-macbook'; }); await p.waitForTimeout(800);
+  const one = await p.evaluate(() => ({ y: B.year, n: document.querySelectorAll('#flow .bai').length, all: POSTS.length, at: currentPost() && currentPost().dataset.slug }));
+  check('a post link opens the one book with every post, at that post', one.y === 'tat-ca' && one.n === one.all && one.at === 'cach-don-dung-luong-macbook', one);
+  await p.evaluate(() => { location.hash = '#sach-nk-2022'; }); await p.waitForTimeout(1300);
+  check('old per-year diary link lands in the single diary', await p.evaluate(() => B.year === 'nhat-ky' && location.hash === '#sach-nhat-ky' && !BOOKS.some(k => k.startsWith('nk-'))));
+  await p.evaluate(() => { location.hash = '#bai-cach-don-dung-luong-macbook'; }); await p.waitForTimeout(800);
   check('reading log loads from read.js', await p.evaluate(() => READ.length > 0 && (buildBook('doc-sach'), !!document.getElementById('p-so-doc'))));
   await p.evaluate(() => openBook(bookOf(POSTS[0]), POSTS[0].s)); await p.waitForTimeout(300);
   const meta = await p.evaluate(() => ['description', 'og:title', 'og:image', 'twitter:card'].every(n => document.querySelector(`meta[name="${n}"],meta[property="${n}"]`)));
@@ -114,11 +120,12 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
     check('phone: pads still announce their post', home.labelled);
     check('phone: pads are scattered, not a column', home.xs >= 4, home);
 
-    await m.goto(`http://localhost:${PORT}/#sach-nk-2024`); await m.waitForTimeout(1200);
+    await m.goto(`http://localhost:${PORT}/#sach-nhat-ky`); await m.waitForTimeout(1200);
     const bk = await m.evaluate(() => ({ tilt: getComputedStyle(book).transform, pages: B.pages, corners: getComputedStyle(document.querySelector('#g-sau')).display, pager: getComputedStyle(document.querySelector('#so-trang')).display, back: !!document.querySelector('.ve') }));
     check('phone: book page is straight', /^matrix\(1, 0, 0, 1,/.test(bk.tilt), bk.tilt);
     check('phone: book turns pages (tap zones present)', bk.pages > 3 && bk.corners !== 'none', bk);
     check('phone: no page counter, no back link', bk.pager === 'none' && !bk.back, bk);
+    await m.evaluate(() => showPage(3)); await m.waitForTimeout(400);
     const box = await m.evaluate(() => { const r = document.querySelector('#book .trang').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
     await m.touchscreen.tap(box[0], box[1]); await m.waitForTimeout(350);
     check('phone: tapping the middle shows the reading bar', await m.evaluate(() => book.classList.contains('chrome') && getComputedStyle(document.querySelector('.thanh.duoi-sach')).visibility === 'visible'));
@@ -190,7 +197,7 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
        { slug:'cach-don-dung-luong-macbook', tieu_de:'macbook (đã sửa)', ngay:'2026-02-20', muc:'notes', doan:['sửa rồi'], cau_noi_bat:null, anh:null, anh_mo_ta:null }]
     : [{ ten:'Sách A', tac_gia:'Ai đó', dang_doc:true, nam:null, diem:null, doc_lai:false }, { ten:'Sách B', tac_gia:'', dang_doc:false, nam:2026, diem:4.5, doc_lai:true }]);
   const sb = await p.evaluate(() => ({ n: POSTS.length, t: POSTS.map(x => x.t), read: READ.map(b => b.t + (b.st || '') + (b.y || '') + (b.r || '') + (b.lai || '')), books: BOOKS }));
-  check('posts come from Supabase when it answers', sb.n === 2 && sb.t.includes('macbook (đã sửa)') && sb.books.includes('nk-2026'), sb);
+  check('posts come from Supabase when it answers', sb.n === 2 && sb.t.includes('macbook (đã sửa)') && sb.books.includes('nhat-ky'), sb);
   check('reading log comes from Supabase', JSON.stringify(sb.read) === JSON.stringify(['Sách Adoc', 'Sách B20264.51']), sb.read);
   await p.evaluate(() => { location.hash = '#bai-bai-moi'; }); await p.waitForTimeout(600);
   check('a new post from Supabase opens by its link, text escaped', await p.evaluate(() => { const a = document.getElementById('p-bai-moi'); return !!a && /đoạn một <b>x<\/b>/.test(a.textContent) && !a.querySelector('p b') && !!a.querySelector('mark.hl'); }));

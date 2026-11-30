@@ -53,6 +53,7 @@ Trang chạy tại https://ptmd2003.github.io/duyen/. Đẩy lên nhánh `main` 
 - Lời đề từ của một cuốn: thêm `de:"..."` vào cuốn đó trong `SKIN`.
 
 ## Nhật ký cập nhật
+- 2026-11-30: Bấm vào một bông hoa trên mặt hồ giờ mở một cuốn sách chung có tất cả bài viết ("Những gì mình đã viết"), mới nhất trước, mục lục chia theo năm, mở ngay tới bài vừa bấm. Các cuốn trên kệ vẫn giữ như cũ để chia theo chủ đề. Bốn cuốn nhật ký theo năm cũng được gom lại thành một cuốn "Diary" duy nhất; link cũ kiểu `#sach-nk-2023` vẫn mở được.
 - 2026-11-30: Con mèo, cây treo, nến và cốc bút trên kệ sách được vẽ lại cho giống tranh vẽ tay: nét mực hơi run, màu loang như màu nước. Mèo giờ là mèo tam thể đang ngủ, có râu, chân xếp gọn, đuôi quấn quanh người; nến có nhãn hoa ép; cốc bút thêm cây cọ và nhành oải hương.
 - 2026-11-30: Bỏ tấm vé giấy "GIỮ LẠI" chen giữa bài (không mang ý nghĩa gì). Bài dài giờ chỉ còn ảnh của bài (nếu có) hoặc một nhành lá nhỏ.
 - 2026-11-30: Bên trong trang quản trị giờ là cuốn sổ đang mở: ba thẻ Mailbox / Writing / Bookshelf (thẻ Mailbox có số lời nhắn đang chờ). Lời nhắn là tấm bưu thiếp có dấu mộc, trả lời là tờ giấy note tím. Danh sách bài như mục lục chia theo năm; chỗ viết có dòng kẻ, đếm chữ, công tắc để nháp, nút Lưu luôn nằm dưới. Sổ đọc là chồng gáy sách có sao chấm điểm, sách đang đọc có ruy băng. Nút "Lock" gập sổ lại.

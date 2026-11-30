@@ -115,6 +115,9 @@ I. Embeds and links lost in the WordPress import ✅
 - [X] Admin login redesigned: pond background with drifting lily pads, cloth notebook cover with clasp + ribbon, show-password toggle, Caps Lock hint, shake on wrong password, cover swings open on success
 - [X] Admin inside redesigned as the open notebook: index tabs (Mailbox / Writing / Bookshelf, waiting count badge), dot-grid page with binder holes; notes as postcards with stamps; posts as a year-grouped table of contents; editor with ruled lines, word count, draft switch, sticky save bar; reading log as a stack of book spines with stars. "Lock" closes the notebook
 - [X] Bookshelf decor redrawn as little hand-drawn illustrations: wobbly ink outlines + grainy watercolor fills (shared SVG filters `tv-net` / `tv-mau` in `TV_DEFS`). Calico cat with tucked paws, whiskers and wrapped tail; candle jar with pressed-flower label; pen cup with brush + lavender; pothos leaves with outlines and veins
+- [X] One book for everything: a flower on the pond (and any `#bai-<slug>` link) opens "Những gì mình đã viết" (`tat-ca`), every post newest first, contents grouped by year, starting at that post. Shelf books stay as categories
+- [X] The four yearly diaries merged into one "Diary" book (`nhat-ky`), contents grouped by year; old `#sach-nk-YYYY` links redirect
+- [ ] Phone: on a contents page, a tap in the middle lands on a post link instead of opening the reading bar (more noticeable now that contents run long)
 - [X] Replies (`tra_loi`) show under approved public notes on the book page
 - [X] `supabase.sql` re-runnable from top to bottom (the two first policies now `drop … if exists`)
 - [X] Revoke direct API calls to the spam trigger function; `thich()` only for anon (from the Supabase security advisor)

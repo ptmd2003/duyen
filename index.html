@@ -178,6 +178,9 @@ mark.hl.on{background-size:100% 100%}
 .muc button{display:flex;align-items:baseline;gap:10px;width:100%;min-height:40px;padding:4px 0;border:0;background:none;text-align:left;cursor:pointer;font-family:var(--f-display);font-size:1.06em;line-height:1.2;color:#26301F}
 .muc button small{flex:none;font-family:var(--f-ui);font-size:11px;letter-spacing:.08em;color:#4C5A41;width:44px}
 .muc button:hover span{text-decoration:underline;text-underline-offset:4px}
+.muc .muc-nam{margin:14px 0 2px;font-family:var(--f-ui);font-size:11px;letter-spacing:.2em;color:#7A8A6A}
+.muc .muc-nam:first-child{margin-top:0}
+.muc .muc-nam{break-after:avoid;break-inside:avoid}
 .flip{position:absolute;top:0;width:var(--pw);height:var(--ph);display:none;background:linear-gradient(90deg,#EDE6CF,var(--paper) 30%,#FBF8EC);box-shadow:0 0 30px rgba(40,50,25,.25);z-index:4}
 .che-trang{position:absolute;top:0;width:var(--pw);height:var(--ph);overflow:hidden;background:var(--paper);z-index:4}
 .che-trang .toi{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(70,58,24,.5),rgba(70,58,24,.12) 50%,rgba(70,58,24,.5));opacity:0}
@@ -923,7 +926,9 @@ requestAnimationFrame(floatLoop);
 /* ---------- shelf ---------- */
 const YEARS = [...new Set(POSTS.map(p => p.d.slice(0,4)))].sort();
 const TOPIC = {notes:"ghi-chu", marketing:"marketing", growth:"lon-len", books:"doc-sach", japanese:"tieng-nhat"};
-const bookOf = p => p.c === "diary" ? "nk-" + p.d.slice(0,4) : (TOPIC[p.c] || "ghi-chu");
+const bookOf = p => p.c === "diary" ? "nhat-ky" : (TOPIC[p.c] || "ghi-chu");
+const NAM_NK = [...new Set(POSTS.filter(p => p.c === "diary").map(p => p.d.slice(0,4)))].sort();
+const namNK = () => NAM_NK.length > 1 ? NAM_NK[0] + " – " + NAM_NK[NAM_NK.length - 1] : (NAM_NK[0] || "");
 const G = "linear-gradient(90deg,";
 const SKIN = {
   nk:[["#E4DBC8,#F1EADB 18%,#ECE4D3 82%,#DDD3BF","#6B5B3E"],["#BFCDB4,#D2DEC8 18%,#C9D6BF 82%,#B6C5AB","#3F5238"],["#CDBFAE,#DDD1C2 18%,#D5C8B8 82%,#C4B5A3","#56483A"],["#DEDCD3,#ECEAE2 18%,#E5E3DA 82%,#D5D3C9","#55584E"],["#E3C3C3,#F0D5D4 18%,#EACCCB 82%,#DBB9B9","#7A4A4E"],["#BFD0DC,#D3E0E9 18%,#C9D8E2 82%,#B5C7D4","#3E5566"]],
@@ -933,11 +938,12 @@ const SKIN = {
   "tieng-nhat":{ten:"Japanese", bg:"#D6C8DA,#E5D9E8 18%,#DDD0E1 82%,#CCBDD1", fg:"#5E4A66", pat:"", h:420},
   "ghi-chu":{ten:"Little Notes", bg:"#C5D3B8,#D6E1CB 18%,#CEDAC2 82%,#BCCBAE", fg:"#3F5238", pat:"repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0 7px,rgba(0,0,0,0) 7px 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 7px,rgba(0,0,0,0) 7px 14px)", h:400}
 };
-const FONT = {"nk-2021":"'Playfair Display',Georgia,serif","nk-2022":"Mynerve,var(--f-ui)","nk-2023":"'Josefin Sans',var(--f-ui)","nk-2024":"Lora,Georgia,serif","nk-2025":"'Cormorant Garamond',Georgia,serif","nk-2026":"Quicksand,var(--f-ui)",
+const FONT = {"nhat-ky":"'Playfair Display',Georgia,serif","nk-2021":"'Playfair Display',Georgia,serif","nk-2022":"Mynerve,var(--f-ui)","nk-2023":"'Josefin Sans',var(--f-ui)","nk-2024":"Lora,Georgia,serif","nk-2025":"'Cormorant Garamond',Georgia,serif","nk-2026":"Quicksand,var(--f-ui)",
   "lon-len":"Lora,Georgia,serif","marketing":"'Josefin Sans',var(--f-ui)","doc-sach":"Prata,Georgia,serif","tieng-nhat":"Spectral,Georgia,serif","ghi-chu":"Mynerve,var(--f-ui)"};
-const BOOKS = [...new Set(POSTS.filter(p => p.c === "diary").map(p => "nk-" + p.d.slice(0,4)))].sort().concat(["lon-len","marketing","doc-sach","tieng-nhat","ghi-chu"].filter(k => POSTS.some(p => bookOf(p) === k)));
-const byYear = k => POSTS.filter(p => bookOf(p) === k).sort((a,b) => a.d < b.d ? -1 : 1);
-const bookName = k => k.startsWith("nk-") ? "Diary " + k.slice(3) : SKIN[k].ten;
+const BOOKS = (NAM_NK.length ? ["nhat-ky"] : []).concat(["lon-len","marketing","doc-sach","tieng-nhat","ghi-chu"].filter(k => POSTS.some(p => bookOf(p) === k)));
+/* "tat-ca": every post in one book, newest first (what a flower on the pond opens); the shelf books are the categories */
+const byYear = k => k === "tat-ca" ? POSTS.slice().sort((a,b) => a.d < b.d ? 1 : -1) : POSTS.filter(p => bookOf(p) === k).sort((a,b) => a.d < b.d ? -1 : 1);
+const bookName = k => k === "nhat-ky" ? "Diary" : k === "tat-ca" ? "Những gì mình đã viết" : SKIN[k].ten;
 const CAY = `<svg viewBox="0 0 120 130" aria-hidden="true"><g fill="#6FA257"><ellipse cx="60" cy="40" rx="9" ry="22"/><ellipse cx="40" cy="48" rx="8" ry="20" transform="rotate(-32 40 48)"/><ellipse cx="80" cy="48" rx="8" ry="20" transform="rotate(32 80 48)"/><ellipse cx="26" cy="64" rx="7" ry="17" transform="rotate(-58 26 64)"/><ellipse cx="94" cy="64" rx="7" ry="17" transform="rotate(58 94 64)"/></g><g fill="#8DBB7E"><ellipse cx="50" cy="56" rx="6" ry="15" transform="rotate(-14 50 56)"/><ellipse cx="70" cy="56" rx="6" ry="15" transform="rotate(14 70 56)"/></g><path d="M34 78 h52 l-6 46 a6 6 0 0 1 -6 6 h-28 a6 6 0 0 1 -6 -6 z" fill="#FBF8EC"/><path d="M34 78 h52 v8 h-52 z" fill="#EDE6D0"/></svg>`;
 const VAT = [
   `<svg viewBox="0 0 90 150" aria-hidden="true"><g stroke="#8A9A74" stroke-width="1.6" fill="none"><path d="M45 96 C 40 60, 30 40, 22 22"/><path d="M45 96 C 46 60, 50 36, 52 14"/><path d="M45 96 C 52 64, 62 46, 72 30"/></g><g fill="#FFFFFF"><circle cx="22" cy="20" r="6"/><circle cx="30" cy="34" r="5"/><circle cx="52" cy="12" r="6"/><circle cx="46" cy="30" r="5"/><circle cx="72" cy="28" r="6"/><circle cx="62" cy="44" r="5"/><circle cx="36" cy="50" r="4.5"/></g><path d="M26 92 h38 c8 14 8 40 -2 54 h-34 c-10 -14 -10 -40 -2 -54 z" fill="#FBF8EC"/><path d="M26 92 h38 v6 h-38 z" fill="#EDE6D0"/></svg>`,
@@ -950,8 +956,6 @@ document.documentElement.style.setProperty("--floral", "url(\"data:image/svg+xml
 /* ===== the collection: thirteen individually designed books ===== */
 const FLORAL = "url(\"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="34" height="40" viewBox="0 0 34 40"><g fill="#B9C9A6"><ellipse cx="8" cy="10" rx="2.4" ry="4" transform="rotate(30 8 10)"/><ellipse cx="25" cy="30" rx="2.4" ry="4" transform="rotate(-30 25 30)"/></g><g fill="#E8C9C4"><circle cx="11" cy="8" r="2.4"/><circle cx="14" cy="10" r="2.4"/><circle cx="11" cy="12" r="2.4"/></g><g fill="#F6F0E2"><circle cx="27" cy="27" r="2.2"/><circle cx="30" cy="29" r="2.2"/><circle cx="27" cy="31" r="2.2"/></g><circle cx="12" cy="10" r="1.1" fill="#C9A46A"/><circle cx="28" cy="29" r="1" fill="#C9A46A"/></svg>') + "\")";
 const DESIGNS = [
-  {k:"nk-2022", w:44, h:404, nen:"#A9BE9B", fg:"#3F4A38", mat:"m-vai m-caro"},
-  {k:"nk-2021", w:56, h:438, nen:"#C3CEB0", fg:"#4A5A40", mat:"m-vai", ten:{kieu:"ngang", chu:"2021", f:"'Cormorant Garamond',Georgia,serif", co:15, noi:true}, tranh:{src:"hoa1", ar:1.94, khung:true, vi:"giua"}},
   {doc:"Atomic Habits", w:58, h:414, nen:"#ECE7DA", fg:"#2F3A2C", mat:"m-giay", ten:{kieu:"ngang", chu:"Atomic<br>Habits", f:"'Josefin Sans',var(--f-ui)", co:12, nang:600}, tac:"James Clear", ke:true, gap:2.5},
   {k:"ghi-chu", w:48, h:382, nen:"#DDD0B5", fg:"#4D4030", mat:"m-giay", ten:{kieu:"ngang", chu:"<i>Little<br>Notes</i>", f:"Lora,Georgia,serif", co:12}, tranh:{src:"hoa2", ar:1.83, khung:true, vi:"duoi"}, colo:true},
   {k:"doc-sach", w:54, h:428, nen:"#B7C6A6", fg:"#2F3F2C", mat:"m-vai", ten:{kieu:"ngang", chu:"Books<br><i>I Read</i>", f:"Prata,Georgia,serif", co:12, noi:true}, colo:true},
@@ -960,15 +964,14 @@ const DESIGNS = [
   {k:"lon-len", w:52, h:408, nen:"#F1EBDD", fg:"#4A5640", mat:"m-vai", ten:{kieu:"ngang", chu:"Growing<br>Up", f:"Lora,Georgia,serif", co:11, noi:true}, colo:true},
   {doc:"Thất lạc cõi người", w:40, h:396, nen:"#4A6149", fg:"#D6BE84", mat:"m-da", ten:{kieu:"doc", chu:"Thất lạc cõi người", f:"'Cormorant Garamond',Georgia,serif", co:14.5}, tac:"Dazai Osamu", vang:true, gan:[6,10.5,89.5,94]},
   {doc:"The 7 Habits of Highly Effective People", w:44, h:446, nen:"#DEDACD", fg:"#3D4A3A", mat:"m-giay", ten:{kieu:"doc", chu:"The 7 Habits of Highly Effective People", f:"'Josefin Sans',var(--f-ui)", co:10}, tac:"Stephen R. Covey", gap:2},
-  {k:"nk-2023", w:50, h:416, nen:"#EEE6D4", fg:"#4D4030", mat:"m-vai", nhan:"2023"},
-  {doc:"Cô gái văn chương", w:40, h:384, nen:"#DCC8BF", fg:"#5A3F38", mat:"m-vai", ten:{kieu:"doc", chu:"Cô gái văn chương", f:"Lora,Georgia,serif", co:13.5}, gan:[6,10,90,94], lean:1.3},
-  {k:"nk-2024", w:50, h:438, nen:"#C9C2A8", fg:"#3F4A38", mat:"m-vai", tranh:{src:"nui", vi:"day"}}
+  {k:"nhat-ky", w:64, h:438, nen:"#C3CEB0", fg:"#4A5A40", mat:"m-vai", ten:{kieu:"ngang", chu:"Diary", f:"'Cormorant Garamond',Georgia,serif", co:15, noi:true}, tranh:{src:"hoa1", ar:1.94, khung:true, vi:"giua"}},
+  {doc:"Cô gái văn chương", w:40, h:384, nen:"#DCC8BF", fg:"#5A3F38", mat:"m-vai", ten:{kieu:"doc", chu:"Cô gái văn chương", f:"Lora,Georgia,serif", co:13.5}, gan:[6,10,90,94], lean:1.3}
 ];
 const dinh = r => `<i class="dinh" style="height:calc(${(3 + r() * 3).toFixed(1)}px*var(--k,1))"></i>`;
 const LA = `<svg class="motif" viewBox="0 0 30 40" aria-hidden="true"><path d="M15 38 C 15 26, 15 14, 15 4" fill="none" stroke="currentColor" stroke-width="1"/><g fill="none" stroke="currentColor" stroke-width=".9"><path d="M15 30 C 9 28, 6 24, 6 20 C 10 21, 14 25, 15 30"/><path d="M15 22 C 21 20, 24 16, 24 12 C 20 13, 16 17, 15 22"/><path d="M15 14 C 10 12, 8 9, 8 6 C 11 7, 14 10, 15 14"/></g></svg>`;
 function spineOf(d, i){
-  const r = rng(i * 17 + 5), key = d.k, interactive = !!key, nk = key && key.startsWith("nk-");
-  const label = d.doc ? d.doc + (d.tac ? ", " + d.tac : "") : (nk ? "Diary " + key.slice(3) : SKIN[key].ten);
+  const r = rng(i * 17 + 5), key = d.k, interactive = !!key, nk = key === "nhat-ky";
+  const label = d.doc ? d.doc + (d.tac ? ", " + d.tac : "") : (nk ? "Diary " + namNK() : SKIN[key].ten);
   let inner = dinh(r);
   (d.gan || []).forEach(p => inner += `<i class="gan-noi" style="top:${p}%"></i>`);
   if (d.tranh){ const t = d.tranh; inner += `<i class="tranh2 ${t.vi}${t.khung ? " co-khung" : ""}" style="background-image:url(art/${t.src}.webp)${t.ar ? ";--ar:" + t.ar : ""}${t.tu ? ";top:" + t.tu : ""}"></i>`; }
@@ -984,7 +987,7 @@ function spineOf(d, i){
   if (d.colo) inner += `<span class="colo">${LA}</span>`;
   if (d.ke2) inner += `<i class="ke-mong" style="bottom:calc(30px*var(--k,1))"></i>`;
   if (!d.tac && !d.tranh && !d.nhan && d.ten && !d.colo) inner += `<i class="dau-nho"${d.gan ? ' style="bottom:calc(' + ((100 - Math.min(...d.gan.filter(p => p > 50)) + 4) / 100 * d.h).toFixed(1) + 'px*var(--k,1))"' : ""}></i>`;
-  if (nk) inner += `<span class="nhan-nam" aria-hidden="true">${key.slice(3)}</span>`;
+  if (nk) inner += `<span class="nhan-nam" aria-hidden="true">${namNK()}</span>`;
   const st = `--w:${d.w};--h:${d.h};--nen:${d.nen};color:${d.fg};margin-left:calc(${(d.gap || 1).toFixed(1)}px*var(--k,1))${d.lean ? `;--lean:${d.lean}deg;margin-right:calc(${(d.h * Math.sin(d.lean * Math.PI / 180) + 1).toFixed(1)}px*var(--k,1))` : ""}`;
   const cls = `bia sach2 ${d.mat}${d.lean ? " tua" : ""}${nk ? " so-tay" : ""}${interactive ? " gay" : " tinh"}`;
   return {w:d.w, html: interactive ? `<a class="${cls}" href="#sach-${key}" aria-label="${esc(label)}" style="${st}">${inner}</a>` : `<span class="${cls}" role="img" aria-label="${esc(label)}" style="${st}">${inner}</span>`};
@@ -1136,9 +1139,9 @@ function readLog(){
 const ytId = x => (String(x).trim().match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})\S*$/) || [])[1];
 const links = t => t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<]*[^\s<.,;:!?)])/g, (m, txt, u, bare) => `<a class="lien-ket" href="${u || bare}" target="_blank" rel="noopener">${txt || bare}</a>`);
 function buildBook(year){
-  const posts = byYear(year), nk = year.startsWith("nk-"), r = rng(year.length * 131 + year.charCodeAt(year.length - 1) * 17);
-  let h = `<section class="bia-trong"><div class="so"${nk ? "" : ' style="font-size:3.2em;line-height:1.05"'}>${nk ? year.slice(3) : esc(SKIN[year].ten)}</div><div class="ky">${nk ? "DIARY · " : ""}HÔM NAY MÌNH VIẾT</div>${(SKIN[year]||{}).de ? `<p class="de-tu">${esc(SKIN[year].de)}</p>` : ""}<ul class="muc">` +
-    (year === "doc-sach" && READ.length ? `<li><button type="button" data-go="so-doc"><small></small><span>Sổ đọc sách</span></button></li>` : "") + posts.map(p => `<li><button type="button" data-go="${p.s}"><small>${nk ? p.d.slice(8) + "." + p.d.slice(5,7) : p.d.slice(5,7) + "." + p.d.slice(2,4)}</small><span>${esc(p.t)}</span></button></li>`).join("") + `</ul></section>`;
+  const posts = byYear(year), nk = year === "nhat-ky", nhom = nk || year === "tat-ca", r = rng(year.length * 131 + year.charCodeAt(year.length - 1) * 17);
+  let h = `<section class="bia-trong"><div class="so" style="font-size:${bookName(year).length > 16 ? 2.6 : 3.2}em;line-height:1.05">${esc(bookName(year))}</div><div class="ky">${nk ? namNK() + " · " : ""}HÔM NAY MÌNH VIẾT</div>${(SKIN[year]||{}).de ? `<p class="de-tu">${esc(SKIN[year].de)}</p>` : ""}<ul class="muc">` +
+    (year === "doc-sach" && READ.length ? `<li><button type="button" data-go="so-doc"><small></small><span>Sổ đọc sách</span></button></li>` : "") + posts.map((p, i) => (nhom && (i === 0 || posts[i - 1].d.slice(0,4) !== p.d.slice(0,4)) ? `<li class="muc-nam">${p.d.slice(0,4)}</li>` : "") + `<li><button type="button" data-go="${p.s}"><small>${nhom ? p.d.slice(8) + "." + p.d.slice(5,7) : p.d.slice(5,7) + "." + p.d.slice(2,4)}</small><span>${esc(p.t)}</span></button></li>`).join("") + `</ul></section>`;
   if (year === "doc-sach" && READ.length) h += readLog();
   posts.forEach((p, pi) => {
     const [y,m,d] = p.d.split("-"); let hit = false;
@@ -1407,9 +1410,10 @@ const silk = (function(){
 const wash = $("#wash"); let first = true; wash.innerHTML = `<span class="troi">${flower(120, 5, "#FFFFFF", "#F2C53D")}</span>`;
 function route(){
   let h = (location.hash || "#nuoc").slice(1), scene = "nuoc", arg = null, slug = null;
+  if (/^sach-nk-\d{4}$/.test(h) && BOOKS.includes("nhat-ky")){ h = "sach-nhat-ky"; history.replaceState(null, "", "#" + h); }
   if (h === "ke-sach") scene = h;
-  else if (h.startsWith("sach-") && BOOKS.includes(h.slice(5))){ scene = "sach"; arg = h.slice(5); }
-  else if (h.startsWith("bai-")){ const p = POSTS.find(x => x.s === h.slice(4)); if (p){ scene = "sach"; arg = bookOf(p); slug = p.s; } }
+  else if (h.startsWith("sach-") && (BOOKS.includes(h.slice(5)) || h === "sach-tat-ca")){ scene = "sach"; arg = h.slice(5); }
+  else if (h.startsWith("bai-")){ const p = POSTS.find(x => x.s === h.slice(4)); if (p){ scene = "sach"; arg = "tat-ca"; slug = p.s; } }
   const go = () => {
     document.body.dataset.scene = scene;
     $$(".scene").forEach(s => s.classList.toggle("on", s.id === "s-" + scene));
