@@ -162,13 +162,14 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
   let q = await admin(false);
   check('admin: supabase-js pinned with SRI', /supabase-js@2\.45\.4\/dist\/umd\/supabase\.js" integrity="sha384-/.test(fs.readFileSync(path.join(ROOT, 'quan-tri.html'), 'utf8')));
   check('admin: login form first', await q.isVisible('#dang-nhap') && !(await q.isVisible('#hop')));
+  await q.click('#xem-mk'); check('admin: show-password toggle', (await q.getAttribute('#mat-khau','type')) === 'text'); await q.click('#xem-mk');
   check('admin: page is not indexed', await q.evaluate(() => /noindex/.test(document.querySelector('meta[name=robots]').content)));
-  await q.fill('#email', 'a@b.c'); await q.fill('#mat-khau', 'sai'); await q.click('#dang-nhap button'); await q.waitForTimeout(200);
+  await q.fill('#email', 'a@b.c'); await q.fill('#mat-khau', 'sai'); await q.click('#nut-vao'); await q.waitForTimeout(200);
   check('admin: wrong password is refused', /Sai/.test(await q.textContent('#bao-dn')) && !(await q.isVisible('#hop')));
-  await q.fill('#mat-khau', 'dung'); await q.click('#dang-nhap button'); await q.waitForTimeout(200);
+  await q.fill('#mat-khau', 'dung'); await q.click('#nut-vao'); await q.waitForTimeout(200);
   check('admin: a non-admin account is turned away', /không phải/.test(await q.textContent('#bao-dn')) && !(await q.isVisible('#hop')));
   q = await admin(true);
-  await q.fill('#email', 'a@b.c'); await q.fill('#mat-khau', 'dung'); await q.click('#dang-nhap button'); await q.waitForTimeout(300);
+  await q.fill('#email', 'a@b.c'); await q.fill('#mat-khau', 'dung'); await q.click('#nut-vao'); await q.waitForTimeout(300);
   check('admin: waiting notes listed, text escaped', await q.isVisible('#hop') && (await q.$$('#ds .the-qt')).length === 1 && !(await q.$('#ds img')) && /chờ/.test(await q.textContent('#ds')), await q.textContent('#ds'));
   check('admin: tab counts', (await q.$$eval('.tab-qt .dem-qt', e => e.map(x => x.textContent).join())) === '1,1,1,3', await q.$$eval('.tab-qt .dem-qt', e => e.map(x => x.textContent).join()));
   await q.click('[data-viec=duyet]'); await q.waitForTimeout(200);

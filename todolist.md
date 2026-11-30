@@ -112,6 +112,7 @@ I. Embeds and links lost in the WordPress import ✅
 - [ ] Book form in the editor: guard unsaved edits like the post editor does
 - [ ] Notion → Supabase sync for posts/reading log (Edge Function or script)
 - [X] Private admin page `quan-tri.html` (Supabase Auth email + password, only users in `quan_tri`): tabs waiting / shown / private / all; approve, hide, reply, delete (two clicks)
+- [X] Admin login redesigned: pond background with drifting lily pads, cloth notebook cover with clasp + ribbon, show-password toggle, Caps Lock hint, shake on wrong password, cover swings open on success
 - [X] Replies (`tra_loi`) show under approved public notes on the book page
 - [X] `supabase.sql` re-runnable from top to bottom (the two first policies now `drop … if exists`)
 - [X] Revoke direct API calls to the spam trigger function; `thich()` only for anon (from the Supabase security advisor)
