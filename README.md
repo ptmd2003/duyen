@@ -53,6 +53,7 @@ Trang chạy tại https://ptmd2003.github.io/duyen/. Đẩy lên nhánh `main` 
 - Lời đề từ của một cuốn: thêm `de:"..."` vào cuốn đó trong `SKIN`.
 
 ## Nhật ký cập nhật
+- 2026-11-30: Bên trong trang quản trị giờ là cuốn sổ đang mở: ba thẻ Mailbox / Writing / Bookshelf (thẻ Mailbox có số lời nhắn đang chờ). Lời nhắn là tấm bưu thiếp có dấu mộc, trả lời là tờ giấy note tím. Danh sách bài như mục lục chia theo năm; chỗ viết có dòng kẻ, đếm chữ, công tắc để nháp, nút Lưu luôn nằm dưới. Sổ đọc là chồng gáy sách có sao chấm điểm, sách đang đọc có ruy băng. Nút "Lock" gập sổ lại.
 - 2026-11-30: Trang đăng nhập quản trị đẹp hơn: một cuốn sổ bìa vải nổi trên mặt hồ, có khoá đồng và ruy băng hồng. Có nút xem mật khẩu, báo khi đang bật Caps Lock; sai mật khẩu thì cuốn sổ lắc lắc, đúng thì bìa mở ra. Vài chữ trên đó để tiếng Anh cho gọn.
 - 2026-11-25: Viết và sửa bài ngay trong trang quản trị (ngăn "Bài viết"), không cần đụng vào code nữa; để nháp được. Sổ đọc sách cũng sửa ở đó (ngăn "Sổ đọc"). Bài và sách giờ nằm trên Supabase; trang vẫn có bản dự phòng nếu Supabase chậm. (Cần chạy `supabase.sql` rồi `du-lieu-ban-dau.sql` một lần.)
 - 2026-11-25: Có trang riêng `quan-tri.html` để duyệt, ẩn, trả lời và xoá lời nhắn ngay trên điện thoại, không cần vào Supabase nữa. Trả lời của mình hiện dưới tờ giấy lời nhắn trên trang. (Cần làm 4 bước "Mở trang quản trị lần đầu" ở trên.)

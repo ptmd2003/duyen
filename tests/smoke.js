@@ -170,7 +170,7 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
   check('admin: a non-admin account is turned away', /không phải/.test(await q.textContent('#bao-dn')) && !(await q.isVisible('#hop')));
   q = await admin(true);
   await q.fill('#email', 'a@b.c'); await q.fill('#mat-khau', 'dung'); await q.click('#nut-vao'); await q.waitForTimeout(300);
-  check('admin: waiting notes listed, text escaped', await q.isVisible('#hop') && (await q.$$('#ds .the-qt')).length === 1 && !(await q.$('#ds img')) && /chờ/.test(await q.textContent('#ds')), await q.textContent('#ds'));
+  check('admin: waiting notes listed, text escaped', await q.isVisible('#hop') && (await q.$$('#ds .the-qt')).length === 1 && !(await q.$('#ds img')) && /waiting/.test(await q.textContent('#ds')), await q.textContent('#ds'));
   check('admin: tab counts', (await q.$$eval('.tab-qt .dem-qt', e => e.map(x => x.textContent).join())) === '1,1,1,3', await q.$$eval('.tab-qt .dem-qt', e => e.map(x => x.textContent).join()));
   await q.click('[data-viec=duyet]'); await q.waitForTimeout(200);
   check('admin: approve sets da_duyet and moves it out of waiting', JSON.stringify((await q.evaluate(() => __ops)).pop()) === '["update",1,{"da_duyet":true}]' && (await q.$$('#ds .the-qt')).length === 0);
@@ -180,7 +180,7 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
   await q.click('[data-id="2"] [data-viec=an]'); await q.waitForTimeout(200);
   check('admin: hide clears da_duyet', JSON.stringify((await q.evaluate(() => __ops)).pop()) === '["update",2,{"da_duyet":false}]');
   await q.click('[data-loc=rieng]'); await q.click('[data-id="3"] [data-viec=xoa]'); await q.waitForTimeout(100);
-  check('admin: delete asks for a second click', (await q.evaluate(() => __ops)).pop()[0] !== 'delete' && /Chắc chưa/.test(await q.textContent('[data-id="3"]')));
+  check('admin: delete asks for a second click', (await q.evaluate(() => __ops)).pop()[0] !== 'delete' && /Sure\?/.test(await q.textContent('[data-id="3"]')));
   await q.click('[data-id="3"] [data-viec=xoa]'); await q.waitForTimeout(200);
   check('admin: second click deletes', JSON.stringify((await q.evaluate(() => __ops)).pop()) === '["delete",3,null]' && !(await q.$('[data-id="3"]')));
 
@@ -199,7 +199,7 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
   // admin: post editor + reading log
   const last = () => q.evaluate(() => [__bang].concat(__ops[__ops.length - 1]));
   await q.click('[data-khu=bai]'); await q.waitForTimeout(200);
-  check('editor: posts listed, drafts marked', (await q.$$('#bai-ds .mo-qt')).length === 2 && /nháp/.test(await q.textContent('#bai-ds')), await q.textContent('#bai-ds'));
+  check('editor: posts listed, drafts marked', (await q.$$('#bai-ds .mo-qt')).length === 2 && /draft/.test(await q.textContent('#bai-ds')), await q.textContent('#bai-ds'));
   await q.click('#bai-moi'); await q.fill('#s-tieu-de', 'Ngày mưa đầu đông!');
   check('editor: link made from a Vietnamese title', (await q.inputValue('#s-slug')) === 'ngay-mua-dau-dong', await q.inputValue('#s-slug'));
   await q.fill('#s-noi-dung', 'đoạn một\ncòn dòng này\n\n\nđoạn hai'); await q.fill('#s-noi-bat', 'không có trong bài'); await q.click('#soan button[type=submit]'); await q.waitForTimeout(100);
