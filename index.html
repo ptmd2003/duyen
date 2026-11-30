@@ -297,7 +297,6 @@ body[data-light="toi"] .do.den{box-shadow:0 0 90px 40px rgba(255,220,140,.8)}
 .tuong div::before{content:"";position:absolute;left:50%;top:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--pin,#E3AEB4);box-shadow:0 2px 3px rgba(0,0,0,.2)}
 @media (max-width:980px){.tuong{display:none}}
 /* things kept between pages, ribbon, rain */
-.ve-xe{break-inside:avoid;width:62%;margin:1.1em auto 1.3em;padding:10px 14px;background:#F3E7C4;border:1px dashed #9A8552;transform:rotate(var(--r,-2deg));box-shadow:0 6px 12px rgba(50,60,30,.22);font-family:var(--f-ui);font-size:11px;letter-spacing:.16em;color:#5A4A22;display:flex;justify-content:space-between;gap:10px}
 .la-ep{break-inside:avoid;display:block;margin:.6em auto 1em;transform:rotate(var(--r,8deg));filter:drop-shadow(0 4px 3px rgba(40,50,25,.28))}
 .de-tu{font-style:italic;color:#4C5A41;margin-bottom:1.4em!important}
 #ruy-sach{position:absolute;z-index:8;top:-14px;right:calc(var(--pw)*.16);width:18px;height:74px;border:0;padding:0;background:#C96F82;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);cursor:pointer;transition:height .4s cubic-bezier(.2,.8,.2,1)}
@@ -442,7 +441,8 @@ body[data-light="toi"] .do.den{box-shadow:0 0 90px 40px rgba(255,220,140,.8)}
 .gay-hang .do{display:none}
 .treo{position:absolute;z-index:6;left:-3%;top:calc(-101px*var(--k,1));width:calc(150px*var(--k,1));pointer-events:none;filter:drop-shadow(0 calc(6px*var(--k,1)) calc(6px*var(--k,1)) rgba(70,55,30,.28))}
 .treo svg,.meo svg,.nen svg,.ong-but svg{display:block;width:100%;height:auto}
-.treo svg{transform-origin:40% 12%;animation:lac-cay 7s ease-in-out infinite alternate}
+.treo svg{transform-origin:40% 12%;animation:lac-cay 7s ease-in-out infinite alternate;will-change:transform}
+.tv-defs{position:absolute;width:0;height:0;overflow:hidden}
 .meo{position:absolute;left:30%;filter:drop-shadow(0 3px 3px rgba(90,70,40,.3)) drop-shadow(0 0 1px rgba(120,95,60,.45));bottom:calc(100% + 17px*var(--k,1) - 4px*var(--k,1));width:calc(110px*var(--k,1))}
 .nen{position:absolute;right:16%;bottom:calc(100% + 17px*var(--k,1) - 4px*var(--k,1));width:calc(62px*var(--k,1))}
 .nen .lua{transform-origin:35px 28px;animation:lua 1.6s ease-in-out infinite alternate}
@@ -574,7 +574,6 @@ body[data-light="toi"] .do.den{box-shadow:0 0 90px 40px rgba(255,220,140,.8)}
   .scene,.gay,.gia,.nhan,mark.hl{transition:none}
 }
 /* mobile quick wins (Phase 2.5 A) */
-.ve-xe{width:auto;min-width:62%;max-width:100%}.ve-xe span{white-space:nowrap}
 .top .brand{display:inline-flex;align-items:center;min-height:44px}
 @media (max-width:820px){
   #doi{top:calc(22px + env(safe-area-inset-top, 0px));bottom:auto;left:auto;right:clamp(18px,5vw,72px);background:transparent;border-color:var(--fg);box-shadow:none}
@@ -612,7 +611,7 @@ body[data-light="toi"] .do.den{box-shadow:0 0 90px 40px rgba(255,220,140,.8)}
 /* shelf on phones (Phase 2.5 B) */
 .top{transition:color .6s,background .3s,box-shadow .3s}
 body.cuon[data-scene="ke-sach"] .top{background:rgba(228,233,212,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(60,80,40,.12)}
-@media (max-width:619px){.treo{left:-13%}}
+@media (max-width:619px){.treo{left:-13%}.nen{right:7%}}
 /* like + share in the bottom bar */
 .nut-tron{gap:6px;min-width:44px;padding:0 12px}
 .nut-tron .so-thich:empty{display:none}
@@ -990,57 +989,115 @@ function spineOf(d, i){
   const cls = `bia sach2 ${d.mat}${d.lean ? " tua" : ""}${nk ? " so-tay" : ""}${interactive ? " gay" : " tinh"}`;
   return {w:d.w, html: interactive ? `<a class="${cls}" href="#sach-${key}" aria-label="${esc(label)}" style="${st}">${inner}</a>` : `<span class="${cls}" role="img" aria-label="${esc(label)}" style="${st}">${inner}</span>`};
 }
-/* objects: one light from the upper right, soft contact shadows, no glow */
+/* objects: drawn like a little illustration: wobbly ink line over a grainy watercolor wash (filters live once in TV_DEFS) */
 const BONG = id => `<filter id="${id}" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="2.4"/></filter>`;
-const CAT_SVG = `<svg viewBox="0 0 132 70" aria-hidden="true"><defs>${BONG("mb")}<linearGradient id="mt" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBF2"/><stop offset=".55" stop-color="#F3E8D5"/><stop offset="1" stop-color="#DCCBB0"/></linearGradient><radialGradient id="mv" cx=".55" cy=".35" r=".6"><stop offset="0" stop-color="#E2C29A"/><stop offset="1" stop-color="#E2C29A" stop-opacity="0"/></radialGradient></defs>
-<ellipse cx="64" cy="64" rx="56" ry="4.5" fill="rgba(80,60,35,.32)" filter="url(#mb)"/>
-<path d="M14 64 C 8 42, 26 26, 58 25 C 82 24, 98 30, 104 44 L 106 64 Z" fill="url(#mt)"/>
-<ellipse cx="58" cy="38" rx="26" ry="11" fill="url(#mv)"/>
-<path d="M92 42 C 92 28, 104 22, 114 26 C 124 30, 126 44, 120 54 C 114 63, 98 64, 93 58 Z" fill="url(#mt)"/>
-<path d="M99 30 L 101 17 L 109 26 Z M 116 27 L 122 16 L 124 31 Z" fill="#F7EEDF"/><path d="M101.5 27 L 102.5 20.5 L 106.5 25.5 Z M 118 27 L 121 21 L 122 28.5 Z" fill="#E9C6B3"/>
-<path d="M102 44 q3.5 2.6 7 0 M 113 43 q3.5 2.6 7 0" stroke="#7A6A55" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M110.5 49 l1.5 1.2 l1.5 -1.2" stroke="#C99A8C" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-<path d="M20 62 C 4 60, 4 46, 18 47 C 26 48, 34 56, 52 60" stroke="#F1E6D2" stroke-width="7.5" fill="none" stroke-linecap="round"/><path d="M20 62 C 4 60, 4 46, 18 47" stroke="rgba(120,95,60,.18)" stroke-width="1" fill="none"/>
-<path d="M14 64 C 8 42, 26 26, 58 25 C 82 24, 98 30, 104 44" stroke="rgba(130,105,70,.22)" fill="none"/><path d="M60 64 q6 -5 12 0 M 78 64 q6 -5 12 0" stroke="rgba(130,105,70,.25)" fill="none"/></svg>`;
-const NEN_SVG = `<svg viewBox="0 0 72 100" aria-hidden="true"><defs>${BONG("nb")}<linearGradient id="nk" x1="0" x2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".18"/><stop offset=".72" stop-color="#FFFFFF" stop-opacity=".1"/><stop offset=".86" stop-color="#FFFFFF" stop-opacity=".7"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".2"/></linearGradient><linearGradient id="nw" x1="0" x2="1"><stop offset="0" stop-color="#E8DCC2"/><stop offset=".7" stop-color="#F7EFDF"/><stop offset="1" stop-color="#EFE3CB"/></linearGradient></defs>
-<ellipse cx="36" cy="96" rx="30" ry="3.6" fill="rgba(80,60,35,.3)" filter="url(#nb)"/>
-<rect x="8" y="34" width="56" height="58" rx="7" fill="url(#nw)"/><ellipse cx="36" cy="35" rx="27" ry="4" fill="#FAF4E6"/>
-<rect x="16" y="54" width="40" height="24" rx="1.5" fill="#EFE4CC"/><path d="M28 68 q8 -9 16 0" stroke="#9CB28C" stroke-width="1.3" fill="none"/><circle cx="36" cy="61" r="1.6" fill="#D9A0A7"/>
-<line x1="36" y1="35" x2="36" y2="28" stroke="#4E4030" stroke-width="1.3"/><path class="lua" d="M36 15 C 31.5 21, 32.5 27, 36 28 C 39.5 27, 40.5 21, 36 15 Z" fill="#F2C36B"/><path d="M36 21 C 34.5 24, 35 26.5, 36 27 C 37 26.5, 37.5 24, 36 21 Z" fill="#FFF3D2"/>
-<rect x="6" y="10" width="60" height="84" rx="8" fill="url(#nk)" stroke="rgba(150,140,115,.45)"/><rect x="56" y="16" width="4" height="70" rx="2" fill="#FFFFFF" opacity=".55"/></svg>`;
-const PEN_SVG = `<svg viewBox="0 0 90 150" aria-hidden="true"><defs>${BONG("pb")}<linearGradient id="pc" x1="0" x2="1"><stop offset="0" stop-color="#E9E2D2"/><stop offset=".6" stop-color="#FBF8F0"/><stop offset=".85" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECE5D6"/></linearGradient></defs>
-<ellipse cx="45" cy="146" rx="38" ry="4" fill="rgba(80,60,35,.3)" filter="url(#pb)"/>
-<g transform="rotate(-9 30 70)"><rect x="25" y="8" width="8" height="70" rx="1.5" fill="#9DB58C"/><path d="M25 8 l4 -8 l4 8 z" fill="#E9D3AE"/><path d="M28 2 l1 -2 l1 2 z" fill="#4E4030"/></g>
-<g><rect x="40" y="2" width="9" height="76" rx="2" fill="#5E7A55"/><rect x="40" y="2" width="9" height="10" rx="2" fill="#C9C1AE"/></g>
-<g transform="rotate(8 58 70)"><rect x="54" y="12" width="8" height="66" rx="1.5" fill="#E6B8BC"/><path d="M54 12 l4 -8 l4 8 z" fill="#E9D3AE"/><path d="M57 6 l1 -2 l1 2 z" fill="#4E4030"/></g>
-<path d="M10 66 h70 v70 a8 8 0 0 1 -8 8 h-54 a8 8 0 0 1 -8 -8 z" fill="url(#pc)"/><ellipse cx="45" cy="66" rx="35" ry="4.5" fill="#F4EFE3" stroke="rgba(150,135,105,.35)"/><ellipse cx="45" cy="66" rx="30" ry="3" fill="#D9D0BC"/>
-<path d="M45 104 c -9 -10 -18 -2 -10 3 c 4 2 8 0 10 -3 c 2 3 6 5 10 3 c 8 -5 -1 -13 -10 -3 z M45 104 l -7 18 M45 104 l 7 18" stroke="#8FA584" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`;
+const TV_DEFS = `<svg class="tv-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<filter id="tv-net" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="tv-mau" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -.55 1.28" result="ga"/><feComposite in="d" in2="ga" operator="in"/></filter></defs></svg>`;
+const INK = `fill="none" stroke="#4A3E31" stroke-linecap="round" stroke-linejoin="round" filter="url(#tv-net)"`;
+const CAT_SVG = `<svg viewBox="0 0 132 70" aria-hidden="true"><defs>${BONG("tv-mb")}</defs>
+<ellipse cx="64" cy="65" rx="54" ry="3.6" fill="rgba(80,60,35,.3)" filter="url(#tv-mb)"/>
+<g filter="url(#tv-mau)">
+<path d="M20 64 C 13 56, 14 42, 26 35 C 38 27, 58 25.5, 76 28 C 87 30, 94 35, 98 42 L 98 64 Z" fill="#F6ECDB"/>
+<path d="M20 64 C 18 59, 22 55, 34 56 C 50 57.5, 74 56.5, 96 56 L 97 64 Z" fill="#E4D0B1" opacity=".55"/>
+<path d="M33 34 C 41 26.5, 62 25, 75 29.5 C 73 35, 62 37.5, 52 35.5 C 45 38, 37 38, 33 34 Z" fill="#E6B585" opacity=".9"/>
+<path d="M47 28.5 q2.2 3.8 .2 7.6 M55.5 27.2 q2.2 4 .2 8.4 M64 27.6 q1.8 3.4 .2 7" stroke="#C48955" stroke-width="1.7" fill="none" stroke-linecap="round" opacity=".7"/>
+<path d="M94.5 38 Q 92 28 94.5 22.5 Q 100 26 104.5 32 Z M111.5 32 Q 116 25.5 121.5 22 Q 123.5 29 122 39 Z" fill="#F4E8D5"/>
+<path d="M96.5 34 Q 95.5 29 96.5 26.5 Q 99.5 28.5 101.5 31.5 Z M114.5 31.5 Q 117.5 27.8 120 26.2 Q 120.8 30 120.2 34 Z" fill="#EDB2A2"/>
+<path d="M92 50 C 90 40, 96 33, 106 32 C 117 31, 124 38, 123 47 C 122 56, 114 61, 106 61 C 97 61, 93 57, 92 50 Z" fill="#F9F0E2"/>
+<path d="M93 43 C 94 36, 99 32.5, 106 32 C 104.5 36, 100.5 39.5, 93 43 Z" fill="#E6B585" opacity=".9"/>
+<circle cx="99" cy="52.5" r="2.8" fill="#F0ADA3" opacity=".5"/><circle cx="116.5" cy="52.5" r="2.8" fill="#F0ADA3" opacity=".5"/>
+<path d="M17.5 57 C 11 62, 17 67.5, 30 67 L 60 66 C 67 65.5, 71 62, 68.5 58.5 C 66.5 56.5, 62 58.5, 58 59.4 L 30 60 C 24 60, 20.5 58.5, 21.5 56 Z" fill="#F3E6D1"/>
+<path d="M57 59.6 C 62 58.6, 66.5 56.5, 68.5 58.5 C 71 62, 67 65.5, 60 66 L 57 66.1 Z" fill="#E2AE7E"/>
+<ellipse cx="100" cy="62.5" rx="5.4" ry="3" fill="#FBF4E8"/><ellipse cx="111.5" cy="63" rx="5.2" ry="2.8" fill="#FBF4E8"/>
+<path d="M106 50.6 L 109 50.6 L 107.5 52.3 Z" fill="#D98A80"/>
+</g>
+<g ${INK} stroke-width="1.15">
+<path d="M21 63 C 14 55, 15 42, 27 35 C 38 28, 58 25.5, 74 27.8 M80 29.2 C 86 30.8, 91 34, 94.2 37.6"/>
+<path d="M41 55 C 41.5 50, 46 47.5, 51 48.5" opacity=".35"/>
+<path d="M94.5 38 Q 92 28 94.5 22.5 Q 100 26 104 31.4 M112 31.6 Q 116 25.5 121.5 22 Q 123.4 29 122.4 37.5"/>
+<path d="M92.4 50.5 C 90.6 41, 96 33.2, 106 32.2 C 117 31.4, 123.6 38, 122.8 47 C 122 55.5, 115 60.4, 107.5 60.8"/>
+<path d="M18 57.2 C 11.5 62.4, 17.5 67.4, 30 66.8 L 60 65.9 C 67 65.4, 70.6 62, 68.3 58.8 C 66.4 56.8, 62.5 58.6, 58.3 59.4 M50 59.7 L 30.5 60.1 C 25 60.1, 21.4 58.6, 21.8 56.6"/>
+<path d="M95 62.6 C 94.6 60, 97.5 59.2, 100.5 59.5 C 104 59.8, 105.6 61.6, 105.2 63.4 M106.4 62.8 C 106.6 60.3, 109.5 59.8, 112 60.2 C 115.4 60.6, 117 62.2, 116.6 64 M98.6 63.6 v-1.6 M101.8 63.6 v-1.6 M110 64 v-1.6 M113.2 64 v-1.6" stroke-width=".9"/>
+<path d="M98 46.6 Q 101 49.8 104 46.6 M110.6 46.6 Q 113.6 49.8 116.6 46.6" stroke-width="1.3"/>
+<path d="M98.4 47.6 l-1.3 .9 M115.8 47.6 l1.3 .9" stroke-width=".8"/>
+<path d="M107.5 52.3 q -1.2 1.8 -3 .9 M107.5 52.3 q 1.2 1.8 3 .9" stroke-width=".9"/>
+<path d="M96.4 52.2 L 86.5 50.2 M96.6 54.2 L 87.5 55.6 M118.6 52 L 128.5 49.2 M118.4 54 L 127.6 55.4" stroke-width=".55" opacity=".7"/>
+</g></svg>`;
+const NEN_SVG = `<svg viewBox="0 0 72 100" aria-hidden="true"><defs>${BONG("tv-nb")}<radialGradient id="tv-am"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".6"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="36" cy="96" rx="30" ry="3.4" fill="rgba(80,60,35,.3)" filter="url(#tv-nb)"/>
+<circle cx="36" cy="22" r="22" fill="url(#tv-am)"/>
+<g filter="url(#tv-mau)">
+<path d="M8 13 Q 7 52 9 89 Q 36 95 63 89 Q 65 52 64 13 Q 36 17 8 13 Z" fill="#FFFFFF" opacity=".28"/>
+<path d="M10.5 36 Q 9.6 62 11.2 87.5 Q 36 92.6 60.8 87.5 Q 62.4 62 61.6 36 Q 36 40.5 10.5 36 Z" fill="#F7EEDC"/>
+<path d="M10.5 36 Q 9.6 62 11.2 87.5 Q 15 89 19 89.6 Q 17 62 17.6 37.6 Z" fill="#E6D4B4" opacity=".7"/>
+<ellipse cx="36" cy="36.4" rx="25.4" ry="3.6" fill="#FCF7EC"/>
+<path d="M18 53 L 53 51.8 L 54 75.6 L 19 76.6 Z" fill="#EBDDBE"/>
+<path d="M36 72 C 35.6 66, 36.4 61, 35.4 56.5 M35.8 66 C 32.5 64.5, 31 61.5, 31.6 59.6 C 34 60.6, 35.4 63, 35.8 66 M36 63.5 C 39 62, 40.6 59.5, 40.2 57.4 C 37.6 58.6, 36.2 61, 36 63.5" stroke="#86A56F" stroke-width="1.1" fill="#A6C28E"/>
+<circle cx="35.4" cy="55.6" r="1.7" fill="#E5A2A9"/><circle cx="32.6" cy="57.4" r="1.2" fill="#E5A2A9"/><circle cx="38.6" cy="56.6" r="1.1" fill="#C9B6E6"/>
+<path d="M57.5 18 Q 58.6 50 57.2 82" stroke="#FFFFFF" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".85"/>
+</g>
+<g ${INK} stroke-width="1">
+<path d="M8.2 13.4 Q 7 52 9 88.6 Q 36 95 63 88.6 Q 65 52 63.8 13.4"/>
+<ellipse cx="36" cy="13.2" rx="28" ry="3.6" opacity=".75"/>
+<path d="M11.4 37 Q 36 40.4 61 37" opacity=".5"/>
+<path d="M18 53 L 53 51.8 L 54 75.6 L 19 76.6 Z" stroke-width=".8" opacity=".6"/>
+<path d="M54 18.4 Q 55 22 54.6 26" stroke="#FFFFFF" stroke-width="1.4" opacity=".9"/>
+<path d="M36 36.6 C 36.4 33, 35.4 31, 36.2 28.2" stroke-width="1.3"/>
+</g>
+<g class="lua"><path d="M36 13.5 C 30.8 20.5, 32 27, 36 28.4 C 40 27, 41.2 20.5, 36 13.5 Z" fill="#F4C06A"/><path d="M36 20 C 34.2 23.6, 34.8 26.6, 36 27.2 C 37.2 26.6, 37.8 23.6, 36 20 Z" fill="#FFF5D8"/></g></svg>`;
+const PEN_SVG = `<svg viewBox="0 0 90 150" aria-hidden="true"><defs>${BONG("tv-pb")}</defs>
+<ellipse cx="45" cy="146" rx="37" ry="3.6" fill="rgba(80,60,35,.3)" filter="url(#tv-pb)"/>
+<g filter="url(#tv-mau)">
+<path d="M58 70 C 60 50, 64 34, 70 22" stroke="#8DA676" stroke-width="1.2" fill="none"/>
+<g fill="#B6A2DA"><ellipse cx="70.4" cy="20" rx="1.8" ry="2.6"/><ellipse cx="68.6" cy="24.4" rx="1.7" ry="2.4" transform="rotate(-25 68.6 24.4)"/><ellipse cx="71.8" cy="25.2" rx="1.6" ry="2.3" transform="rotate(25 71.8 25.2)"/><ellipse cx="67.4" cy="29.2" rx="1.6" ry="2.3" transform="rotate(-25 67.4 29.2)"/><ellipse cx="70.4" cy="30.4" rx="1.5" ry="2.2" transform="rotate(25 70.4 30.4)"/><ellipse cx="72" cy="15.6" rx="1.4" ry="2"/></g>
+<g transform="rotate(-10 30 72)"><path d="M25.5 14 L 33.5 14 L 33.5 78 L 25.5 78 Z" fill="#A4BC90"/><path d="M25.5 14 L 29.5 4 L 33.5 14 Z" fill="#EDD4AA"/><path d="M28.3 7 L 29.5 4 L 30.7 7 Z" fill="#4E4030"/><path d="M28 16 v60" stroke="#C3D4B3" stroke-width="1.2"/></g>
+<g><path d="M42.6 30 L 46.4 30 L 47 80 L 42 80 Z" fill="#5F7D56"/><path d="M42.2 22 L 46.8 22 L 46.4 31 L 42.6 31 Z" fill="#D8D1C1"/><path d="M42.4 22.4 C 41.6 15, 43.2 9, 44.5 4.5 C 45.8 9, 47.4 15, 46.6 22.4 Z" fill="#6A5640"/><path d="M43.4 9.5 C 44 7, 44.5 5.5, 44.5 4.5 C 44.5 5.5, 45 7, 45.6 9.5 Z" fill="#E7A2AA"/></g>
+<g transform="rotate(9 58 72)"><path d="M54 18 L 62 18 L 62 78 L 54 78 Z" fill="#EDB8BC"/><path d="M54 18 L 58 8 L 62 18 Z" fill="#EDD4AA"/><path d="M56.8 11 L 58 8 L 59.2 11 Z" fill="#B86A75"/></g>
+<path d="M12 68 Q 10.6 106 13.6 137 Q 15 144.5 24 144.5 L 66 144.5 Q 75 144.5 76.4 137 Q 79.4 106 78 68 Z" fill="#F6F0E3"/>
+<path d="M12 68 Q 10.6 106 13.6 137 Q 15 144.5 24 144.5 L 26 144.5 Q 20 110 21 69.4 Z" fill="#E4D8C2" opacity=".75"/>
+<ellipse cx="45" cy="68" rx="33" ry="4.4" fill="#FBF7EE"/><ellipse cx="45" cy="68.6" rx="28" ry="2.6" fill="#B9AC92" opacity=".55"/>
+<path d="M13 84 Q 45 89 77.6 84 M13.2 90 Q 45 95 77.4 90" stroke="#A9C19A" stroke-width="2.6" fill="none"/>
+<path d="M45 112 c -8 -9 -16 -2 -9 3 c 3.6 1.8 7 0 9 -3 c 2 3 5.4 4.8 9 3 c 7 -5 -1 -12 -9 -3 z" fill="#E7B3B9"/>
+<path d="M45 112 l -6 15 M45 112 l 6.4 15" stroke="#D18C96" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g>
+<g ${INK} stroke-width="1">
+<g transform="rotate(-10 30 72)"><path d="M25.5 66 L 25.5 14 L 29.5 4 L 33.5 14 L 33.5 66 M25.5 14 L 33.5 14"/></g>
+<path d="M42.6 66 L 42.6 31 M46.6 66 L 46.4 31 M42.2 22.2 L 46.8 22.2 M42.4 22.4 C 41.6 15, 43.2 9, 44.5 4.5 C 45.8 9, 47.4 15, 46.6 22.4"/>
+<g transform="rotate(9 58 72)"><path d="M54 66 L 54 18 L 58 8 L 62 18 L 62 66 M54 18 L 62 18"/></g>
+<path d="M12.2 68.6 Q 10.6 106 13.6 137 Q 15 144.4 24 144.4 L 66 144.4 Q 75 144.4 76.4 137 Q 79.4 106 77.8 68.6"/>
+<ellipse cx="45" cy="68" rx="33" ry="4.4" stroke-width=".9"/>
+<path d="M45 112 c -8 -9 -16 -2 -9 3 c 3.6 1.8 7 0 9 -3 c 2 3 5.4 4.8 9 3 c 7 -5 -1 -12 -9 -3" stroke-width=".8" opacity=".6"/>
+<path d="M70.6 78 Q 72 104 70 130" stroke="#FFFFFF" stroke-width="2.2" opacity=".8"/>
+</g></svg>`;
 function treoSVG(r){
   const LEAF = "M0 -1 C -5 1 -10 -3 -10 -9 C -10 -15 -4 -20 0 -25 C 4 -20 10 -15 10 -9 C 10 -3 5 1 0 -1 Z";
-  const tone = () => ["l1","l2","l3"][(r() * 3) | 0];
-  const leaf = (x, y, rot, sc) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot | 0}) scale(${sc.toFixed(2)})"><path d="${LEAF}" fill="url(#${tone()})"/><path d="M0 -2 L0 -22" stroke="rgba(255,255,255,.35)" stroke-width=".8"/></g>`;
-  let back = "", front = "";
-  const vine = (x0, len, sway, toFront) => { let p = `M${x0} 46`, x = x0, out = "";
-    for (let y = 50; y < len; y += 15 + r() * 6){ x += (r() - .5) * sway; p += ` L${x.toFixed(1)} ${y.toFixed(1)}`; const sd = r() < .5 ? -1 : 1; out += leaf(x + sd * 2, y, sd * (130 + r() * 40), .62 + r() * .3); }
-    const str = `<path d="${p}" stroke="#6B8C52" stroke-width="1.2" fill="none" stroke-linecap="round"/>${out}`; if (toFront) front += str; else back += str; };
-  vine(48, 300, 7, true); vine(60, 220, 9, true); vine(40, 250, 6, false); vine(112, 170, 8, false); vine(122, 120, 6, false);
-  let crown = ""; for (let i = 0; i < 22; i++){ const x = 40 + r() * 84, y = 22 + r() * 22; crown += leaf(x, y, -60 + r() * 120, .7 + r() * .45); }
-  return `<svg viewBox="0 0 170 310" aria-hidden="true"><defs>${BONG("tb")}
-<linearGradient id="l1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5D8A4A"/><stop offset="1" stop-color="#8DB56C"/></linearGradient>
-<linearGradient id="l2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#6F9A57"/><stop offset="1" stop-color="#A9C987"/></linearGradient>
-<linearGradient id="l3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4E7A40"/><stop offset="1" stop-color="#7FA862"/></linearGradient>
-<linearGradient id="po" x1="0" x2="1"><stop offset="0" stop-color="#E6DDCB"/><stop offset=".55" stop-color="#FAF6EC"/><stop offset=".85" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EDE5D4"/></linearGradient></defs>
-<ellipse cx="86" cy="100" rx="40" ry="3.6" fill="rgba(80,60,35,.32)" filter="url(#tb)"/>
-${back}${crown}
-<path d="M46 50 h80 l-7 42 a9 9 0 0 1 -9 8 h-48 a9 9 0 0 1 -9 -8 z" fill="url(#po)"/><ellipse cx="86" cy="50" rx="40" ry="5" fill="#F6F1E6" stroke="rgba(150,135,105,.35)"/><ellipse cx="86" cy="50.5" rx="35" ry="3.4" fill="#7A6A52" opacity=".55"/>
-<path d="M50 60 q36 6 72 0" stroke="rgba(150,135,105,.25)" fill="none"/>
-${front}</svg>`; }
+  const TONES = ["#7FA463","#95B977","#6A9254","#88AE6C"];
+  const layer = () => ({w:"", i:""});
+  const leaf = (L, x, y, rot, sc) => { const t = `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot | 0}) scale(${sc.toFixed(2)})`;
+    L.w += `<path transform="${t}" d="${LEAF}" fill="${TONES[(r() * TONES.length) | 0]}"/><path transform="${t}" d="M-4 -6 C -6 -12 -3 -18 0 -21" stroke="#C9DDB0" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".55"/>`;
+    L.i += `<path transform="${t}" d="${LEAF}" stroke-width="${(1 / sc).toFixed(2)}"/><path transform="${t}" d="M0 -2 C .6 -9 .4 -16 0 -22" stroke-width="${(.7 / sc).toFixed(2)}" opacity=".6"/>`; };
+  const back = layer(), crown = layer(), front = layer();
+  const vine = (x0, len, sway, L) => { let p = `M${x0} 46`, x = x0;
+    for (let y = 50; y < len; y += 15 + r() * 6){ const px = x; x += (r() - .5) * sway; p += ` Q${((px + x) / 2 + (r() - .5) * 6).toFixed(1)} ${(y - 7).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`; const sd = r() < .5 ? -1 : 1; leaf(L, x + sd * 2, y, sd * (130 + r() * 40), .62 + r() * .3); }
+    L.i = `<path d="${p}" stroke="#5E7F47" stroke-width="1.1"/>` + L.i; };
+  vine(48, 300, 7, front); vine(60, 220, 9, front); vine(40, 250, 6, back); vine(112, 170, 8, back); vine(122, 120, 6, back);
+  for (let i = 0; i < 15; i++){ const x = 42 + r() * 80, y = 24 + r() * 20; leaf(crown, x, y, -60 + r() * 120, .78 + r() * .4); }
+  const ink = `fill="none" stroke="#3E4A32" stroke-linecap="round" stroke-linejoin="round" filter="url(#tv-net)" opacity=".8"`;
+  const draw = (L, o) => `<g filter="url(#tv-mau)">${L.w}</g><g ${ink}${o ? ` style="opacity:${o}"` : ""}>${L.i}</g>`;
+  return `<svg viewBox="0 0 170 310" aria-hidden="true"><defs>${BONG("tv-tb")}</defs>
+<ellipse cx="86" cy="100" rx="40" ry="3.6" fill="rgba(80,60,35,.32)" filter="url(#tv-tb)"/>
+${draw(back, .55)}${draw(crown, .5)}
+<g filter="url(#tv-mau)"><path d="M46 50 h80 l-6.6 42 a9 9 0 0 1 -9 8 h-48.8 a9 9 0 0 1 -9 -8 z" fill="#F6F0E3"/><path d="M46 50 h12 l-1 50 h-2.8 a9 9 0 0 1 -8.6 -8 z" fill="#E4D8C2" opacity=".75"/><ellipse cx="86" cy="50" rx="40" ry="5" fill="#FBF7EE"/><ellipse cx="86" cy="50.6" rx="34.5" ry="3.2" fill="#7A6A52" opacity=".6"/><path d="M48.6 64 Q 86 70 123.4 64" stroke="#E2A9AE" stroke-width="2.6" fill="none"/><g fill="#E2A9AE"><circle cx="62" cy="80" r="1.6"/><circle cx="78" cy="82" r="1.6"/><circle cx="94" cy="82" r="1.6"/><circle cx="110" cy="80" r="1.6"/></g></g>
+<g ${INK} stroke-width="1.1"><path d="M46.4 50.6 l6.6 41.4 a9 9 0 0 0 9 8 h48.8 a9 9 0 0 0 9 -8 l6.6 -41.4"/><ellipse cx="86" cy="50" rx="40" ry="5" stroke-width=".95"/><path d="M119 58 Q 118 70 116 82" stroke="#FFFFFF" stroke-width="2" opacity=".8"/></g>
+${draw(front)}</svg>`; }
 function renderShelf(){
   const vw = innerWidth, rows = vw < 620 ? 3 : vw < 900 ? 2 : 1, r = rng(2026);
   const sp = DESIGNS.filter(d => !d.k || BOOKS.includes(d.k)).map(spineOf);
   const per = Math.ceil(sp.length / rows); let h = "", maxW = 0;
   for (let t = 0; t < rows; t++){ const part = sp.slice(t * per, (t + 1) * per); let tw = 0; const row = part.map(x => { tw += x.w + 2; return x.html; }).join("") ; tw += 12;
     maxW = Math.max(maxW, tw + (rows === 1 ? 40 : 90)); h += `<div class="tang">${row}${rows > 1 && t === rows - 1 ? `<span class="vat" style="width:calc(58px*var(--k,1))">${PEN_SVG}</span>` : ""}</div>`; }
-  h += `<span class="treo">${treoSVG(rng(7))}</span><span class="meo">${CAT_SVG}</span><span class="nen">${NEN_SVG}</span>`;
+  h += `${TV_DEFS}<span class="treo">${treoSVG(rng(7))}</span><span class="meo">${CAT_SVG}</span><span class="nen">${NEN_SVG}</span>`;
   if (rows === 1) h += `<span class="ong-but">${PEN_SVG}</span>`;
   SHELF_W = maxW + 40; $("#gay").innerHTML = h; $("#gay").dataset.rows = rows; fitShelf(rows);
 }
@@ -1088,7 +1145,7 @@ function buildBook(year){
     const paras = p.p.map((x, i) => { let t = esc(x); const yt = ytId(x);
       if (yt) return `<figure class="vid-yt" style="--r:${(r()*4-2).toFixed(1)}deg"><button type="button" data-yt="${yt}" aria-label="Xem video"><img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="" loading="lazy"><span></span></button></figure>`;
       if (p.q && !hit && x.includes(p.q)){ hit = true; t = esc(x).replace(esc(p.q), `<mark class="hl" style="--hc:${pi%2 ? "#CFC6F2" : "#F7BECB"}">${esc(p.q)}</mark>`); }
-      return `<p>${links(t)}</p>` + (i === 1 && p.p.length > 4 ? [p.img ? `<figure class="anh" style="--r:${(r()*6-3).toFixed(1)}deg"><div><img src="${esc(p.img)}" alt="${esc(p.alt || "")}" loading="lazy"></div></figure>` : `<div class="ve-xe" style="--r:${(r()*6-3).toFixed(1)}deg"><span>GIỮ LẠI</span><span>${d}.${m}.${y}</span></div>`, `<div class="ve-xe" style="--r:${(r()*6-3).toFixed(1)}deg"><span>GIỮ LẠI</span><span>${d}.${m}.${y}</span></div>`, `<span class="la-ep" style="--r:${(r()*30-15)|0}deg;width:max-content">${sprig("#6F9A55", 54, 68, "#F7BECB")}</span>`][pi % 3] : ""); }).join("");
+      return `<p>${links(t)}</p>` + (i === 1 && p.p.length > 4 ? (p.img ? `<figure class="anh" style="--r:${(r()*6-3).toFixed(1)}deg"><div><img src="${esc(p.img)}" alt="${esc(p.alt || "")}" loading="lazy"></div></figure>` : pi % 3 === 2 ? `<span class="la-ep" style="--r:${(r()*30-15)|0}deg;width:max-content">${sprig("#6F9A55", 54, 68, "#F7BECB")}</span>` : "") : ""); }).join("");
     h += `<article class="bai" id="p-${p.s}" data-slug="${p.s}"${/\bmưa\b/i.test(p.t + " " + p.p.join(" ")) ? " data-mua" : ""}><div class="dau"><span>${d}.${m}<br>${y}</span><span>${(CATS[p.c]||"").toUpperCase()}</span></div><span class="ep" style="--r:${(r()*40-20)|0}deg">${flower(54, pi%3 ? 6 : 8, ["#FFFFFF","#CFC6F2","#F7BECB"][pi%3], "#F2C53D")}</span><h2>${esc(p.t)}</h2>${paras}${sprig("#26301F", 62, 78, "#B9A8E6")}</article>`;
   });
   flow.innerHTML = h; B.year = year; B.page = 0; if (typeof paintLikes === "function") paintLikes();

@@ -53,6 +53,8 @@ Trang chạy tại https://ptmd2003.github.io/duyen/. Đẩy lên nhánh `main` 
 - Lời đề từ của một cuốn: thêm `de:"..."` vào cuốn đó trong `SKIN`.
 
 ## Nhật ký cập nhật
+- 2026-11-30: Con mèo, cây treo, nến và cốc bút trên kệ sách được vẽ lại cho giống tranh vẽ tay: nét mực hơi run, màu loang như màu nước. Mèo giờ là mèo tam thể đang ngủ, có râu, chân xếp gọn, đuôi quấn quanh người; nến có nhãn hoa ép; cốc bút thêm cây cọ và nhành oải hương.
+- 2026-11-30: Bỏ tấm vé giấy "GIỮ LẠI" chen giữa bài (không mang ý nghĩa gì). Bài dài giờ chỉ còn ảnh của bài (nếu có) hoặc một nhành lá nhỏ.
 - 2026-11-30: Bên trong trang quản trị giờ là cuốn sổ đang mở: ba thẻ Mailbox / Writing / Bookshelf (thẻ Mailbox có số lời nhắn đang chờ). Lời nhắn là tấm bưu thiếp có dấu mộc, trả lời là tờ giấy note tím. Danh sách bài như mục lục chia theo năm; chỗ viết có dòng kẻ, đếm chữ, công tắc để nháp, nút Lưu luôn nằm dưới. Sổ đọc là chồng gáy sách có sao chấm điểm, sách đang đọc có ruy băng. Nút "Lock" gập sổ lại.
 - 2026-11-30: Trang đăng nhập quản trị đẹp hơn: một cuốn sổ bìa vải nổi trên mặt hồ, có khoá đồng và ruy băng hồng. Có nút xem mật khẩu, báo khi đang bật Caps Lock; sai mật khẩu thì cuốn sổ lắc lắc, đúng thì bìa mở ra. Vài chữ trên đó để tiếng Anh cho gọn.
 - 2026-11-25: Viết và sửa bài ngay trong trang quản trị (ngăn "Bài viết"), không cần đụng vào code nữa; để nháp được. Sổ đọc sách cũng sửa ở đó (ngăn "Sổ đọc"). Bài và sách giờ nằm trên Supabase; trang vẫn có bản dự phòng nếu Supabase chậm. (Cần chạy `supabase.sql` rồi `du-lieu-ban-dau.sql` một lần.)

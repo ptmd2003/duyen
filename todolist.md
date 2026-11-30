@@ -114,6 +114,7 @@ I. Embeds and links lost in the WordPress import ✅
 - [X] Private admin page `quan-tri.html` (Supabase Auth email + password, only users in `quan_tri`): tabs waiting / shown / private / all; approve, hide, reply, delete (two clicks)
 - [X] Admin login redesigned: pond background with drifting lily pads, cloth notebook cover with clasp + ribbon, show-password toggle, Caps Lock hint, shake on wrong password, cover swings open on success
 - [X] Admin inside redesigned as the open notebook: index tabs (Mailbox / Writing / Bookshelf, waiting count badge), dot-grid page with binder holes; notes as postcards with stamps; posts as a year-grouped table of contents; editor with ruled lines, word count, draft switch, sticky save bar; reading log as a stack of book spines with stars. "Lock" closes the notebook
+- [X] Bookshelf decor redrawn as little hand-drawn illustrations: wobbly ink outlines + grainy watercolor fills (shared SVG filters `tv-net` / `tv-mau` in `TV_DEFS`). Calico cat with tucked paws, whiskers and wrapped tail; candle jar with pressed-flower label; pen cup with brush + lavender; pothos leaves with outlines and veins
 - [X] Replies (`tra_loi`) show under approved public notes on the book page
 - [X] `supabase.sql` re-runnable from top to bottom (the two first policies now `drop … if exists`)
 - [X] Revoke direct API calls to the spam trigger function; `thich()` only for anon (from the Supabase security advisor)
