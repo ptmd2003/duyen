@@ -28,9 +28,22 @@ Trang chạy tại https://ptmd2003.github.io/duyen/. Đẩy lên nhánh `main` 
 2. Authentication → Users → Add user → Create new user: email + mật khẩu của mình, tick "Auto Confirm User".
 3. SQL Editor, chạy (thay email):
    `insert into public.quan_tri (user_id) select id from auth.users where email = 'email-cua-minh@...' on conflict do nothing;`
-4. Authentication → Sign In / Providers: tắt "Allow new users to sign up" để không ai tự tạo tài khoản được. (Có tạo được thì cũng không vào được trang quản trị, chỉ tài khoản trong bảng `quan_tri` mới vào được.)
+4. Đăng ký tài khoản để **mở** (bạn bè cần nó để bình luận, xem phần "Bình luận"). Không sao: ai tạo tài khoản cũng không vào được trang quản trị, chỉ tài khoản trong bảng `quan_tri` mới vào được.
 - Lời nhắn "Chỉ Duyên đọc" có `cong_khai = false`, không bao giờ hiện trên trang.
 - Cả trang nhận tối đa 20 lời nhắn mỗi 10 phút; lời giống hệt lời đã gửi trong ngày sẽ bị chặn.
+
+## Bình luận
+Cuối mỗi bài có phần bình luận. Người đọc chọn một trong hai:
+- **Bạn bè**: tạo tài khoản (tên, email, mật khẩu) rồi đăng nhập. Bình luận hiện lên liền, ký bằng tên trong tài khoản, có chiếc lá nhỏ cạnh tên. Họ tự xoá được bình luận của mình.
+- **Ẩn danh**: ký tên hay không cũng được, chờ mình duyệt rồi mới hiện (giống lời nhắn).
+
+Mọi bình luận đều nằm trong `quan-tri.html` → Mailbox, ghi rõ "comment by a friend" hay "anonymous comment". Bình luận của bạn bè nằm sẵn ở ngăn "Đang hiện"; muốn gỡ thì bấm "Ẩn khỏi trang" hoặc "Xoá". Có người phá thì vào Authentication → Users xoá tài khoản đó, bình luận của họ cũng mất theo.
+
+### Bật bình luận (làm một lần)
+1. Supabase → SQL Editor: chạy lại cả file `supabase.sql` (có thêm phần "Bình luận + bạn bè"). Chưa chạy thì trang chỉ không hiện phần bình luận, không hỏng gì.
+2. Authentication → Sign In / Providers → Email: bật "Allow new users to sign up".
+3. Cũng ở đó, nên để bật "Confirm email": bạn mới phải bấm link trong thư xác nhận rồi mới bình luận được, đỡ bị máy spam bằng email giả. Lưu ý: email mặc định của Supabase chỉ gửi được vài thư mỗi giờ. Nếu nhiều bạn đăng ký cùng lúc thì cài SMTP riêng (Authentication → Emails → SMTP Settings), hoặc tắt "Confirm email" (khi đó email nào cũng đăng ký được, bình luận hiện liền).
+4. Authentication → URL Configuration: Site URL là `https://ptmd2003.github.io/duyen/`, và thêm địa chỉ đó vào Redirect URLs, để link trong thư xác nhận đưa bạn về lại trang.
 
 ## Viết và sửa bài
 - Mở `quan-tri.html` → **Bài viết**. "+ Viết bài mới" hoặc bấm vào một bài để sửa. Lưu xong, tải lại trang chính là thấy.
@@ -53,6 +66,7 @@ Trang chạy tại https://ptmd2003.github.io/duyen/. Đẩy lên nhánh `main` 
 - Lời đề từ của một cuốn: thêm `de:"..."` vào cuốn đó trong `SKIN`.
 
 ## Nhật ký cập nhật
+- 2026-11-30: Cuối mỗi bài giờ có phần bình luận. Bạn bè tạo tài khoản (tên, email, mật khẩu) thì bình luận hiện liền, có chiếc lá nhỏ cạnh tên, và tự xoá được bình luận của mình. Ai không muốn đăng ký thì viết ẩn danh, chờ Duyên duyệt. Trả lời của Duyên hiện ngay dưới bình luận. Trang quản trị ghi rõ đâu là bình luận của bạn bè, đâu là ẩn danh. Cần làm các bước trong mục "Bật bình luận".
 - 2026-11-30: Bấm vào một bông hoa trên mặt hồ giờ mở một cuốn sách chung có tất cả bài viết ("Những gì mình đã viết"), mới nhất trước, mục lục chia theo năm, mở ngay tới bài vừa bấm. Các cuốn trên kệ vẫn giữ như cũ để chia theo chủ đề. Bốn cuốn nhật ký theo năm cũng được gom lại thành một cuốn "Diary" duy nhất; link cũ kiểu `#sach-nk-2023` vẫn mở được.
 - 2026-11-30: Con mèo, cây treo, nến và cốc bút trên kệ sách được vẽ lại cho giống tranh vẽ tay: nét mực hơi run, màu loang như màu nước. Mèo giờ là mèo tam thể đang ngủ, có râu, chân xếp gọn, đuôi quấn quanh người; nến có nhãn hoa ép; cốc bút thêm cây cọ và nhành oải hương.
 - 2026-11-30: Bỏ tấm vé giấy "GIỮ LẠI" chen giữa bài (không mang ý nghĩa gì). Bài dài giờ chỉ còn ảnh của bài (nếu có) hoặc một nhành lá nhỏ.

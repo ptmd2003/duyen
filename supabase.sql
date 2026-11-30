@@ -179,3 +179,53 @@ drop trigger if exists sua_luc on public.bai_viet;
 create trigger sua_luc before update on public.bai_viet for each row execute function public.dat_sua_luc();
 drop trigger if exists sua_luc on public.sach_doc;
 create trigger sua_luc before update on public.sach_doc for each row execute function public.dat_sua_luc();
+
+-- ---------- Bình luận + bạn bè (chạy lại được nhiều lần) ----------
+-- Bình luận là dòng loi_nhan có binh_luan = true, hiện thành danh sách ở cuối bài (khác lời nhắn dán giấy).
+-- Hai cách viết:
+--   ẩn danh  (anon):          chờ Duyên duyệt như lời nhắn.
+--   bạn bè   (đã đăng nhập):  hiện liền, ký bằng tên trong tài khoản; tự xoá được bình luận của mình.
+-- Duyên vẫn ẩn/trả lời/xoá được mọi bình luận trong quan-tri.html. Xoá tài khoản (Authentication → Users) xoá luôn bình luận của người đó.
+alter table public.loi_nhan add column if not exists binh_luan boolean not null default false;
+alter table public.loi_nhan add column if not exists cua_ban boolean not null default false;
+alter table public.loi_nhan add column if not exists user_id uuid references auth.users(id) on delete cascade;
+create index if not exists loi_nhan_user_id on public.loi_nhan (user_id);
+create index if not exists loi_nhan_slug on public.loi_nhan (slug);
+
+-- Máy chủ tự điền người gửi: không ai tự nhận mình là bạn hay tự duyệt cho mình được.
+create or replace function public.loi_nhan_nguoi_gui() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare uid uuid := auth.uid(); t text;
+begin
+  if uid is null then
+    new.user_id := null; new.cua_ban := false;
+  else
+    select left(nullif(btrim(raw_user_meta_data->>'ten'), ''), 40) into t from auth.users where id = uid;
+    new.user_id := uid; new.cua_ban := true; new.binh_luan := true; new.cong_khai := true; new.da_duyet := true;
+    new.ten := coalesce(t, 'một người bạn');
+  end if;
+  if new.binh_luan and (new.slug is null or not new.cong_khai) then
+    raise exception 'binh luan phai thuoc mot bai va cong khai' using errcode = 'P0001';
+  end if;
+  return new;
+end $$;
+revoke all on function public.loi_nhan_nguoi_gui() from public, anon, authenticated;
+drop trigger if exists nguoi_gui on public.loi_nhan;
+create trigger nguoi_gui before insert on public.loi_nhan
+  for each row execute function public.loi_nhan_nguoi_gui();
+
+-- Người ẩn danh: thêm được cột binh_luan (vẫn chờ duyệt, xem policy "gui loi nhan" ở trên).
+grant insert (slug, ten, loi, cong_khai, binh_luan) on public.loi_nhan to anon;
+-- Người ngoài chỉ đọc được các cột cần để hiện lên trang (không thấy user_id).
+revoke select on public.loi_nhan from anon;
+grant select (id, slug, ten, loi, cong_khai, da_duyet, tra_loi, tao_luc, binh_luan, cua_ban) on public.loi_nhan to anon;
+
+-- Bạn bè (mọi tài khoản đã đăng nhập): viết bình luận, đọc và xoá bình luận của chính mình.
+drop policy if exists "ban be viet" on public.loi_nhan;
+create policy "ban be viet" on public.loi_nhan for insert to authenticated
+  with check (user_id = (select auth.uid()) and binh_luan and cua_ban and slug is not null);
+drop policy if exists "ban be doc cua minh" on public.loi_nhan;
+create policy "ban be doc cua minh" on public.loi_nhan for select to authenticated using (user_id = (select auth.uid()));
+drop policy if exists "ban be xoa cua minh" on public.loi_nhan;
+create policy "ban be xoa cua minh" on public.loi_nhan for delete to authenticated using (user_id = (select auth.uid()));
+grant insert (slug, loi, binh_luan) on public.loi_nhan to authenticated;

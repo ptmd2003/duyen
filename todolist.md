@@ -122,6 +122,11 @@ I. Embeds and links lost in the WordPress import ✅
 - [X] `supabase.sql` re-runnable from top to bottom (the two first policies now `drop … if exists`)
 - [X] Revoke direct API calls to the spam trigger function; `thich()` only for anon (from the Supabase security advisor)
 - [ ] **Owner:** run `supabase.sql` again, create your login, add yourself to `quan_tri`, turn off sign-ups (README → "Mở trang quản trị lần đầu")
+- [X] Comments at the end of every post (`loi_nhan.binh_luan`): friends sign up / sign in with email + password (own client, session in localStorage `duyen-ban-be`), their comments show right away with a leaf mark and they can delete their own; anonymous comments wait for approval. Trigger `nguoi_gui` sets the friend's name/approval server-side; anon can no longer read `user_id`. Admin mailbox labels friend vs anonymous comments
+- [X] Links and buttons on the page under the page-turn zones (`.goc`) get the click instead of turning the page
+- [ ] **Owner:** run `supabase.sql` again, turn sign-ups on, keep "Confirm email", set Site URL + Redirect URL (README → "Bật bình luận")
+- [ ] Comments: "forgot password" (reset email + set a new password on the site), change display name
+- [ ] Custom SMTP for sign-up emails if many friends join (Supabase's built-in sender only sends a few per hour)
 - [ ] Email notification on new note (Database Webhook → Edge Function)
 - [ ] Show the inbox (`#hop-thu`) form again; its code is already there
 

@@ -236,6 +236,51 @@ mark.hl.on{background-size:100% 100%}
 @keyframes bay{to{transform:translate(60px,-160px) rotate(16deg) scale(.5);opacity:0}}
 #form p{font-size:13px;line-height:1.45;color:#4C5A41}
 #form p[role=alert]{color:#8A2E3C}
+/* comments at the end of a post + the comment card (friend or anonymous) */
+.binh-luan{margin-top:1.3em;padding-top:.9em;border-top:1px dashed rgba(76,90,65,.38);font-size:.86em}
+.binh-luan:empty{display:none}
+.bl-dau{margin:0 0 .5em;font-family:var(--f-ui);font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#4C5A41;break-after:avoid}
+.bl-dau small{margin-left:8px;font-size:11px;color:#7A8A6A}
+.bl-ds{list-style:none;margin:0;padding:0}
+.bl-mot{break-inside:avoid;padding:.55em 0;border-bottom:1px dotted rgba(76,90,65,.28)}
+.bl-ai{display:flex;align-items:center;gap:6px;font-family:var(--f-hand);font-size:1.08em;line-height:1.3;color:#26301F}
+.bl-ai b{font-weight:400}
+.bl-ai small{margin-left:auto;font-family:var(--f-ui);font-size:11px;letter-spacing:.06em;color:#7A8A6A;white-space:nowrap}
+.bl-la{display:inline-flex;width:12px;color:#5E8A4A}.bl-la svg{width:100%;height:auto}
+.flow .bl-mot p{margin:.25em 0 0;white-space:pre-line;overflow-wrap:anywhere}
+.flow .bl-mot .bl-tl{margin-top:.4em;padding-left:.8em;border-left:2px solid #CFC6F2;color:#5B4A8A;font-size:.95em}
+.bl-xoa{min-height:32px;padding:0;border:0;background:none;font-family:var(--f-ui);font-size:12px;color:#8A2E3C;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bl-viet{display:inline-flex;align-items:center;min-height:44px;margin-top:.8em;padding:0 18px;border:1px solid #4C5A41;border-radius:999px;background:transparent;color:#26301F;font-family:var(--f-ui);font-size:14px;cursor:pointer;break-inside:avoid;transition:background .2s,color .2s}
+.bl-viet:hover,.bl-viet:focus-visible{background:#26301F;color:var(--paper-2)}
+#bl-hop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(20,35,18,.45)}
+#bl-hop[hidden]{display:none}
+.bl-giay{position:relative;width:min(400px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:22px 22px 18px;background:#FFFDF2;box-shadow:0 20px 40px rgba(20,40,15,.45);transform:rotate(-.6deg);color:#26301F;font-family:var(--f-ui)}
+.bl-giay h3{margin:0 40px 0 0;font-family:var(--f-display);font-weight:400;font-size:26px;line-height:1.1}
+.bl-bai{margin:4px 40px 14px 0;font-size:13px;color:#4C5A41}
+.bl-dong{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;color:#4C5A41;cursor:pointer}
+.bl-che{display:flex;gap:4px;margin-bottom:14px;padding:4px;border-radius:999px;background:#EFEAD8}
+.bl-che label{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:999px;font-size:14px;color:#4C5A41;cursor:pointer}
+.bl-che input{position:absolute;width:1px;height:1px;opacity:0}
+.bl-che label:has(input:checked){background:#26301F;color:#FBF8EC}
+.bl-che label:has(input:focus-visible){outline:2px solid #3A5C33;outline-offset:2px}
+.bl-tab{display:flex;gap:18px;margin-bottom:8px}
+.bl-tab button{min-height:40px;padding:0;border:0;border-bottom:2px solid transparent;background:none;font:inherit;font-size:14px;color:#4C5A41;cursor:pointer}
+.bl-tab button[aria-pressed=true]{border-bottom-color:#26301F;color:#26301F;font-weight:500}
+.bl-o{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;font-size:13px;color:#4C5A41}
+.bl-o[hidden]{display:none}
+.bl-o input,#bl-loi{width:100%;padding:10px 12px;border:1px solid #B9C3AA;border-radius:6px;background:#fff;color:#26301F;font:inherit;font-size:16px}
+#bl-loi{display:block;min-height:120px;margin-bottom:10px;font-family:var(--f-hand);font-size:18px;line-height:1.5;resize:vertical}
+.bl-o input:focus,#bl-loi:focus{outline:2px solid #3A5C33;outline-offset:0;border-color:transparent}
+#bl-loi::placeholder,.bl-o input::placeholder{color:#8C9A80}
+.bl-la-ban{margin:0 0 10px;font-size:14px;color:#4C5A41}
+.bl-la-ban b{font-family:var(--f-hand);font-weight:400;font-size:17px;color:#26301F}
+.bl-la-ban button{min-height:32px;padding:0;border:0;background:none;font:inherit;color:#4C5A41;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bl-msg{margin:0 0 8px;font-size:13px;line-height:1.45;color:#4C5A41}
+.bl-msg[role=alert]{color:#8A2E3C}
+.bl-cuoi{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bl-cuoi small{font-size:12px;line-height:1.4;color:#7A8A6A}
+.bl-nut{flex:none;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:#26301F;color:#FBF8EC;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.bl-nut[disabled]{opacity:.5}
 
 /* garden */
 #s-vuon{background:radial-gradient(700px 420px at 70% 55%,#C9E29A 0%,rgba(201,226,154,0) 64%),linear-gradient(180deg,#8FBB6C 0%,#74A659 45%,#568A4A 100%)}
@@ -782,6 +827,33 @@ body.lat-trang #giay{opacity:0;transition:opacity .12s}
 <button id="doi" type="button" aria-label="Đổi ánh sáng: sáng, chiều, tối"><i></i></button>
 <div id="wash" aria-hidden="true"></div>
 
+<div id="bl-hop" role="dialog" aria-modal="true" aria-labelledby="bl-tieu" hidden><div class="bl-giay">
+  <button class="bl-dong" type="button" aria-label="Đóng">×</button>
+  <h3 id="bl-tieu">viết bình luận</h3>
+  <p class="bl-bai" id="bl-bai"></p>
+  <div class="bl-che" role="radiogroup" aria-label="Viết với tư cách">
+    <label><input type="radio" name="bl-la" value="ban">bạn bè</label>
+    <label><input type="radio" name="bl-la" value="an">ẩn danh</label>
+  </div>
+  <form id="bl-tk" novalidate hidden aria-label="Tài khoản bạn bè">
+    <div class="bl-tab"><button type="button" data-tk="vao" aria-pressed="true">đăng nhập</button><button type="button" data-tk="moi" aria-pressed="false">làm bạn mới</button></div>
+    <label class="bl-o" id="bl-o-ten" hidden>tên hiện trên bình luận<input id="bl-tk-ten" maxlength="40" autocomplete="nickname"></label>
+    <label class="bl-o">email<input id="bl-email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false"></label>
+    <label class="bl-o">mật khẩu<input id="bl-mk" type="password" autocomplete="current-password"></label>
+    <p class="bl-msg" id="bl-tk-msg" hidden></p>
+    <div class="bl-cuoi"><small id="bl-tk-ghi">bạn bè bình luận là hiện liền, khỏi chờ duyệt</small><button class="bl-nut" id="bl-tk-nut" type="submit">vào</button></div>
+  </form>
+  <form id="bl-form" novalidate aria-label="Bình luận">
+    <p class="bl-la-ban" id="bl-la-ban" hidden></p>
+    <label class="an-chu" for="bl-loi">Bình luận</label>
+    <textarea id="bl-loi" maxlength="500" placeholder="bạn nghĩ gì về bài này…"></textarea>
+    <label class="bl-o" id="bl-o-an">ký tên (không bắt buộc)<input id="bl-ten" maxlength="40" autocomplete="off" placeholder="một người bạn"></label>
+    <input id="bl-web" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <p class="bl-msg" id="bl-msg" hidden></p>
+    <div class="bl-cuoi"><small id="bl-ghi"></small><button class="bl-nut" type="submit">gửi</button></div>
+  </form>
+</div></div>
+
 <script src="read.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script type="text/x-duyen" id="app">
@@ -1149,7 +1221,7 @@ function buildBook(year){
       if (yt) return `<figure class="vid-yt" style="--r:${(r()*4-2).toFixed(1)}deg"><button type="button" data-yt="${yt}" aria-label="Xem video"><img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="" loading="lazy"><span></span></button></figure>`;
       if (p.q && !hit && x.includes(p.q)){ hit = true; t = esc(x).replace(esc(p.q), `<mark class="hl" style="--hc:${pi%2 ? "#CFC6F2" : "#F7BECB"}">${esc(p.q)}</mark>`); }
       return `<p>${links(t)}</p>` + (i === 1 && p.p.length > 4 ? (p.img ? `<figure class="anh" style="--r:${(r()*6-3).toFixed(1)}deg"><div><img src="${esc(p.img)}" alt="${esc(p.alt || "")}" loading="lazy"></div></figure>` : pi % 3 === 2 ? `<span class="la-ep" style="--r:${(r()*30-15)|0}deg;width:max-content">${sprig("#6F9A55", 54, 68, "#F7BECB")}</span>` : "") : ""); }).join("");
-    h += `<article class="bai" id="p-${p.s}" data-slug="${p.s}"${/\bmưa\b/i.test(p.t + " " + p.p.join(" ")) ? " data-mua" : ""}><div class="dau"><span>${d}.${m}<br>${y}</span><span>${(CATS[p.c]||"").toUpperCase()}</span></div><span class="ep" style="--r:${(r()*40-20)|0}deg">${flower(54, pi%3 ? 6 : 8, ["#FFFFFF","#CFC6F2","#F7BECB"][pi%3], "#F2C53D")}</span><h2>${esc(p.t)}</h2>${paras}${sprig("#26301F", 62, 78, "#B9A8E6")}</article>`;
+    h += `<article class="bai" id="p-${p.s}" data-slug="${p.s}"${/\bmưa\b/i.test(p.t + " " + p.p.join(" ")) ? " data-mua" : ""}><div class="dau"><span>${d}.${m}<br>${y}</span><span>${(CATS[p.c]||"").toUpperCase()}</span></div><span class="ep" style="--r:${(r()*40-20)|0}deg">${flower(54, pi%3 ? 6 : 8, ["#FFFFFF","#CFC6F2","#F7BECB"][pi%3], "#F2C53D")}</span><h2>${esc(p.t)}</h2>${paras}${sprig("#26301F", 62, 78, "#B9A8E6")}<section class="binh-luan" data-bl="${p.s}" aria-label="Bình luận">${blHTML(p.s)}</section></article>`;
   });
   flow.innerHTML = h; B.year = year; B.page = 0; if (typeof paintLikes === "function") paintLikes();
   store.set("duyen-doc", year);
@@ -1272,9 +1344,13 @@ function turnTo(target, dir, manual){
     end(ok){ if (!over) run(ok ? 1 : 0, Math.max(240, DUR * .7 * (ok ? 1 - cur : cur))); } };
 }
 // press a corner: the leaf is lifted right away; drag to bend it, or just let go to turn it
-$("#g-sau").onclick = e => { if (!e.detail) turn(1); }; $("#g-truoc").onclick = e => { if (!e.detail) turn(-1); };
+// the turn zones lie over the page edges; a link or button on the page under them still gets the click
+const duoiGoc = e => { if (!e.clientX && !e.clientY) return null; const g = e.currentTarget; g.style.pointerEvents = "none";
+  const el = document.elementFromPoint(e.clientX, e.clientY); g.style.pointerEvents = ""; return el && flow.contains(el) ? el.closest("a,button") : null; };
+$("#g-sau").onclick = e => { const u = duoiGoc(e); if (u) u.click(); else if (!e.detail) turn(1); };
+$("#g-truoc").onclick = e => { const u = duoiGoc(e); if (u) u.click(); else if (!e.detail) turn(-1); };
 ["#g-sau", "#g-truoc"].forEach(id => { const el = $(id), dir = id === "#g-sau" ? 1 : -1;
-  el.addEventListener("pointerdown", e => { if (e.button > 0 || B.busy) return;
+  el.addEventListener("pointerdown", e => { if (e.button > 0 || B.busy || duoiGoc(e)) return;
     if (e.pointerType === "mouse") e.preventDefault();
     if (still){ turn(dir); return; }
     const x0 = e.clientX, pid = e.pointerId; let moved = false, last = x0, lt = performance.now(), v = 0, fin = false;
@@ -1301,11 +1377,78 @@ function openBook(year, slug){
   requestAnimationFrame(() => { sizeBook();
     let p = 0; if (slug){ flow.style.transform = "translateX(0)"; const a = document.getElementById("p-" + slug); if (a) p = pageOf(a.firstElementChild); } showPage(p); });
 }
+/* comments at the end of each post (loi_nhan rows with binh_luan). Friends sign in with their own client (SBF, session kept in
+   localStorage "duyen-ban-be") and their comments show right away; anonymous ones go through SB and wait for Duyên. */
+const BL = {}, CUA_TOI = new Set(), MINE_BL = store.get("duyen-bl-cua-toi") || {};
+let blOn = false, SBF = null, BAN = null, blSlug = null, xoaBl = null, tkMoi = false;
+for (const s in MINE_BL){ MINE_BL[s] = MINE_BL[s].filter(x => Date.now() - (x.l || 0) < 14 * 864e5); if (!MINE_BL[s].length) delete MINE_BL[s]; }
+const ngayNgan = t => { const d = new Date(t); return isNaN(d) ? "" : [d.getDate(), d.getMonth() + 1].map(x => String(x).padStart(2, "0")).join(".") + "." + String(d.getFullYear()).slice(2); };
+function blHTML(slug){ if (!blOn) return "";
+  const list = (BL[slug] || []).concat(MINE_BL[slug] || []);
+  return `<h3 class="bl-dau">bình luận${list.length ? `<small>${list.length}</small>` : ""}</h3>` + (list.length ? `<ol class="bl-ds">` + list.map(c =>
+    `<li class="bl-mot"><div class="bl-ai"><b>${esc(c.t)}</b>${c.ban ? `<span class="bl-la" title="bạn của Duyên">${LA}<span class="an-chu">bạn của Duyên</span></span>` : ""}<small>${c.w ? "chờ Duyên đọc" : ngayNgan(c.l)}</small></div><p>${esc(c.m)}</p>` +
+    (c.r ? `<p class="bl-tl"><b>Duyên</b> ${esc(c.r)}</p>` : "") + (c.id && CUA_TOI.has(c.id) ? `<button type="button" class="bl-xoa" data-bl-xoa="${c.id}">xoá</button>` : "") + `</li>`).join("") + `</ol>` : "") +
+    `<button type="button" class="bl-viet" data-bl-viet="${esc(slug)}">${list.length ? "viết thêm" : "viết bình luận"}</button>`;
+}
+// redraw every comment list in the open book and keep the reader on the same page (or move to `toi`)
+function veBL(toi){ const secs = $$(".binh-luan", flow); if (!secs.length) return;
+  if (B.busy){ setTimeout(() => veBL(toi), 300); return; }
+  const sach = document.body.dataset.scene === "sach", cur = sach && currentPost(), off = cur ? B.page - pageOf(cur.firstElementChild) : 0;
+  secs.forEach(s => s.innerHTML = blHTML(s.dataset.bl));
+  if (!sach) return; sizeBook();
+  const el = toi && flow.querySelector(toi); showPage(el ? pageOf(el) : cur ? pageOf(cur.firstElementChild) + off : B.page); }
+async function taiBL(){
+  try { const {data, error} = await SB.from("loi_nhan").select("id,slug,ten,loi,tra_loi,tao_luc,cua_ban").eq("binh_luan", true).eq("cong_khai", true).eq("da_duyet", true).order("tao_luc", {ascending:true}).limit(1000);
+    if (error || !Array.isArray(data)) throw error; for (const k in BL) delete BL[k];
+    data.forEach(c => (BL[c.slug] = BL[c.slug] || []).push({id:c.id, t:c.ten || "một người bạn", m:c.loi, r:c.tra_loi || "", l:c.tao_luc, ban:!!c.cua_ban}));
+    for (const s in MINE_BL){ MINE_BL[s] = MINE_BL[s].filter(x => !(BL[s] || []).some(c => !c.ban && c.m === x.m)); if (!MINE_BL[s].length) delete MINE_BL[s]; }
+    store.set("duyen-bl-cua-toi", MINE_BL); blOn = true;
+  } catch(e){ blOn = false; }   // no binh_luan column yet (SQL not run): no comment section at all
+  veBL(); }
+function batDauBan(c){
+  try { SBF = window.supabase.createClient(c.url, c.key, {auth:{storageKey:"duyen-ban-be", persistSession:true, autoRefreshToken:true, detectSessionInUrl:true}});
+    if (!SBF.auth || !SBF.auth.onAuthStateChange){ SBF = null; return; }
+    // don't call Supabase inside the auth callback itself (supabase-js can deadlock); do it on the next tick
+    SBF.auth.onAuthStateChange((ev, s) => setTimeout(() => datBan(s), 0));
+  } catch(e){ SBF = null; } }
+async function datBan(s){ const u = s && s.user;
+  if ((BAN && BAN.id) === (u && u.id) && (!u || BAN.ten === ((u.user_metadata || {}).ten || "").trim())) return;
+  BAN = u ? {id:u.id, ten:((u.user_metadata || {}).ten || "").trim() || "một người bạn"} : null; CUA_TOI.clear();
+  if (BAN){ try { const {data} = await SBF.from("loi_nhan").select("id").eq("user_id", BAN.id).limit(1000); (data || []).forEach(r => CUA_TOI.add(r.id)); } catch(e){} }
+  veBL(); veHop(); }
+const laBan = () => ($("#bl-hop [name=bl-la]:checked") || {}).value === "ban";
+function veHop(){ if ($("#bl-hop").hidden) return; const ban = laBan();
+  $("#bl-tk").hidden = !ban || !!BAN; $("#bl-form").hidden = ban && !BAN; $("#bl-o-an").hidden = ban;
+  $("#bl-la-ban").hidden = !(ban && BAN);
+  if (ban && BAN) $("#bl-la-ban").innerHTML = `đang viết với tên <b>${esc(BAN.ten)}</b> · <button type="button" id="bl-thoat">đăng xuất</button>`;
+  $("#bl-ghi").textContent = ban ? "hiện lên liền" : "Duyên đọc xong mới hiện lên nha";
+  $$("#bl-tk .bl-tab button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.tk === "moi") === tkMoi));
+  $("#bl-o-ten").hidden = !tkMoi; $("#bl-tk-nut").textContent = tkMoi ? "làm bạn" : "vào";
+  $("#bl-mk").autocomplete = tkMoi ? "new-password" : "current-password";
+  $("#bl-tk-ghi").textContent = tkMoi ? "tên này hiện trên bình luận của bạn" : "bạn bè bình luận là hiện liền, khỏi chờ duyệt"; }
+function moHop(slug){ blSlug = slug; const p = POSTS.find(x => x.s === slug); $("#bl-bai").textContent = p ? p.t : "";
+  const la = BAN ? "ban" : (store.get("duyen-bl-la") === "ban" && SBF ? "ban" : "an");
+  $(`#bl-hop [name=bl-la][value=${la}]`).checked = true; $("#bl-hop [name=bl-la][value=ban]").disabled = !SBF;
+  $("#bl-msg").hidden = $("#bl-tk-msg").hidden = true; if (!$("#bl-ten").value) $("#bl-ten").value = store.get("duyen-ten") || "";
+  $("#bl-hop").hidden = false; veHop(); (laBan() && !BAN ? $(tkMoi ? "#bl-tk-ten" : "#bl-email") : $("#bl-loi")).focus(); }
+function dongHop(){ $("#bl-hop").hidden = true; const b = blSlug && flow.querySelector(`[data-bl-viet="${blSlug}"]`); if (b) b.focus({preventScroll:true}); }
+const baoLoi = (el, t) => { el.hidden = false; el.setAttribute("role", "alert"); el.textContent = t; };
+const loiTk = e => { const m = String((e && e.message) || "");
+  if (/invalid login/i.test(m)) return "email hoặc mật khẩu chưa đúng.";
+  if (/not confirmed/i.test(m)) return "bạn bấm link trong thư xác nhận trước nha.";
+  if (/already (been )?registered/i.test(m)) return "email này làm bạn rồi nè, bấm “đăng nhập” nha.";
+  if (/signups? not allowed|signup.*disabled/i.test(m)) return "Duyên chưa mở đăng ký, bạn viết ẩn danh nha.";
+  if ((e && e.status === 429) || /rate limit|too many|security purposes/i.test(m)) return "đông quá, đợi chút rồi thử lại nha.";
+  if (/password/i.test(m)) return "mật khẩu này yếu quá, thử cái dài hơn nha.";
+  return "chưa được, bạn thử lại sau nha."; };
 /* notes: shared through Supabase when config.js has keys; otherwise kept in this browser */
 let SB = null; const MINE = store.get("duyen-nhan-cua-toi") || {};
 (async function(){ const c = window.DUYEN_SB || {}; if (!c.url || !c.key || !window.supabase) return;
-  try { SB = window.supabase.createClient(c.url, c.key, {auth:{persistSession:false}}); loadLikes();
-    const {data, error} = await SB.from("loi_nhan").select("slug,ten,loi,tra_loi").eq("cong_khai", true).eq("da_duyet", true).not("slug", "is", null).order("tao_luc", {ascending:true}).limit(500);
+  try { SB = window.supabase.createClient(c.url, c.key, {auth:{persistSession:false}}); loadLikes(); taiBL(); batDauBan(c);
+    // paper notes only (not comments); before the comments SQL is run there is no binh_luan column, so ask without it
+    const hoi = moi => { let q = SB.from("loi_nhan").select("slug,ten,loi,tra_loi").eq("cong_khai", true).eq("da_duyet", true); if (moi) q = q.eq("binh_luan", false);
+      return q.not("slug", "is", null).order("tao_luc", {ascending:true}).limit(500); };
+    let {data, error} = await hoi(true); if (error) ({data, error} = await hoi(false));
     if (error) throw error; for (const k in notes) delete notes[k];
     data.forEach(n => (notes[n.slug] = notes[n.slug] || []).push({t:n.ten || "một người bạn", m:n.loi, r:n.tra_loi || ""}));
     for (const s in MINE){ MINE[s] = MINE[s].filter(x => !(notes[s] || []).some(n => n.m === x.m && n.t === x.t)); if (!MINE[s].length) delete MINE[s]; }
@@ -1370,6 +1513,55 @@ $("#form").addEventListener("submit", async e => {
   } catch(err){ msg.hidden = false; msg.setAttribute("role","alert"); msg.textContent = "Chưa gửi được, bạn thử lại sau nha."; }
   btn.disabled = false;
 });
+/* comments: open the card, switch friend/anonymous, sign in or sign up, send, delete your own */
+flow.addEventListener("click", async e => {
+  const v = e.target.closest("[data-bl-viet]"); if (v){ moHop(v.dataset.blViet); return; }
+  const x = e.target.closest("[data-bl-xoa]"); if (!x || !SBF) return; const id = +x.dataset.blXoa;
+  if (xoaBl !== id){ xoaBl = id; x.textContent = "bấm lần nữa để xoá"; setTimeout(() => { if (xoaBl === id && document.contains(x)){ xoaBl = null; x.textContent = "xoá"; } }, 4000); return; }
+  xoaBl = null; x.disabled = true;
+  try { const {error} = await SBF.from("loi_nhan").delete().eq("id", id); if (error) throw error;
+    for (const s in BL) BL[s] = BL[s].filter(c => c.id !== id); CUA_TOI.delete(id); veBL(); $("#bao").textContent = "Đã xoá bình luận"; }
+  catch(err){ x.disabled = false; x.textContent = "chưa xoá được, thử lại nha"; } });
+$("#bl-hop .bl-dong").onclick = dongHop;
+$("#bl-hop").addEventListener("click", async e => {
+  if (e.target === e.currentTarget){ dongHop(); return; }
+  const t = e.target.closest("[data-tk]"); if (t){ tkMoi = t.dataset.tk === "moi"; $("#bl-tk-msg").hidden = true; veHop(); $(tkMoi ? "#bl-tk-ten" : "#bl-email").focus(); return; }
+  if (e.target.id === "bl-thoat" && SBF){ try { await SBF.auth.signOut(); } catch(err){} await datBan(null); $("#bl-email").focus(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#bl-hop").hidden) dongHop(); });
+$$("#bl-hop [name=bl-la]").forEach(r => r.addEventListener("change", () => { veHop(); $("#bl-msg").hidden = $("#bl-tk-msg").hidden = true; }));
+$("#bl-loi").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)){ e.preventDefault(); $("#bl-form").requestSubmit(); } });
+$("#bl-tk").addEventListener("submit", async e => {
+  e.preventDefault(); const email = $("#bl-email").value.trim(), mk = $("#bl-mk").value, ten = $("#bl-tk-ten").value.trim(), msg = $("#bl-tk-msg"), nut = $("#bl-tk-nut");
+  if (!SBF) return baoLoi(msg, "phần bạn bè chưa mở được, bạn viết ẩn danh nha.");
+  if (tkMoi && !ten){ baoLoi(msg, "cho Duyên biết tên bạn nha."); return $("#bl-tk-ten").focus(); }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ baoLoi(msg, "email chưa đúng nè."); return $("#bl-email").focus(); }
+  if (mk.length < 6){ baoLoi(msg, "mật khẩu ít nhất 6 ký tự nha."); return $("#bl-mk").focus(); }
+  nut.disabled = true; msg.hidden = true;
+  try { const r = tkMoi ? await SBF.auth.signUp({email, password:mk, options:{data:{ten}, emailRedirectTo: location.origin + location.pathname}})
+                        : await SBF.auth.signInWithPassword({email, password:mk});
+    if (r.error) throw r.error; $("#bl-mk").value = "";
+    if (r.data && r.data.session){ await datBan(r.data.session); $("#bl-loi").focus(); }
+    else { msg.hidden = false; msg.removeAttribute("role"); msg.textContent = `Duyên vừa gửi thư xác nhận tới ${email}. bấm link trong thư là xong, rồi quay lại đây viết nha.`; }
+  } catch(err){ baoLoi(msg, loiTk(err)); }
+  nut.disabled = false; });
+$("#bl-form").addEventListener("submit", async e => {
+  e.preventDefault(); const m = $("#bl-loi").value.trim(), ban = laBan(), slug = blSlug, msg = $("#bl-msg"), nut = e.target.querySelector("[type=submit]");
+  if (!m){ baoLoi(msg, "bạn chưa viết gì nè."); return $("#bl-loi").focus(); }
+  if ($("#bl-web").value){ dongHop(); return; }
+  if (Date.now() - (store.get("duyen-gui-luc") || 0) < 15000) return baoLoi(msg, "bạn vừa gửi rồi, đợi chút xíu nha.");
+  if (ban && !BAN) return;
+  nut.disabled = true; msg.hidden = true;
+  try {
+    if (ban){ const {data, error} = await SBF.from("loi_nhan").insert({slug, loi:m, binh_luan:true}).select("id,ten,tao_luc"); if (error) throw error;
+      const r = (data || [])[0] || {}; if (r.id) CUA_TOI.add(r.id);
+      (BL[slug] = BL[slug] || []).push({id:r.id, t:r.ten || BAN.ten, m, r:"", l:r.tao_luc || new Date().toISOString(), ban:true});
+    } else { const t = $("#bl-ten").value.trim(); if (!SB) throw new Error("offline");
+      const {error} = await SB.from("loi_nhan").insert({slug, ten:t || null, loi:m, cong_khai:true, binh_luan:true}); if (error) throw error;
+      if (t) store.set("duyen-ten", t); (MINE_BL[slug] = MINE_BL[slug] || []).push({t:t || "một người bạn", m, w:1, l:Date.now()}); store.set("duyen-bl-cua-toi", MINE_BL); }
+    store.set("duyen-gui-luc", Date.now()); store.set("duyen-bl-la", ban ? "ban" : "an"); $("#bl-loi").value = "";
+    dongHop(); veBL(`#p-${slug} .bl-mot:last-child`); $("#bao").textContent = ban ? "Đã đăng bình luận" : "Đã gửi, chờ Duyên đọc";
+  } catch(err){ baoLoi(msg, /trung/.test((err && err.message) || "") ? "bình luận này gửi rồi nè." : "chưa gửi được, bạn thử lại sau nha."); }
+  nut.disabled = false; });
 
 /* ---------- garden ---------- */
 (function(){

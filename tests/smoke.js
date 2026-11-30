@@ -8,12 +8,20 @@ const server = http.createServer((q, r) => { const f = path.join(ROOT, decodeURI
   if (!f.startsWith(ROOT) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
   r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 
-// Fake supabase-js: loi_nhan reads/inserts, luot_thich read (only when window.__likes is set), rpc('thich').
-const FAKE = `window.supabase={createClient(){return{
- from(t){const q={select(){return q},eq(){return q},not(){return q},order(){return q},
-  limit(){return Promise.resolve({data:(window.__rows||[]),error:null})},
-  insert(r){window.__ins=(window.__ins||[]).concat(r);return Promise.resolve({error:null})},
-  then(ok,no){return Promise.resolve(t==='luot_thich'&&window.__likes?{data:window.__likes,error:null}:{data:null,error:{message:'missing'}}).then(ok,no)}};return q},
+// Fake supabase-js: loi_nhan reads/inserts/deletes, luot_thich read (only when window.__likes is set), rpc('thich').
+// Comments (eq binh_luan true) read window.__bl. The friend client (the one created with a storageKey) has auth:
+// password "matkhau" signs in as Lan; window.__confirm makes signUp wait for an email; inserts there go to window.__insBan.
+const FAKE = `window.supabase={createClient(u,k,o){const ban=!!(o&&o.auth&&o.auth.storageKey);let ses=null;const cbs=[];const fire=ev=>cbs.forEach(f=>f(ev,ses));
+ return{auth:ban?{onAuthStateChange(f){cbs.push(f);setTimeout(()=>f('INITIAL_SESSION',ses),0);return{data:{subscription:{unsubscribe(){}}}}},
+   signUp(c){window.__signup=c;if(window.__confirm)return Promise.resolve({data:{user:{id:'u1'},session:null},error:null});ses={user:{id:'u1',user_metadata:c.options.data}};fire('SIGNED_IN');return Promise.resolve({data:{session:ses},error:null})},
+   signInWithPassword(c){if(c.password!=='matkhau')return Promise.resolve({data:{},error:{message:'Invalid login credentials',status:400}});ses={user:{id:'u1',user_metadata:{ten:'Lan'}}};fire('SIGNED_IN');return Promise.resolve({data:{session:ses},error:null})},
+   signOut(){ses=null;fire('SIGNED_OUT');return Promise.resolve({error:null})}}:{},
+ from(t){let bl=false,mine=false,op='select';const q={select(){return q},not(){return q},order(){return q},
+  eq(k,v){if(k==='binh_luan'&&v===true)bl=true;if(k==='user_id')mine=true;if(op==='delete')window.__del=(window.__del||[]).concat([v]);return q},
+  limit(){return Promise.resolve({data:mine?(window.__mine||[]):bl?(window.__bl||[]):(window.__rows||[]),error:null})},
+  insert(r){op='insert';if(ban)window.__insBan=(window.__insBan||[]).concat(r);else window.__ins=(window.__ins||[]).concat(r);return q},
+  delete(){op='delete';return q},
+  then(ok,no){const res=op==='insert'?{data:[{id:900,ten:'Lan',tao_luc:'2026-11-30T10:00:00Z'}],error:null}:op==='delete'?{error:null}:t==='luot_thich'&&window.__likes?{data:window.__likes,error:null}:{data:null,error:{message:'missing'}};return Promise.resolve(res).then(ok,no)}};return q},
  rpc(fn,a){window.__rpc=(window.__rpc||[]).concat([a]);const r=(window.__likes||[]).find(x=>x.slug===a.p_slug)||{so:0};r.so=Math.max(0,r.so+a.p_cong);return Promise.resolve({data:r.so,error:null})}}}};`;
 const URL = `http://localhost:${PORT}/#bai-cach-don-dung-luong-macbook`;
 let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok ? '' : '  got: ' + JSON.stringify(got)}`); if (!ok) failed++; };
@@ -137,6 +145,52 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
     await m.click('#muc-ds button'); await m.waitForTimeout(200);
     check('phone: picking a post jumps there and closes the panel', await m.evaluate(() => document.getElementById('muc').hidden && !book.classList.contains('chrome') && B.page < B.pages - 1));
     await ctx.close(); }
+
+  // comments at the end of a post: friends sign in and show right away, anonymous ones wait for Duyên
+  { const BLROWS = `window.__bl=[{id:5,slug:'cach-don-dung-luong-macbook',ten:'Mai',loi:'hay <b>x</b>',tra_loi:'cảm ơn nha',tao_luc:'2026-11-02T10:00:00Z',cua_ban:false},
+      {id:6,slug:'cach-don-dung-luong-macbook',ten:'Lan',loi:'mình là bạn',tra_loi:null,tao_luc:'2026-11-03T10:00:00Z',cua_ban:true}];`;
+    let c = await open(true, BLROWS);
+    const sec = await c.evaluate(() => { const s = document.querySelector('#p-cach-don-dung-luong-macbook .binh-luan');
+      return { n: s.querySelectorAll('.bl-mot').length, esc: !s.querySelector('.bl-mot p:not(.bl-tl) b') && /hay <b>x<\/b>/.test(s.textContent), tl: /Duyên cảm ơn nha/.test(s.textContent), ban: s.querySelectorAll('.bl-la').length, xoa: s.querySelectorAll('.bl-xoa').length, nhan: Object.keys(notes).length }; });
+    check('comments: listed at the end of the post, text escaped, Duyên\'s reply shown', sec.n === 2 && sec.esc && sec.tl, sec);
+    check('comments: friends get the leaf mark, no delete buttons for strangers', sec.ban === 1 && sec.xoa === 0, sec);
+    await c.evaluate(() => showPage(pageOf(document.querySelector('#p-cach-don-dung-luong-macbook .bl-viet')))); await c.waitForTimeout(200);
+    const nut = await c.evaluate(() => { const r = document.querySelector('#p-cach-don-dung-luong-macbook .bl-viet').getBoundingClientRect(), g = document.querySelector('#g-truoc').getBoundingClientRect(), x = r.left + Math.min(20, r.width / 2), y = r.top + r.height / 2;
+      return { x, y, under: x >= g.left && x <= g.right && y >= g.top && y <= g.bottom }; });
+    await c.mouse.click(nut.x, nut.y); await c.waitForTimeout(200);
+    check('comments: the write button opens the card' + (nut.under ? ' (through the page-turn zone)' : ''), await c.isVisible('#bl-hop') && await c.evaluate(() => document.activeElement.id === 'bl-loi'), nut);
+    check('comments: anonymous by default when not signed in', await c.evaluate(() => document.querySelector('[name=bl-la]:checked').value === 'an' && document.getElementById('bl-tk').hidden));
+    await c.fill('#bl-loi', 'bình luận ẩn danh'); await c.fill('#bl-ten', 'Hoa'); await c.click('#bl-form button[type=submit]'); await c.waitForTimeout(400);
+    check('comments: anonymous comment is sent as a public comment', JSON.stringify(await c.evaluate(() => window.__ins)) === JSON.stringify([{ slug:'cach-don-dung-luong-macbook', ten:'Hoa', loi:'bình luận ẩn danh', cong_khai:true, binh_luan:true }]), await c.evaluate(() => window.__ins));
+    check('comments: it shows as waiting, card closed', await c.isHidden('#bl-hop') && /Hoachờ Duyên đọc/.test(await c.textContent('#p-cach-don-dung-luong-macbook .binh-luan')));
+    await c.context().close();
+
+    c = await open(true, BLROWS);
+    await c.evaluate(() => moHop('cach-don-dung-luong-macbook')); await c.click('.bl-che label:first-child'); await c.waitForTimeout(100);
+    check('comments: friend mode asks to sign in first', await c.isVisible('#bl-tk') && await c.isHidden('#bl-form'));
+    await c.fill('#bl-email', 'lan@vd.com'); await c.fill('#bl-mk', 'saisai'); await c.click('#bl-tk-nut'); await c.waitForTimeout(200);
+    check('comments: wrong password is refused', /chưa đúng/.test(await c.textContent('#bl-tk-msg')) && await c.isHidden('#bl-form'));
+    await c.fill('#bl-mk', 'matkhau'); await c.click('#bl-tk-nut'); await c.waitForTimeout(300);
+    check('comments: signed in, writing as the friend', await c.isHidden('#bl-tk') && /Lan/.test(await c.textContent('#bl-la-ban')) && await c.isHidden('#bl-o-an'));
+    await c.fill('#bl-loi', 'mình đọc rồi'); await c.click('#bl-form button[type=submit]'); await c.waitForTimeout(400);
+    check('comments: friend comment goes through the signed-in client (no name, no approval fields)', JSON.stringify(await c.evaluate(() => window.__insBan)) === JSON.stringify([{ slug:'cach-don-dung-luong-macbook', loi:'mình đọc rồi', binh_luan:true }]) && !(await c.evaluate(() => window.__ins)), await c.evaluate(() => [window.__insBan, window.__ins]));
+    const moi = await c.evaluate(() => { const l = [...document.querySelectorAll('#p-cach-don-dung-luong-macbook .bl-mot')].pop(); return { t: l.textContent, xoa: !!l.querySelector('[data-bl-xoa="900"]'), page: pageOf(l), from: B.page, to: B.page + B.n - 1 }; });
+    check('comments: friend comment shows right away with a delete button, on screen', /Lan/.test(moi.t) && !/chờ/.test(moi.t) && moi.xoa && moi.page >= moi.from && moi.page <= moi.to, moi);
+    await c.evaluate(() => document.querySelector('[data-bl-xoa="900"]').click()); await c.waitForTimeout(100);
+    check('comments: delete asks for a second click', !(await c.evaluate(() => window.__del)) && /lần nữa/.test(await c.evaluate(() => document.querySelector('[data-bl-xoa="900"]').textContent)));
+    await c.evaluate(() => document.querySelector('[data-bl-xoa="900"]').click()); await c.waitForTimeout(300);
+    check('comments: own comment deleted', JSON.stringify(await c.evaluate(() => window.__del)) === '[900]' && (await c.$$('#p-cach-don-dung-luong-macbook .bl-mot')).length === 2);
+    await c.evaluate(() => moHop('cach-don-dung-luong-macbook')); await c.click('#bl-thoat'); await c.waitForTimeout(300);
+    check('comments: sign out goes back to the sign-in form', await c.isVisible('#bl-tk') && await c.evaluate(() => BAN === null));
+    await c.click('[data-tk=moi]'); await c.evaluate(() => { window.__confirm = true; }); await c.fill('#bl-tk-ten', 'Thu'); await c.fill('#bl-email', 'thu@vd.com'); await c.fill('#bl-mk', 'matkhau2'); await c.click('#bl-tk-nut'); await c.waitForTimeout(200);
+    const su = await c.evaluate(() => window.__signup);
+    check('comments: sign up sends the name and asks to confirm by email', su && su.options.data.ten === 'Thu' && /thư xác nhận/.test(await c.textContent('#bl-tk-msg')) && await c.isHidden('#bl-form'), su);
+    await c.keyboard.press('Escape'); check('comments: Escape closes the card', await c.isHidden('#bl-hop'));
+    await c.context().close();
+
+    c = await open(false);
+    check('comments: no comment section when Supabase is off', await c.evaluate(() => [...document.querySelectorAll('.binh-luan')].every(s => !s.innerHTML)));
+    await c.context().close(); }
 
   // admin page: fake supabase with auth; window.__admin decides whether la_quan_tri() says yes
   const FAKE_QT = `(function(){let ses=null;const rows=[

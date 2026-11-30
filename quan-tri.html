@@ -343,7 +343,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const COT = "id,slug,ten,loi,cong_khai,da_duyet,tao_luc,tra_loi,tra_loi_luc";
+const COT = "id,slug,ten,loi,cong_khai,da_duyet,tao_luc,tra_loi,tra_loi_luc", COT_BL = COT + ",binh_luan,cua_ban";
+let coBL = true;   // false until the comments part of supabase.sql is run
 const LOC = {
   cho:   n => n.cong_khai && !n.da_duyet,
   hien:  n => n.cong_khai && n.da_duyet,
@@ -364,20 +365,20 @@ function ve(){
   if (!list.length){ ul.innerHTML = `<li class="trong-qt">${PHONG_BI}${loc === "cho" ? "No letters waiting. Go make some tea ☕" : "Nothing here yet."}</li>`; return; }
   ul.innerHTML = list.map(n => {
     const lop = !n.cong_khai ? "rieng" : n.da_duyet ? "hien" : "cho", ten = esc(n.ten || "một người bạn");
-    const tem = {rieng: "private", hien: "on the page", cho: "waiting"}[lop];
+    const tem = {rieng: "private", hien: "on the page", cho: "waiting"}[lop], loai = n.binh_luan ? (n.cua_ban ? "comment by a friend" : "anonymous comment") : "note";
     const nutDuyet = n.cong_khai ? (n.da_duyet ? `<button type="button" class="nhe" data-viec="an">Hide from page</button>` : `<button type="button" class="xanh" data-viec="duyet">✓ Approve</button>`) : "";
     return `<li class="the-qt ${lop}" data-id="${n.id}">
       <span class="tem-qt">${tem}</span>
       <p class="loi-qt">${esc(n.loi)}</p>
       <p class="ky-qt">— ${ten}</p>
-      <p class="meta-qt"><span>on ${baiCua(n.slug)}</span><span>${esc(ngay(n.tao_luc))}</span></p>
+      <p class="meta-qt"><span>${n.slug ? loai + " on " + baiCua(n.slug) : "letter in the mailbox"}</span><span>${esc(ngay(n.tao_luc))}</span></p>
       ${n.tra_loi ? `<p class="tl-qt"><b>Your reply</b>${esc(n.tra_loi)}</p>` : ""}
       <div class="nut-qt">${nutDuyet}
         <button type="button" class="nhe" data-viec="tra-loi" aria-expanded="false">${n.tra_loi ? "Edit reply" : "Reply"}</button>
         <button type="button" class="nhe" data-viec="xoa" aria-label="Delete the note from ${ten}">${xoaCho === n.id ? "Sure? Click again to delete" : "Delete"}</button>
       </div>
       <div class="viet-qt" hidden>
-        <label class="meta-qt" for="tl-${n.id}">${n.cong_khai ? "Shows under the note on the page (once approved)." : "Private letter: the sender can't see replies, so this is just a note for you."}</label>
+        <label class="meta-qt" for="tl-${n.id}">${n.cong_khai ? `Shows under the ${n.binh_luan ? "comment" : "note"} on the page (once approved).` : "Private letter: the sender can't see replies, so this is just a note for you."}</label>
         <textarea id="tl-${n.id}" maxlength="1000">${esc(n.tra_loi || "")}</textarea>
         <div><button type="button" data-viec="luu-tl">Save reply</button>${n.tra_loi ? `<button type="button" class="nhe" data-viec="bo-tl">Remove reply</button>` : ""}</div>
       </div>
@@ -386,14 +387,16 @@ function ve(){
 
 async function tai(){
   bao("Đang tải…");
-  const {data, error} = await SB.from("loi_nhan").select(COT).order("tao_luc", {ascending:false}).limit(1000);
+  const hoi = () => SB.from("loi_nhan").select(coBL ? COT_BL : COT).order("tao_luc", {ascending:false}).limit(1000);
+  let {data, error} = await hoi();
+  if (error && coBL){ coBL = false; ({data, error} = await hoi()); }
   if (error){ bao("Chưa tải được: " + error.message); return; }
   DS = data || []; bao(""); ve();
 }
 
 async function sua(id, doi, xong){
   bao("Đang lưu…");
-  const {data, error} = await SB.from("loi_nhan").update(doi).eq("id", id).select(COT);
+  const {data, error} = await SB.from("loi_nhan").update(doi).eq("id", id).select(coBL ? COT_BL : COT);
   if (error || !data || !data.length){ bao("Chưa lưu được" + (error ? ": " + error.message : ", có thể tài khoản này không có quyền.")); return; }
   DS = DS.map(n => n.id === id ? data[0] : n); bao(xong); ve();
 }
