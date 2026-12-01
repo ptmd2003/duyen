@@ -23,6 +23,7 @@ Roadmap for the duyen site. Update this with every change (see `.claude/skills/s
 - [X] "chép link bài này" at the end of every post (copies `#bai-<slug>` link); tab title shows the current post
 - [X] Reading log has one source: `read.js` (replaces `read.json` + inline copy)
 - [X] Mobile notes: max 2 papers, clamped to 3 lines (6 on desktop), tap to expand; bottom bar fits one row
+- [X] Desktop notes no longer cover the text: folded to 2 lines in the page margin (width fits the space beside the book), click opens one full note on screen; Tab + Enter work
 - [X] Smoke test covers all of the above (17 checks)
 - [ ] **Owner:** write real epigraphs (`de` in `SKIN`) and add photos (`img` on posts) where wanted
 - [ ] **Owner:** after deploy, check the preview at https://developers.facebook.com/tools/debug/ (and paste a link in Zalo/Messenger)

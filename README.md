@@ -66,6 +66,7 @@ Mọi bình luận đều nằm trong `quan-tri.html` → Mailbox, ghi rõ "comm
 - Lời đề từ của một cuốn: thêm `de:"..."` vào cuốn đó trong `SKIN`.
 
 ## Nhật ký cập nhật
+- 2026-12-01: Lời nhắn dán cạnh sách (trên máy tính) không còn che chữ nữa. Giấy gấp gọn, chỉ hiện 2 dòng ở mép trang; bấm vào thì mở ra đọc hết, bấm lần nữa thì gấp lại.
 - 2026-11-30: Cuối mỗi bài giờ có phần bình luận. Bạn bè tạo tài khoản (tên, email, mật khẩu) thì bình luận hiện liền, có chiếc lá nhỏ cạnh tên, và tự xoá được bình luận của mình. Ai không muốn đăng ký thì viết ẩn danh, chờ Duyên duyệt. Trả lời của Duyên hiện ngay dưới bình luận. Trang quản trị ghi rõ đâu là bình luận của bạn bè, đâu là ẩn danh. Cần làm các bước trong mục "Bật bình luận".
 - 2026-11-30: Bấm vào một bông hoa trên mặt hồ giờ mở một cuốn sách chung có tất cả bài viết ("Những gì mình đã viết"), mới nhất trước, mục lục chia theo năm, mở ngay tới bài vừa bấm. Các cuốn trên kệ vẫn giữ như cũ để chia theo chủ đề. Bốn cuốn nhật ký theo năm cũng được gom lại thành một cuốn "Diary" duy nhất; link cũ kiểu `#sach-nk-2023` vẫn mở được.
 - 2026-11-30: Con mèo, cây treo, nến và cốc bút trên kệ sách được vẽ lại cho giống tranh vẽ tay: nét mực hơi run, màu loang như màu nước. Mèo giờ là mèo tam thể đang ngủ, có râu, chân xếp gọn, đuôi quấn quanh người; nến có nhãn hoa ép; cốc bút thêm cây cọ và nhành oải hương.
