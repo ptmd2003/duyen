@@ -15,7 +15,9 @@ const FAKE = `window.supabase={createClient(u,k,o){const ban=!!(o&&o.auth&&o.aut
  return{auth:ban?{onAuthStateChange(f){cbs.push(f);setTimeout(()=>f('INITIAL_SESSION',ses),0);return{data:{subscription:{unsubscribe(){}}}}},
    signUp(c){window.__signup=c;if(window.__confirm)return Promise.resolve({data:{user:{id:'u1'},session:null},error:null});ses={user:{id:'u1',user_metadata:c.options.data}};fire('SIGNED_IN');return Promise.resolve({data:{session:ses},error:null})},
    signInWithPassword(c){if(c.password!=='matkhau')return Promise.resolve({data:{},error:{message:'Invalid login credentials',status:400}});ses={user:{id:'u1',user_metadata:{ten:'Lan'}}};fire('SIGNED_IN');return Promise.resolve({data:{session:ses},error:null})},
-   signOut(){ses=null;fire('SIGNED_OUT');return Promise.resolve({error:null})}}:{},
+   signOut(){ses=null;fire('SIGNED_OUT');return Promise.resolve({error:null})},
+   updateUser(c){window.__upd=(window.__upd||[]).concat([c]);if(c.data&&ses)ses.user.user_metadata=Object.assign({},ses.user.user_metadata,c.data);return Promise.resolve({data:{user:ses&&ses.user},error:null})},
+   resetPasswordForEmail(e,o){window.__reset=[e,o];return Promise.resolve({data:{},error:null})}}:{},
  from(t){let bl=false,mine=false,op='select';const q={select(){return q},not(){return q},order(){return q},is(){return q},
   eq(k,v){if(k==='binh_luan'&&v===true)bl=true;if(k==='user_id')mine=true;if(op==='delete')window.__del=(window.__del||[]).concat([v]);return q},
   limit(){return Promise.resolve({data:t==='bong_bong'?(window.__bb||[]):mine?(window.__mine||[]):bl?(window.__bl||[]):(window.__rows||[]),error:null})},
@@ -248,6 +250,55 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
     await c.context().close(); }
 
   // admin page: fake supabase with auth; window.__admin decides whether la_quan_tri() says yes
+  // friends' notebook (ban-be.html): cover -> sign in -> letters / comments / account, all through the friend client
+  { const FR = `window.__mine=[{id:5,slug:null,loi:'thư cũ',tra_loi:'cảm ơn <b>nha</b>',tra_loi_luc:'2026-11-30T09:00:00Z',tao_luc:'2026-11-20T10:00:00Z',binh_luan:false,da_duyet:false},
+      {id:6,slug:'cach-don-dung-luong-macbook',loi:'<i>hay</i> quá',tra_loi:null,tao_luc:'2026-11-21T10:00:00Z',binh_luan:true,da_duyet:true},
+      {id:7,slug:'bb-3',loi:'ý nghĩ hay',tra_loi:'hihi',tra_loi_luc:'2026-11-29T09:00:00Z',tao_luc:'2026-11-22T10:00:00Z',binh_luan:true,da_duyet:true}];
+      window.__rows=[{slug:'cach-don-dung-luong-macbook',tieu_de:'cách dọn dung lượng macbook'}];window.__bb=[{id:3,noi_dung:'trời mưa'}];`;
+    const banBe = async (hash, setup) => { const f = await (await b.newContext({ reducedMotion: 'reduce' })).newPage(); f.on('pageerror', e => errs.push(e.message));
+      await f.route('**/config.js', r => r.fulfill({ contentType:'text/javascript', body: 'window.DUYEN_SB={url:"https://x.supabase.co",key:"k"}' }));
+      await f.route('**/supabase.js', r => r.fulfill({ contentType:'text/javascript', body: FAKE }));
+      await f.route('**/ban-be.html', async r => { const res = await r.fetch(); r.fulfill({ response: res, body: (await res.text()).replace(/ integrity="[^"]+"/, '') }); });
+      await f.addInitScript(FR + (setup || '')); await f.goto(`http://localhost:${PORT}/ban-be.html${hash || ''}`); await f.waitForTimeout(400); return f; };
+    check('friends page: supabase-js pinned with SRI', /supabase-js@2\.45\.4\/dist\/umd\/supabase\.js" integrity="sha384-/.test(fs.readFileSync(path.join(ROOT, 'ban-be.html'), 'utf8')));
+    let f = await banBe();
+    check('friends page: cover first, notebook locked', await f.isVisible('#dang-nhap') && await f.evaluate(() => document.querySelector('main').inert && document.getElementById('khu').hidden));
+    await f.fill('#email', 'lan@vd.com'); await f.fill('#mat-khau', 'saisai'); await f.click('#nut-vao'); await f.waitForTimeout(200);
+    check('friends page: wrong password is refused on the cover', /chưa đúng/.test(await f.textContent('#bao-dn')) && await f.isVisible('#dang-nhap'));
+    await f.fill('#mat-khau', 'matkhau'); await f.click('#nut-vao'); await f.waitForTimeout(500);
+    const vao = await f.evaluate(() => ({ cover: document.getElementById('cong').hidden, h1: document.getElementById('ten-toi').textContent, tab: document.querySelector('#khu [aria-pressed=true]').dataset.khu,
+      thu: [...document.querySelectorAll('#thu-ds .the-qt')].map(l => l.textContent.replace(/\s+/g, ' ')), esc: !document.querySelector('#thu-ds .tl-qt b + b') && /cảm ơn <b>nha<\/b>/.test(document.getElementById('thu-ds').textContent), moi: !!document.querySelector('#thu-ds .moi-qt'), badgeBL: document.getElementById('moi-bl').textContent }));
+    check('friends page: signed in, the notebook is theirs, letters first with Duyên\'s reply (escaped, marked new)', vao.cover && vao.h1 === 'góc của Lan' && vao.tab === 'thu' && vao.thu.length === 1 && /thư cũ/.test(vao.thu[0]) && vao.esc && vao.moi && vao.badgeBL === '1', vao);
+    await f.fill('#thu-viet', 'thư mới nè'); await f.click('#thu-form [type=submit]'); await f.waitForTimeout(300);
+    check('friends page: a new letter goes through the friend client as private and tops the list', JSON.stringify(await f.evaluate(() => window.__insBan)) === JSON.stringify([{ slug:null, loi:'thư mới nè', binh_luan:false }])
+      && /thư mới nè/.test(await f.textContent('#thu-ds .the-qt:first-child')) && /hộp thư/.test(await f.textContent('#bao-thu')));
+    await f.click('#khu [data-khu=binh-luan]'); await f.waitForTimeout(150);
+    const bl = await f.evaluate(() => ({ hash: location.hash, n: document.querySelectorAll('#bl-ds .the-qt').length, links: [...document.querySelectorAll('#bl-ds .meta-qt a')].map(a => a.getAttribute('href') + '|' + a.textContent),
+      esc: !document.querySelector('#bl-ds .loi-qt i'), badge: document.getElementById('moi-bl').hidden }));
+    check('friends page: comments list links back to the post / thought by title, escaped; opening clears the badge', bl.hash === '#binh-luan' && bl.n === 2 && bl.esc && bl.badge
+      && bl.links.includes('./#bai-cach-don-dung-luong-macbook|cách dọn dung lượng macbook') && bl.links.includes('./#bb-3|“trời mưa”'), bl);
+    await f.click('[data-xoa="6"]'); await f.waitForTimeout(100);
+    check('friends page: delete asks for a second click', !(await f.evaluate(() => window.__del)) && /lần nữa/.test(await f.textContent('[data-xoa="6"]')));
+    await f.click('[data-xoa="6"]'); await f.waitForTimeout(200);
+    check('friends page: own comment deleted', JSON.stringify(await f.evaluate(() => window.__del)) === '[6]' && (await f.$$('#bl-ds .the-qt')).length === 1);
+    await f.click('#khu [data-khu=tai-khoan]'); await f.fill('#tk-ten', 'Lan Anh'); await f.click('#tk-ten-form [type=submit]'); await f.waitForTimeout(150);
+    check('friends page: rename updates the account name and the header', JSON.stringify(await f.evaluate(() => window.__upd)) === '[{"data":{"ten":"Lan Anh"}}]' && (await f.textContent('#ten-toi')) === 'góc của Lan Anh');
+    await f.fill('#tk-mk', '123'); await f.click('#tk-mk-form [type=submit]'); await f.waitForTimeout(100);
+    check('friends page: short new password refused', /6 ký tự/.test(await f.textContent('#bao-mk')) && (await f.evaluate(() => window.__upd.length)) === 1);
+    await f.click('#dang-xuat'); await f.waitForTimeout(300);
+    check('friends page: closing the notebook signs out and clears it', await f.isVisible('#dang-nhap') && await f.evaluate(() => !document.getElementById('thu-ds').innerHTML && document.getElementById('khu').hidden));
+    await f.context().close();
+    f = await banBe('#quen');
+    check('friends page: #quen opens the forgot-password cover', await f.isHidden('#o-mk') && /đặt lại/.test(await f.textContent('#nut-vao')));
+    await f.fill('#email', 'lan@vd.com'); await f.click('#nut-vao'); await f.waitForTimeout(200);
+    const rs = await f.evaluate(() => window.__reset);
+    check('friends page: reset link comes back to this page', rs && rs[0] === 'lan@vd.com' && /\/ban-be\.html$/.test(rs[1].redirectTo) && /link đặt lại/.test(await f.textContent('#bao-dn')), rs);
+    await f.click('#nut-quen'); await f.click('[data-che=moi]'); await f.fill('#ten', 'Thu'); await f.fill('#email', 'thu@vd.com'); await f.fill('#mat-khau', 'matkhau2');
+    await f.evaluate(() => { window.__confirm = true; }); await f.click('#nut-vao'); await f.waitForTimeout(200);
+    const su = await f.evaluate(() => window.__signup);
+    check('friends page: sign up sends the name and asks to confirm by email', su && su.options.data.ten === 'Thu' && /\/ban-be\.html$/.test(su.options.emailRedirectTo) && /thư xác nhận/.test(await f.textContent('#bao-dn')), su);
+    await f.context().close(); }
+
   const FAKE_QT = `(function(){let ses=null;const rows=[
    {id:1,slug:'cach-don-dung-luong-macbook',ten:'Mai',loi:'<img src=x onerror=alert(1)>chờ',cong_khai:true,da_duyet:false,tao_luc:'2026-11-20T10:00:00Z',tra_loi:null,tra_loi_luc:null},
    {id:2,slug:'cach-don-dung-luong-macbook',ten:null,loi:'đang hiện',cong_khai:true,da_duyet:true,tao_luc:'2026-11-19T10:00:00Z',tra_loi:null,tra_loi_luc:null},

@@ -78,6 +78,9 @@ Supabase → SQL Editor: chạy lại cả file `supabase.sql` (có thêm phần
 - Lời đề từ của một cuốn: thêm `de:"..."` vào cuốn đó trong `SKIN`.
 
 ## Nhật ký cập nhật
+- 2026-12-01: Sửa lỗi tạo tài khoản/đăng nhập báo "email chưa đúng nè" dù email đúng (hay gặp trên iPhone, trong trình duyệt của Messenger): trang tự bỏ dấu cách và ký tự vô hình bàn phím lỡ chèn vào email, và dòng báo lỗi tự biến mất khi bạn gõ lại.
+- 2026-12-01: Hộp tài khoản bạn bè nói thẳng hơn: hai ngăn là "đăng nhập" và "tạo tài khoản", nút cũng ghi y vậy. Nút và ô nhập nhỏ lại cho vừa điện thoại. Khi Supabase hết lượt gửi thư xác nhận (thư miễn phí chỉ được khoảng 2 thư/giờ), trang báo rõ là thử lại sau chừng 1 tiếng thay vì "đông quá".
+- 2026-12-01: Bạn bè có cuốn sổ riêng ở `ban-be.html` (bìa tím, cùng kiểu sổ quản trị của Duyên). Mở sổ là thấy hết thư mình đã gửi Duyên, các bình luận mình đã viết (bấm là về đúng bài), và lời Duyên hồi âm, có nhãn "hồi âm mới". Viết thư mới, xoá thư/bình luận của mình, đổi tên, đổi mật khẩu, quên mật khẩu đều làm ở đây.
 - 2026-12-01: Thanh trên cùng có thêm "mailbox" để viết thư riêng cho Duyên. Viết ẩn danh thì gửi xong là bay luôn; còn đăng nhập làm bạn thì đọc lại được thư mình đã gửi và lời Duyên trả lời ngay trong hộp thư. Duyên trả lời thư như cũ trong trang quản trị.
 - 2026-12-01: Bong bóng giờ là từng ý nghĩ rời, không còn chuỗi trên trang (chuỗi chỉ Duyên thấy trong trang quản trị). Mỗi lần ghé, vài ý nghĩ ngẫu nhiên trôi lững lờ trên mặt hồ, rê chuột lại gần là né đi, thỉnh thoảng vỡ rồi nổi lên lại thành một ý nghĩ khác.
 - 2026-12-01: Gộp "để lại lời nhắn" vào bình luận. Nút dưới sách giờ là "Bình luận", ai cũng viết được, hiện liền, không cần chờ duyệt; Duyên xoá hoặc ẩn bình luận spam trong trang quản trị. Các lời nhắn đã dán lên trang trước đây sẽ thành bình luận của bài đó (sau khi chạy phần SQL mới).

@@ -137,12 +137,14 @@ I. Embeds and links lost in the WordPress import ✅
 - [X] Comments at the end of every post (`loi_nhan.binh_luan`): friends sign up / sign in with email + password (own client, session in localStorage `duyen-ban-be`), their comments show right away with a leaf mark and they can delete their own; anonymous comments wait for approval. Trigger `nguoi_gui` sets the friend's name/approval server-side; anon can no longer read `user_id`. Admin mailbox labels friend vs anonymous comments
 - [X] Links and buttons on the page under the page-turn zones (`.goc`) get the click instead of turning the page
 - [X] Comments SQL applied on the live DB (2026-12-01); sign-ups on, "Confirm email" on, anonymous sign-ins off, Site URL + Redirect URL = https://ptmd2003.github.io/duyen/
-- [ ] Comments: "forgot password" (reset email + set a new password on the site), change display name
-- [ ] Custom SMTP for sign-up emails if many friends join (Supabase's built-in sender only sends a few per hour)
+- [X] Comments: "forgot password" and change display name (in `ban-be.html`)
+- [ ] Custom SMTP for sign-up emails, or turn off "Confirm email" in Supabase Auth: the built-in sender hit its limit (~2/hour) on 2026-12-01 and blocked a friend's sign-up (`over_email_send_rate_limit`)
+- [X] Sign-in box: email is cleaned of invisible characters before checking, stale errors clear on typing, plain labels "đăng nhập" / "tạo tài khoản", smaller buttons on phones, clear message for the email rate limit
 - [ ] Email notification on new note (Database Webhook → Edge Function)
 - [X] Mailbox in the nav (`#nut-thu`): opens the comment card in letter mode (`moHop(null)`). Anonymous letters are private and can't be read back; signed-in friends see their sent letters + Duyên's replies (`taiThu()`/`veThu()`). Old hidden `#hop-thu` code removed
 - [ ] **Owner:** run the last part of `supabase.sql` ("Bình luận không cần duyệt + hộp thư cho bạn bè"); until then friend letters fail with "chưa gửi được"
-- [ ] Mailbox: a little badge when Duyên replied to a friend's letter
+- [X] Friends' notebook `ban-be.html` (reuses the admin notebook look, lilac cover): sign in / become a friend / forgot password on the cover; tabs Thư (write + read back letters and Duyên's replies), Bình luận (all their comments linked to the post or thought, delete own), Tài khoản (change name, change password; reset-password emails land here). "hồi âm mới" badge per tab for replies since the last visit. Session shared with the main site (`duyen-ban-be`); comment card links to it ("sổ của bạn", "quên mật khẩu?")
+- [ ] **Owner:** Supabase → Authentication → URL Configuration → add `https://ptmd2003.github.io/duyen/ban-be.html` to Redirect URLs (else reset/confirm links fall back to the home page)
 - [X] Paper notes merged into comments: the bottom-bar button is now "Bình luận" and opens the comment card for the post being read; the "dán lên trang" form is gone. Anyone can comment and it shows right away (trigger `nguoi_gui` approves anonymous comments); Duyên deletes/hides spam in `quan-tri.html`. No "waiting for Duyên" copy anywhere. Old pinned notes still display until the SQL turns them into comments
 - [ ] **Owner:** run the "Bình luận không cần duyệt" part of `supabase.sql` (until then anonymous comments show for the writer but disappear on reload until approved)
 - [ ] Pinned paper notes on pages: maybe let Duyên pin her own notes from the admin (decide)

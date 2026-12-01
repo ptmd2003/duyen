@@ -259,6 +259,8 @@ mark.hl.on{background-size:100% 100%}
 #bl-loi::placeholder,.bl-o input::placeholder{color:#8C9A80}
 .bl-la-ban{margin:0 0 10px;font-size:14px;color:#4C5A41}
 .bl-la-ban b{font-family:var(--f-hand);font-weight:400;font-size:17px;color:#26301F}
+.bl-la-ban a,.bl-quen{color:#4C5A41;text-underline-offset:3px}
+.bl-quen{display:inline-block;margin-top:8px;font-size:13px}.bl-quen[hidden]{display:none}
 .bl-la-ban button{min-height:32px;padding:0;border:0;background:none;font:inherit;color:#4C5A41;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .bl-msg{margin:0 0 8px;font-size:13px;line-height:1.45;color:#4C5A41}
 .bl-msg[role=alert]{color:#8A2E3C}
@@ -276,7 +278,8 @@ mark.hl.on{background-size:100% 100%}
 .thu-trong{margin:0;font-size:13px;color:#7A8A6A}
 .bl-cuoi{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .bl-cuoi small{font-size:12px;line-height:1.4;color:#7A8A6A}
-.bl-nut{flex:none;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:#26301F;color:#FBF8EC;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.bl-nut{flex:none;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:#26301F;color:#FBF8EC;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+@media (max-width:520px){.bl-giay{padding:18px 16px 14px}.bl-giay h3{font-size:23px}.bl-che label{min-height:36px;font-size:13px}.bl-tab button{min-height:36px;font-size:13px}.bl-o{margin-bottom:8px;font-size:12px}.bl-o input{padding:8px 11px}.bl-nut{min-height:38px;padding:0 16px;font-size:13px}.bl-cuoi small{font-size:11px}}
 .bl-nut[disabled]{opacity:.5}
 
 /* thoughts: bubbles drifting on the pond, each opens a paper slip with one thought, a like and comments */
@@ -858,12 +861,13 @@ body.lat-trang #giay{opacity:0;transition:opacity .12s}
     <label><input type="radio" name="bl-la" value="an">ẩn danh</label>
   </div>
   <form id="bl-tk" novalidate hidden aria-label="Tài khoản bạn bè">
-    <div class="bl-tab"><button type="button" data-tk="vao" aria-pressed="true">đăng nhập</button><button type="button" data-tk="moi" aria-pressed="false">làm bạn mới</button></div>
+    <div class="bl-tab"><button type="button" data-tk="vao" aria-pressed="true">đăng nhập</button><button type="button" data-tk="moi" aria-pressed="false">tạo tài khoản</button></div>
     <label class="bl-o" id="bl-o-ten" hidden>tên hiện trên bình luận<input id="bl-tk-ten" maxlength="40" autocomplete="nickname"></label>
     <label class="bl-o">email<input id="bl-email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false"></label>
     <label class="bl-o">mật khẩu<input id="bl-mk" type="password" autocomplete="current-password"></label>
     <p class="bl-msg" id="bl-tk-msg" hidden></p>
-    <div class="bl-cuoi"><small id="bl-tk-ghi"></small><button class="bl-nut" id="bl-tk-nut" type="submit">vào</button></div>
+    <div class="bl-cuoi"><small id="bl-tk-ghi"></small><button class="bl-nut" id="bl-tk-nut" type="submit">đăng nhập</button></div>
+    <a class="bl-quen" id="bl-quen" href="ban-be.html#quen">quên mật khẩu?</a>
   </form>
   <form id="bl-form" novalidate aria-label="Bình luận">
     <p class="bl-la-ban" id="bl-la-ban" hidden></p>
@@ -1457,9 +1461,9 @@ function veHop(){ if ($("#bl-hop").hidden) return; const ban = laBan(), thu = bl
   $("#bl-ghi").textContent = thu && !ban ? "thư ẩn danh gửi đi là bay luôn, không xem lại được đâu nha" : "";
   $("#bl-tk").hidden = !ban || !!BAN; $("#bl-form").hidden = ban && !BAN; $("#bl-o-an").hidden = ban;
   $("#bl-la-ban").hidden = !(ban && BAN);
-  if (ban && BAN) $("#bl-la-ban").innerHTML = `đang viết với tên <b>${esc(BAN.ten)}</b> · <button type="button" id="bl-thoat">đăng xuất</button>`;
+  if (ban && BAN) $("#bl-la-ban").innerHTML = `đang viết với tên <b>${esc(BAN.ten)}</b> · <a href="ban-be.html">sổ của bạn</a> · <button type="button" id="bl-thoat">đăng xuất</button>`;
   $$("#bl-tk .bl-tab button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.tk === "moi") === tkMoi));
-  $("#bl-o-ten").hidden = !tkMoi; $("#bl-tk-nut").textContent = tkMoi ? "làm bạn" : "vào";
+  $("#bl-o-ten").hidden = !tkMoi; $("#bl-quen").hidden = tkMoi; $("#bl-tk-nut").textContent = tkMoi ? "tạo tài khoản" : "đăng nhập";
   $("#bl-mk").autocomplete = tkMoi ? "new-password" : "current-password";
   $("#bl-tk-ghi").textContent = tkMoi ? "tên này hiện trên bình luận của bạn" : thu ? "đăng nhập để đọc lại thư đã gửi" : ""; }
 function moHop(slug){ blSlug = slug; const p = POSTS.find(x => x.s === slug), y = /^bb-/.test(slug), thu = slug === null;
@@ -1474,9 +1478,11 @@ function dongHop(){ $("#bl-hop").hidden = true; const b = blTu && !blTu.hidden ?
 const baoLoi = (el, t) => { el.hidden = false; el.setAttribute("role", "alert"); el.textContent = t; };
 const loiTk = e => { const m = String((e && e.message) || "");
   if (/invalid login/i.test(m)) return "email hoặc mật khẩu chưa đúng.";
+  if (/email.*invalid|invalid.*email/i.test(m)) return "email chưa đúng nè.";
   if (/not confirmed/i.test(m)) return "bạn bấm link trong thư xác nhận trước nha.";
-  if (/already (been )?registered/i.test(m)) return "email này làm bạn rồi nè, bấm “đăng nhập” nha.";
+  if (/already (been )?registered/i.test(m)) return "email này có tài khoản rồi, bấm “đăng nhập” nha.";
   if (/signups? not allowed|signup.*disabled/i.test(m)) return "Duyên chưa mở đăng ký, bạn viết ẩn danh nha.";
+  if ((e && e.code === "over_email_send_rate_limit") || /email rate limit/i.test(m)) return "nay nhiều bạn đăng ký quá, thư xác nhận chưa gửi kịp. bạn thử lại sau chừng 1 tiếng nha.";
   if ((e && e.status === 429) || /rate limit|too many|security purposes/i.test(m)) return "đông quá, đợi chút rồi thử lại nha.";
   if (/password/i.test(m)) return "mật khẩu này yếu quá, thử cái dài hơn nha.";
   return "chưa được, bạn thử lại sau nha."; };
@@ -1553,11 +1559,12 @@ $("#bl-hop").addEventListener("click", async e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#bl-hop").hidden) dongHop(); });
 $$("#bl-hop [name=bl-la]").forEach(r => r.addEventListener("change", () => { veHop(); $("#bl-msg").hidden = $("#bl-tk-msg").hidden = true; }));
 $("#bl-loi").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)){ e.preventDefault(); $("#bl-form").requestSubmit(); } });
+$("#bl-tk").addEventListener("input", () => { $("#bl-tk-msg").hidden = true; });
 $("#bl-tk").addEventListener("submit", async e => {
-  e.preventDefault(); const email = $("#bl-email").value.trim(), mk = $("#bl-mk").value, ten = $("#bl-tk-ten").value.trim(), msg = $("#bl-tk-msg"), nut = $("#bl-tk-nut");
+  e.preventDefault(); const email = $("#bl-email").value.normalize("NFKC").replace(/[\s\u00AD\u180E\u200B-\u200F\u2028-\u202F\u205F-\u2064\uFEFF]/g, ""), mk = $("#bl-mk").value, ten = $("#bl-tk-ten").value.trim(), msg = $("#bl-tk-msg"), nut = $("#bl-tk-nut");
   if (!SBF) return baoLoi(msg, "phần bạn bè chưa mở được, bạn viết ẩn danh nha.");
   if (tkMoi && !ten){ baoLoi(msg, "cho Duyên biết tên bạn nha."); return $("#bl-tk-ten").focus(); }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ baoLoi(msg, "email chưa đúng nè."); return $("#bl-email").focus(); }
+  if (!/^[^@]+@[^@]+\.[^@]+$/.test(email)){ baoLoi(msg, "email chưa đúng nè."); return $("#bl-email").focus(); }
   if (mk.length < 6){ baoLoi(msg, "mật khẩu ít nhất 6 ký tự nha."); return $("#bl-mk").focus(); }
   nut.disabled = true; msg.hidden = true;
   try { const r = tkMoi ? await SBF.auth.signUp({email, password:mk, options:{data:{ten}, emailRedirectTo: location.origin + location.pathname}})
