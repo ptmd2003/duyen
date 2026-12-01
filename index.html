@@ -1539,7 +1539,7 @@ function veTrangThu(){ if (!trangThu()) return; $("#s-thu [name=ht-la][value=ban
   const ban = htLaBan();
   $("#bl-tk").hidden = !ban || !!BAN; $("#ht-nut").hidden = ban && !BAN; $("#ht-o-an").hidden = ban; $("#ht-ban").hidden = !(ban && BAN);
   if (ban && BAN) $("#ht-ban").innerHTML = `ký tên <b>${esc(BAN.ten)}</b> · <a href="ban-be.html">sổ của bạn</a> · <button type="button" id="ht-thoat">đăng xuất</button>`;
-  $("#ht-ghi").textContent = !ban ? "thư ẩn danh gửi đi là bay luôn, không xem lại được đâu nha" : BAN ? "thư nằm lại bên cạnh, Duyên hồi âm là bạn đọc được" : "";
+  $("#ht-ghi").textContent = ban && BAN ? "thư nằm lại bên cạnh, Duyên hồi âm là bạn đọc được" : "";
   $("#ht-cu").hidden = !(ban && BAN); if (ban && BAN){ if (THU) veThu(); else taiThu(); }
   veTk(); }
 function moHop(slug){ blSlug = slug; const p = POSTS.find(x => x.s === slug), y = /^bb-/.test(slug);

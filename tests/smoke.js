@@ -201,7 +201,7 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
     const m = await c.evaluate(() => ({ scene: document.body.dataset.scene, on: document.getElementById('s-thu').classList.contains('on'), hash: location.hash,
       cur: document.getElementById('nut-thu').getAttribute('aria-current'), pop: document.getElementById('bl-hop').hidden, an: document.querySelector('#s-thu [name=ht-la][value=an]').checked,
       list: document.getElementById('ht-cu').hidden, hint: document.getElementById('ht-ghi').textContent, title: document.title }));
-    check('mailbox: nav link opens its own page, anonymous by default, no popup', m.scene === 'thu' && m.on && m.hash === '#thu' && m.cur === 'page' && m.pop && m.an && m.list && /không xem lại/.test(m.hint) && /hộp thư/.test(m.title), m);
+    check('mailbox: nav link opens its own page, anonymous by default, no popup', m.scene === 'thu' && m.on && m.hash === '#thu' && m.cur === 'page' && m.pop && m.an && m.list && m.hint === '' && /hộp thư/.test(m.title), m);
     const dai = 'thư '.repeat(150).trim();
     await c.fill('#ht-loi', dai); await c.fill('#ht-ten', 'Hoa'); await c.click('#ht-nut'); await c.waitForTimeout(300);
     check('mailbox: anonymous letter (longer than a comment) is private, no post, not a comment', JSON.stringify(await c.evaluate(() => window.__ins)) === JSON.stringify([{ slug:null, ten:'Hoa', loi:dai, cong_khai:false }]) && /hộp thư/.test(await c.textContent('#ht-msg')) && await c.inputValue('#ht-loi') === '', await c.evaluate(() => window.__ins));
