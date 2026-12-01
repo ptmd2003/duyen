@@ -229,3 +229,23 @@ create policy "ban be doc cua minh" on public.loi_nhan for select to authenticat
 drop policy if exists "ban be xoa cua minh" on public.loi_nhan;
 create policy "ban be xoa cua minh" on public.loi_nhan for delete to authenticated using (user_id = (select auth.uid()));
 grant insert (slug, loi, binh_luan) on public.loi_nhan to authenticated;
+
+-- ---------- Thoughts / bong bóng (chạy lại được nhiều lần) ----------
+-- Ý nghĩ ngắn Duyên ghi vội, nổi lên thành bong bóng trên mặt nước. tiep_cua = id ý nghĩ đầu chuỗi (viết tiếp thành chuỗi).
+-- Bình luận và lượt thích dùng lại loi_nhan / luot_thich với slug 'bb-<id ý nghĩ đầu chuỗi>'.
+create table if not exists public.bong_bong (
+  id bigint generated always as identity primary key,
+  noi_dung text not null check (char_length(noi_dung) between 1 and 2000),
+  tiep_cua bigint references public.bong_bong(id) on delete cascade,
+  an boolean not null default false,          -- true = ẩn khỏi trang
+  tao_luc timestamptz not null default now()
+);
+create index if not exists bong_bong_tiep_cua on public.bong_bong (tiep_cua);
+alter table public.bong_bong enable row level security;
+drop policy if exists "doc bong bong" on public.bong_bong;
+create policy "doc bong bong" on public.bong_bong for select to anon using (an = false);
+drop policy if exists "quan tri bong bong" on public.bong_bong;
+create policy "quan tri bong bong" on public.bong_bong for all to authenticated using ((select public.la_quan_tri())) with check ((select public.la_quan_tri()));
+revoke all on public.bong_bong from anon, authenticated;
+grant select on public.bong_bong to anon;
+grant select, insert, update, delete on public.bong_bong to authenticated;

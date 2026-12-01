@@ -100,13 +100,23 @@ I. Embeds and links lost in the WordPress import ✅
 - [X] Restored dropped links/video in 4 posts (macbook, thư viện sách nói, học tiếng Nhật, UX/UI resources)
 - [ ] Images inside posts were also dropped by the import (~13 across 6 posts on WordPress); bring them over if wanted
 
+## Phase 3.5: Thoughts (bubbles) ✅
+
+- [X] `bong_bong` table (`noi_dung, tiep_cua, an, tao_luc`; anon reads non-hidden, only admin writes) in `supabase.sql`
+- [ ] **Owner:** run the "Thoughts / bong bóng" part of `supabase.sql` in SQL Editor (until then: no bubbles, admin tab says so)
+- [X] Admin "Thoughts" tab, first and focused: one box, ⌘/Ctrl+Enter, draft kept on the device, "+ continue" threads, hide/show a whole thread, delete (two clicks), "make it a post?" over 80 words
+- [X] Pond: one bubble per thread (newest 5), no labels; bubbles wobble, now and then one pops into a ripple and rises again; still with reduced motion
+- [X] Tap a bubble: paper slip with the thread, like (`luot_thich` slug `bb-<id>`), comments (`loi_nhan` slug `bb-<id>`, friend + anonymous); `#bb-<id>` links open it
+- [ ] Edit a thought after posting (now: delete and write again)
+- [ ] Older threads beyond the newest 5 aren't reachable on the site; add a way if Duyên wants an archive
+
 ## Phase 3: Supabase does more
 
 - [X] Posts and reading log in Supabase (`bai_viet`, `sach_doc`; anon reads non-hidden, admin writes). Site waits ≤2.5s for them, else uses the built-in copy (`POSTS` in `index.html`, `read.js`)
 - [X] Admin page: "Bài viết" tab (write / edit / draft / delete posts; link made from the title, locked after first save) and "Sổ đọc" tab (add / edit / delete books)
 - [X] `du-lieu-ban-dau.sql` seeds the 23 posts + 44 books; `tools/dong-bo.js keo` pulls Supabase back into the built-in copy
 - [X] Fetch starts in `<head>` with a preconnect; page stays hidden (water colour) until the app runs, 1.5s cap
-- [ ] **Owner:** run `supabase.sql`, then `du-lieu-ban-dau.sql` in SQL Editor
+- [X] **Owner:** run `supabase.sql`, then `du-lieu-ban-dau.sql` in SQL Editor
 - [ ] Refresh the built-in copy now and then (`node tools/dong-bo.js keo`, commit)
 - [ ] Photo upload from the editor (Supabase Storage) instead of pasting an image link
 - [ ] Lighter loads: fetch only the post list up front, paragraphs when a book opens (today every visit loads the text twice: inline + Supabase)

@@ -9,7 +9,7 @@ const server = http.createServer((q, r) => { const f = path.join(ROOT, decodeURI
   r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 
 // Fake supabase-js: loi_nhan reads/inserts/deletes, luot_thich read (only when window.__likes is set), rpc('thich').
-// Comments (eq binh_luan true) read window.__bl. The friend client (the one created with a storageKey) has auth:
+// Comments (eq binh_luan true) read window.__bl; thoughts (bong_bong) read window.__bb. The friend client (the one created with a storageKey) has auth:
 // password "matkhau" signs in as Lan; window.__confirm makes signUp wait for an email; inserts there go to window.__insBan.
 const FAKE = `window.supabase={createClient(u,k,o){const ban=!!(o&&o.auth&&o.auth.storageKey);let ses=null;const cbs=[];const fire=ev=>cbs.forEach(f=>f(ev,ses));
  return{auth:ban?{onAuthStateChange(f){cbs.push(f);setTimeout(()=>f('INITIAL_SESSION',ses),0);return{data:{subscription:{unsubscribe(){}}}}},
@@ -18,7 +18,7 @@ const FAKE = `window.supabase={createClient(u,k,o){const ban=!!(o&&o.auth&&o.aut
    signOut(){ses=null;fire('SIGNED_OUT');return Promise.resolve({error:null})}}:{},
  from(t){let bl=false,mine=false,op='select';const q={select(){return q},not(){return q},order(){return q},
   eq(k,v){if(k==='binh_luan'&&v===true)bl=true;if(k==='user_id')mine=true;if(op==='delete')window.__del=(window.__del||[]).concat([v]);return q},
-  limit(){return Promise.resolve({data:mine?(window.__mine||[]):bl?(window.__bl||[]):(window.__rows||[]),error:null})},
+  limit(){return Promise.resolve({data:t==='bong_bong'?(window.__bb||[]):mine?(window.__mine||[]):bl?(window.__bl||[]):(window.__rows||[]),error:null})},
   insert(r){op='insert';if(ban)window.__insBan=(window.__insBan||[]).concat(r);else window.__ins=(window.__ins||[]).concat(r);return q},
   delete(){op='delete';return q},
   then(ok,no){const res=op==='insert'?{data:[{id:900,ten:'Lan',tao_luc:'2026-11-30T10:00:00Z'}],error:null}:op==='delete'?{error:null}:t==='luot_thich'&&window.__likes?{data:window.__likes,error:null}:{data:null,error:{message:'missing'}};return Promise.resolve(res).then(ok,no)}};return q},
@@ -192,6 +192,34 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
     check('comments: no comment section when Supabase is off', await c.evaluate(() => [...document.querySelectorAll('.binh-luan')].every(s => !s.innerHTML)));
     await c.context().close(); }
 
+  // thoughts: one bubble per thread on the pond, no labels; tapping one opens the thread with likes + comments
+  { const BB = `window.__bb=[{id:1,noi_dung:'trời <b>mưa</b> quá',tiep_cua:null,tao_luc:'2026-11-29T10:00:00Z'},{id:2,noi_dung:'mà vẫn thích',tiep_cua:1,tao_luc:'2026-11-29T10:05:00Z'},
+      {id:3,noi_dung:'cái khác',tiep_cua:null,tao_luc:'2026-11-20T10:00:00Z'},{id:4,noi_dung:'con của chuỗi đã ẩn',tiep_cua:99,tao_luc:'2026-11-21T10:00:00Z'}];
+      window.__likes=[{slug:'bb-1',so:2}];window.__bl=[{id:7,slug:'bb-1',ten:'Mai',loi:'mình cũng vậy',tra_loi:null,tao_luc:'2026-11-29T12:00:00Z',cua_ban:false}];`;
+    let c = await open(true, BB);
+    await c.evaluate(() => { location.hash = '#nuoc'; }); await c.waitForTimeout(700);
+    const ao = await c.evaluate(() => { const bs = [...document.querySelectorAll('#bt-ao .bt-bong')]; return { n: bs.length, text: document.getElementById('bt-ao').innerText.trim(), lbl: bs.every(b => /ý nghĩ/.test(b.getAttribute('aria-label'))) }; });
+    check('thoughts: one bubble per visible thread, no visible text', ao.n === 2 && ao.text === '' && ao.lbl, ao);
+    await c.click('.bt-bong[data-bb="1"]'); await c.waitForSelector('#bt-giay:not([hidden])', { timeout: 3000 }).catch(() => {});
+    const giay = await c.evaluate(() => ({ open: !document.getElementById('bt-giay').hidden, n: document.querySelectorAll('#bt-ds .bt-mot').length, esc: !document.querySelector('#bt-ds b') && /trời <b>mưa<\/b> quá/.test(document.getElementById('bt-ds').textContent),
+      like: document.querySelector('#bt-thich .so-thich').textContent, bl: /mình cũng vậy/.test(document.getElementById('bt-bl').textContent), hash: location.hash }));
+    check('thoughts: tapping a bubble opens the thread, escaped, with likes and comments', giay.open && giay.n === 2 && giay.esc && giay.like === '2' && giay.bl && giay.hash === '#bb-1', giay);
+    await c.click('#bt-thich'); await c.waitForTimeout(200);
+    check('thoughts: like uses the thought slug', JSON.stringify(await c.evaluate(() => window.__rpc)) === '[{"p_slug":"bb-1","p_cong":1}]' && (await c.textContent('#bt-thich .so-thich')) === '3');
+    await c.click('#bt-bl .bl-viet'); await c.waitForTimeout(200);
+    await c.fill('#bl-loi', 'trả lời ý nghĩ'); await c.click('#bl-form button[type=submit]'); await c.waitForTimeout(400);
+    check('thoughts: a reply is a comment on bb-<id>, shows as waiting in the slip', JSON.stringify((await c.evaluate(() => window.__ins))[0]) === JSON.stringify({ slug:'bb-1', ten:null, loi:'trả lời ý nghĩ', cong_khai:true, binh_luan:true })
+      && /chờ Duyên đọc/.test(await c.textContent('#bt-bl')) && await c.isVisible('#bt-giay'), await c.evaluate(() => window.__ins));
+    await c.keyboard.press('Escape'); await c.waitForTimeout(100);
+    check('thoughts: Escape closes the slip and clears the link', await c.isHidden('#bt-giay') && (await c.evaluate(() => location.hash)) === '', await c.evaluate(() => location.hash));
+    await c.context().close();
+    c = await open(true, BB); await c.evaluate(() => { location.hash = '#bb-3'; }); await c.waitForTimeout(1400);
+    check('thoughts: a #bb-<id> link opens that thought on the pond', await c.evaluate(() => document.body.dataset.scene === 'nuoc' && !document.getElementById('bt-giay').hidden && /cái khác/.test(document.getElementById('bt-ds').textContent)));
+    await c.context().close();
+    c = await open(true); await c.evaluate(() => { location.hash = '#nuoc'; }); await c.waitForTimeout(700);
+    check('thoughts: no bubbles when there are none (or no table yet)', (await c.$$('#bt-ao .bt-bong')).length === 0);
+    await c.context().close(); }
+
   // admin page: fake supabase with auth; window.__admin decides whether la_quan_tri() says yes
   const FAKE_QT = `(function(){let ses=null;const rows=[
    {id:1,slug:'cach-don-dung-luong-macbook',ten:'Mai',loi:'<img src=x onerror=alert(1)>chờ',cong_khai:true,da_duyet:false,tao_luc:'2026-11-20T10:00:00Z',tra_loi:null,tra_loi_luc:null},
@@ -200,6 +228,8 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
    const T={loi_nhan:rows,
     bai_viet:[{slug:'bai-cu',tieu_de:'bài cũ',ngay:'2024-03-01',muc:'diary',doan:['một','hai'],cau_noi_bat:null,anh:null,anh_mo_ta:null,an:false},
               {slug:'nhap',tieu_de:'bài nháp',ngay:'2025-01-01',muc:'notes',doan:['x'],cau_noi_bat:null,anh:null,anh_mo_ta:null,an:true}],
+    bong_bong:[{id:20,noi_dung:'ý nghĩ <i>đầu</i>',tiep_cua:null,an:false,tao_luc:'2026-11-29T10:00:00Z'},{id:21,noi_dung:'viết tiếp',tiep_cua:20,an:false,tao_luc:'2026-11-29T11:00:00Z'},
+               {id:22,noi_dung:'đang ẩn',tiep_cua:null,an:true,tao_luc:'2026-11-20T10:00:00Z'}],
     sach_doc:[{id:10,ten:'Sách A',tac_gia:'B',dang_doc:true,nam:null,diem:null,doc_lai:false,thu_tu:0},{id:11,ten:'Sách C',tac_gia:null,dang_doc:false,nam:2025,diem:4.5,doc_lai:true,thu_tu:1}]};
    window.__ops=[];window.__T=T;
    window.supabase={createClient(){return{
@@ -208,7 +238,7 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
      signOut(){ses=null;return Promise.resolve({})}},
     rpc(fn){return Promise.resolve({data:fn==='la_quan_tri'&&!!window.__admin,error:null})},
     from(t){const rows=T[t];let op='select',val=null,id=null,key='id';const q={select(){return q},order(){return q},limit(){return q},
-     update(v){op='update';val=v;return q},delete(){op='delete';return q},insert(v){op='insert';val=v;return q},eq(k,v){key=k;id=v;return q},
+     update(v){op='update';val=v;return q},delete(){op='delete';return q},insert(v){op='insert';val=v;return q},eq(k,v){key=k;id=v;return q},in(k,v){key=k;id=v[0];window.__in=v;return q},
      then(ok,no){window.__ops.push([op,id,val]);window.__bang=t;let data=rows;
       if(op==='insert'){const r=Object.assign({id:100+rows.length},val);rows.push(r);data=[r]}
       if(op==='update'){const r=rows.find(x=>x[key]===id);Object.assign(r,val);data=[r]}
@@ -231,6 +261,27 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
   check('admin: a non-admin account is turned away', /không phải/.test(await q.textContent('#bao-dn')) && !(await q.isVisible('#hop')));
   q = await admin(true);
   await q.fill('#email', 'a@b.c'); await q.fill('#mat-khau', 'dung'); await q.click('#nut-vao'); await q.waitForTimeout(300);
+  // thoughts: the notebook opens on the quick-capture box
+  check('thoughts admin: opens first, threads listed, text escaped', await q.isVisible('#nghi') && await q.evaluate(() => document.activeElement.id !== 'x') && (await q.$$('#bb-ds .chuoi-bb')).length === 2
+    && (await q.$$('#bb-ds .chuoi-bb:first-child ol > li')).length === 2 && !(await q.$('#bb-ds p i')) && await q.isVisible('.an-bb'), await q.textContent('#bb-ds'));
+  check('thoughts admin: mailbox badge still loads', (await q.textContent('#so-cho')) === '1', await q.textContent('#so-cho'));
+  await q.fill('#bb-viet', 'nghĩ vu vơ'); await q.reload(); await q.waitForTimeout(400);
+  check('thoughts admin: unsent draft survives a reload', (await q.inputValue('#bb-viet')) === 'nghĩ vu vơ');
+  if (await q.isVisible('#dang-nhap')){ await q.fill('#email', 'a@b.c'); await q.fill('#mat-khau', 'dung'); await q.click('#nut-vao'); await q.waitForTimeout(300); }
+  await q.press('#bb-viet', 'Control+Enter'); await q.waitForTimeout(200);
+  let bo = await q.evaluate(() => [__bang].concat(__ops.filter(o => o[0] === 'insert').pop()));
+  check('thoughts admin: Ctrl+Enter floats a new thought', bo[0] === 'bong_bong' && bo[3].noi_dung === 'nghĩ vu vơ' && bo[3].tiep_cua === null && (await q.inputValue('#bb-viet')) === '' && /Floating on the pond/.test(await q.textContent('#bao-bb')), bo);
+  await q.click('#bb-ds [data-tiep="20"]'); await q.fill('#bb-viet', 'rồi sao nữa'); await q.click('#bb-gui'); await q.waitForTimeout(200);
+  bo = await q.evaluate(() => __ops.filter(o => o[0] === 'insert').pop());
+  check('thoughts admin: + continue adds to that thread', bo[2].tiep_cua === 20 && bo[2].noi_dung === 'rồi sao nữa' && await q.isHidden('#bb-tiep'), bo);
+  await q.fill('#bb-viet', Array(90).fill('chữ').join(' '));
+  check('thoughts admin: a long one offers to become a post', await q.isVisible('#bb-dai'));
+  await q.click('#bb-thanh-bai'); await q.waitForTimeout(200);
+  check('thoughts admin: "make it a post" moves the text into the editor', await q.isVisible('#soan') && (await q.inputValue('#s-noi-dung')).startsWith('chữ chữ') && (await q.evaluate(() => localStorage.getItem('duyen-bb-nhap'))) === null);
+  await q.click('#soan-ve'); await q.click('#soan-ve'); await q.click('[data-khu=nghi]'); await q.waitForTimeout(200);
+  await q.click('[data-chuoi="20"] [data-an-bb]'); await q.waitForTimeout(200);
+  check('thoughts admin: hide hides the whole thread', JSON.stringify(await q.evaluate(() => [__ops.filter(o => o[0] === 'update').pop()[2], window.__in])) === '[{"an":true},[20,21,104]]', await q.evaluate(() => [__ops.filter(o => o[0] === 'update').pop(), window.__in]));
+  await q.click('[data-khu=hop]'); await q.waitForTimeout(300);
   check('admin: waiting notes listed, text escaped', await q.isVisible('#hop') && (await q.$$('#ds .the-qt')).length === 1 && !(await q.$('#ds img')) && /waiting/.test(await q.textContent('#ds')), await q.textContent('#ds'));
   check('admin: tab counts', (await q.$$eval('.tab-qt .dem-qt', e => e.map(x => x.textContent).join())) === '1,1,1,3', await q.$$eval('.tab-qt .dem-qt', e => e.map(x => x.textContent).join()));
   await q.click('[data-viec=duyet]'); await q.waitForTimeout(200);

@@ -109,8 +109,31 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .trang-qt::before{content:"";position:absolute;top:0;bottom:0;left:56px;width:1.5px;background:rgba(232,140,160,.55)}
 .trang-qt::after{content:"";position:absolute;top:34px;bottom:34px;left:16px;width:22px;background:radial-gradient(circle,rgba(31,51,35,.28) 5px,rgba(31,51,35,.08) 6px,transparent 7px) 0 0/22px 64px repeat-y}
 @keyframes len-qt{from{opacity:0;transform:translateY(14px)}}
-#hop,#bai,#so,#soan,#bai-ds-khung{animation:hien-qt .35s ease}
+#nghi,#hop,#bai,#so,#soan,#bai-ds-khung{animation:hien-qt .35s ease}
 @keyframes hien-qt{from{opacity:0;transform:translateY(6px)}}
+/* thoughts: quick capture + threads */
+.viet-bb{position:relative;margin:0 0 26px;padding:18px 18px 12px;background:#FFFDF6;border-radius:3px;box-shadow:0 1px 2px rgba(31,51,35,.12),0 14px 24px -12px rgba(31,51,35,.35)}
+.tiep-bb{display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:6px 6px 6px 12px;border-left:3px solid var(--lilac);background:#F4F0FC;font-size:13px;color:var(--muted)}
+.tiep-bb span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tiep-bb button{min-height:32px;width:32px;padding:0;background:none;color:var(--ink);font-size:20px}
+#bb-viet{display:block;width:100%;min-height:120px;padding:0 2px;border:0;resize:vertical;background:linear-gradient(transparent 31px,rgba(122,142,168,.32) 31px) local 0 0/100% 32px;font-family:var(--f-hand);font-size:20px;line-height:32px}
+#bb-viet:focus{outline:none}
+.cuoi-bb{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:10px}
+.cuoi-bb .dem-chu{margin-left:0;flex:1}
+.dai-bb{font-family:var(--f-hand);font-size:16px;color:#7A4E5C}
+.dai-bb button{min-height:32px;padding:0 4px;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;font:inherit}
+#bb-ds{display:grid;gap:18px;margin:0;padding:0;list-style:none}
+.chuoi-bb{position:relative;padding:18px 18px 12px;background:#FFFDF6;border-radius:3px;box-shadow:0 1px 2px rgba(31,51,35,.1),0 10px 20px -12px rgba(31,51,35,.3)}
+.chuoi-bb.an-bb{opacity:.6;background:repeating-linear-gradient(-45deg,#FFFDF6 0 12px,#F6F1E1 12px 14px)}
+.chuoi-bb ol{margin:0;padding:0;list-style:none}
+.chuoi-bb li{position:relative;padding:0 0 12px 22px}
+.chuoi-bb li::before{content:"";position:absolute;left:4px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--lilac)}
+.chuoi-bb li:not(:last-child)::after{content:"";position:absolute;left:8px;top:22px;bottom:0;width:1px;background:rgba(110,90,168,.4)}
+.chuoi-bb p{margin:0;font-family:var(--f-hand);font-size:19px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.chuoi-bb small{font-size:12px;color:var(--muted)}
+.chuoi-bb li button{min-height:28px;padding:0 6px;margin-left:6px;background:none;color:#8A3B4F;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.chuoi-bb .nut-qt{padding-top:10px;border-top:1px dashed rgba(76,90,65,.3)}
+.tem-bb{margin-left:auto;font-size:12px;color:var(--muted)}
 /* mailbox */
 .tab-qt{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:0;list-style:none}
 .tab-qt button{min-height:36px;padding:0 16px;border-radius:2px;background:rgba(185,168,230,.25);color:var(--ink);font-size:14px;transform:rotate(-.8deg);clip-path:polygon(3% 0,97% 0,100% 22%,98% 50%,100% 78%,97% 100%,3% 100%,0 78%,2% 50%,0 22%)}
@@ -227,9 +250,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   .muc-luc .mo-qt{grid-template-columns:50px 1fr}.muc-qt{grid-column:2}
   .chong-sach .gay-qt{flex-wrap:wrap;padding:8px 22px 8px 28px}.phai-gay{flex-direction:row;gap:8px}
 }
-@media (max-width:440px){.khu-qt{gap:3px;padding-left:6px}.khu-qt button{padding:0 11px;gap:6px;font-size:14px}.khu-qt svg{display:none}}
+@media (max-width:440px){.khu-qt{gap:3px;padding-left:6px}.khu-qt button{padding:0 10px;gap:5px;font-size:13.5px}.khu-qt svg{display:none}}
+@media (max-width:380px){.khu-qt{gap:2px;padding-left:2px}.khu-qt button{padding:0 8px;font-size:13px}}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion: reduce){#cong::before,.la-qt,.ruy-qt,.trang-qt,#hop,#bai,#so,#soan,#bai-ds-khung,#cong.gap-qt,#cong.gap-qt #dang-nhap{animation:none}.the-qt,.gay-qt,.khu-qt button{transition:none}#dang-nhap,#dang-nhap.lac-qt{animation:none;transition:none}#cong.mo-qt{animation:none;opacity:0}}
+@media (prefers-reduced-motion: reduce){#cong::before,.la-qt,.ruy-qt,.trang-qt,#nghi,#hop,#bai,#so,#soan,#bai-ds-khung,#cong.gap-qt,#cong.gap-qt #dang-nhap{animation:none}.the-qt,.gay-qt,.khu-qt button{transition:none}#dang-nhap,#dang-nhap.lac-qt{animation:none;transition:none}#cong.mo-qt{animation:none;opacity:0}}
 </style>
 </head>
 <body>
@@ -277,12 +301,24 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   </header>
 
   <nav id="khu" class="khu-qt" hidden aria-label="Sections">
-    <button type="button" data-khu="hop" aria-pressed="true" style="--mau:#F7BECB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/></svg>Mailbox<span class="so-cho" id="so-cho" hidden></span></button>
+    <button type="button" data-khu="nghi" aria-pressed="true" style="--mau:#CFE3F2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="9" cy="14" r="6"/><circle cx="17.5" cy="6.5" r="3"/><path d="M6.5 11.5a3 3 0 0 1 2.5-1.5" stroke-linecap="round"/></svg>Thoughts</button>
+    <button type="button" data-khu="hop" aria-pressed="false" style="--mau:#F7BECB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/></svg>Mailbox<span class="so-cho" id="so-cho" hidden></span></button>
     <button type="button" data-khu="bai" aria-pressed="false" style="--mau:#CDBFF0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/></svg>Writing</button>
     <button type="button" data-khu="so" aria-pressed="false" style="--mau:#B5D3A4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h5v15H4zM9 7h5v13H9zM14.5 6.5l4-1 3 13.5-4 1z"/></svg>Bookshelf</button>
   </nav>
 
   <div class="trang-qt" id="trang" hidden>
+  <section id="nghi" hidden>
+    <form class="viet-bb" id="bb-form" novalidate>
+      <p class="tiep-bb" id="bb-tiep" hidden><span id="bb-tiep-chu"></span><button type="button" id="bb-bo-tiep" aria-label="Don't continue, start a new thought">×</button></p>
+      <label for="bb-viet" class="an-chu">A thought</label>
+      <textarea id="bb-viet" maxlength="2000" placeholder="what's on your mind?"></textarea>
+      <div class="cuoi-bb"><span class="dem-chu" id="bb-dem"></span><span class="dai-bb" id="bb-dai" hidden>getting long… <button type="button" id="bb-thanh-bai">make it a post?</button></span><button type="submit" id="bb-gui">Let it float ○</button></div>
+      <p class="bao-qt" id="bao-bb" role="status"></p>
+    </form>
+    <p class="thong-ke" id="tk-bb"></p>
+    <ul id="bb-ds"></ul>
+  </section>
   <section id="hop" hidden>
     <ul class="tab-qt" role="list">
       <li><button type="button" data-loc="cho" aria-pressed="true">Waiting<span class="dem-qt"></span></button></li>
@@ -354,7 +390,9 @@ const LOC = {
 let SB = null, DS = [], loc = "cho", xoaCho = null;
 
 function ngay(t){ try { return new Date(t).toLocaleString("en-GB", {day:"numeric", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit"}); } catch(e){ return ""; } }
-function baiCua(slug){ return slug ? `<a href="./#bai-${encodeURIComponent(slug)}" target="_blank" rel="noopener">${esc(slug.replace(/-/g, " "))}</a>` : "the mailbox"; }
+function baiCua(slug){ if (/^bb-\d+$/.test(slug)){ const c = (BB || []).find(x => "bb-" + x.id === slug), t = c ? c.ds[0].noi_dung.replace(/\s+/g, " ") : "";
+    return `<a href="./#${slug}" target="_blank" rel="noopener">the thought ${t ? "“" + esc(t.length > 40 ? t.slice(0, 38) + "…" : t) + "”" : "#" + slug.slice(3)}</a>`; }
+  return slug ? `<a href="./#bai-${encodeURIComponent(slug)}" target="_blank" rel="noopener">${esc(slug.replace(/-/g, " "))}</a>` : "the mailbox"; }
 function bao(t){ $("#bao").textContent = t || ""; }
 
 const PHONG_BI = `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="16" width="48" height="34" rx="3"/><path d="M8 19l24 17 24-17"/><path d="M44 8c2 3 6 3 8 0" stroke-linecap="round"/></svg>`;
@@ -421,14 +459,14 @@ $("#ds").addEventListener("click", async e => {
 $$(".tab-qt button").forEach(b => b.onclick = () => { loc = b.dataset.loc; xoaCho = null; bao(""); ve(); });
 
 /* ---------- phần: lời nhắn / bài viết / sổ đọc ---------- */
-let khu = "hop";
-const TEN_KHU = {hop: "Mailbox", bai: "Writing", so: "Bookshelf"};
-function an(){ ["#hop", "#bai", "#so", "#toi", "#khu", "#trang"].forEach(id => $(id).hidden = true); }
+let khu = "nghi";
+const TEN_KHU = {nghi: "Thoughts", hop: "Mailbox", bai: "Writing", so: "Bookshelf"};
+function an(){ ["#nghi", "#hop", "#bai", "#so", "#toi", "#khu", "#trang"].forEach(id => $(id).hidden = true); }
 function moKhu(k, dau){
   if (!dau && k !== khu && !boQua()) return;
-  khu = k; ["hop", "bai", "so"].forEach(x => $("#" + x).hidden = x !== k);
+  khu = k; ["nghi", "hop", "bai", "so"].forEach(x => $("#" + x).hidden = x !== k);
   $$(".khu-qt button").forEach(b => b.setAttribute("aria-pressed", b.dataset.khu === k)); $("#ten-khu").textContent = TEN_KHU[k];
-  if (k === "hop") tai(); if (k === "bai"){ dongSoan(); taiBai(); } if (k === "so") taiSach();
+  if (k === "nghi"){ taiBB(); $("#bb-viet").focus({preventScroll:true}); } if (k === "hop") tai(); if (k === "bai"){ dongSoan(); taiBai(); } if (k === "so") taiSach();
 }
 $$(".khu-qt button").forEach(b => b.onclick = () => moKhu(b.dataset.khu));
 
@@ -520,6 +558,72 @@ $("#s-xoa").onclick = async () => {
   BAI = BAI.filter(b => b.slug !== slug); ban = false; dongSoan(); veBai(); $("#bao-bai").textContent = "Đã xoá bài. (Bản dự phòng trong trang vẫn còn bài này tới khi Claude chạy dong-bo keo.)";
 };
 
+/* ---------- thoughts (bong_bong) ----------
+   Quick capture: one box, ⌘/Ctrl+Enter, draft kept on this device. "+ continue" adds to a thread (tiep_cua = first thought's id).
+   Comments and likes on the site use the slug "bb-<first id>". */
+let BB = [], bbTiep = null, xoaBB = null;
+const NHAP_BB = "duyen-bb-nhap", DAI_BB = 80;
+const nho = { get(){ try { return JSON.parse(localStorage.getItem(NHAP_BB)) || {}; } catch(e){ return {}; } },
+  set(v){ try { v.t ? localStorage.setItem(NHAP_BB, JSON.stringify(v)) : localStorage.removeItem(NHAP_BB); } catch(e){} } };
+const baoBB = t => { $("#bao-bb").textContent = t || ""; };
+function luc(t){ const s = (Date.now() - new Date(t)) / 1e3;
+  return s < 60 ? "just now" : s < 3600 ? `${s / 60 | 0} min ago` : s < 86400 ? `${s / 3600 | 0} h ago` : ngay(t); }
+async function taiBB(){
+  const {data, error} = await SB.from("bong_bong").select("id,noi_dung,tiep_cua,an,tao_luc").order("tao_luc", {ascending:true}).limit(2000);
+  if (error){ $("#tk-bb").textContent = /bong_bong/.test(error.message || "") ? "No thoughts table yet. Run the “Thoughts” part of supabase.sql first." : "Couldn't load: " + error.message; return; }
+  BB = data.filter(x => !x.tiep_cua).map(g => ({id:g.id, an:g.an, ds:[g].concat(data.filter(x => x.tiep_cua === g.id))}));
+  BB.forEach(c => c.moi = c.ds[c.ds.length - 1].tao_luc); BB.sort((a, b) => a.moi < b.moi ? 1 : -1);
+  if (bbTiep) datTiep(BB.some(c => c.id === bbTiep) ? bbTiep : null);
+  veBB(); if (DS.length) ve();
+}
+function veBB(){
+  const n = BB.reduce((m, c) => m + c.ds.length, 0);
+  $("#tk-bb").textContent = n ? `${n} thought${n > 1 ? "s" : ""} floating` + (BB.some(c => c.an) ? ` · ${BB.filter(c => c.an).length} hidden` : "") : "";
+  $("#bb-ds").innerHTML = BB.map(c => { const bl = DS.filter(x => x.slug === "bb-" + c.id).length;
+    return `<li class="chuoi-bb${c.an ? " an-bb" : ""}" data-chuoi="${c.id}"><ol>` + c.ds.map(x =>
+      `<li><p>${esc(x.noi_dung)}</p><small>${esc(luc(x.tao_luc))}</small><button type="button" data-xoa-bb="${x.id}">${xoaBB === x.id ? (x.id === c.id && c.ds.length > 1 ? "deletes the whole thread, sure?" : "sure? click again") : "delete"}</button></li>`).join("") +
+      `</ol><div class="nut-qt"><button type="button" class="nhe" data-tiep="${c.id}">+ continue</button><button type="button" class="nhe" data-an-bb="${c.id}">${c.an ? "Show again" : "Hide"}</button>` +
+      (c.an ? "" : `<a class="nut-lk" href="./#bb-${c.id}" target="_blank" rel="noopener">View ↗</a>`) +
+      `<span class="tem-bb">${bl ? `${bl} comment${bl > 1 ? "s" : ""}` : ""}</span></div></li>`; }).join("")
+    || `<li class="trong-qt">${n ? "" : "Nothing floating yet. Write the first one up there ✿"}</li>`;
+}
+function datTiep(id){ bbTiep = id; const c = BB.find(x => x.id === id);
+  $("#bb-tiep").hidden = !c; if (c) $("#bb-tiep-chu").textContent = "continuing: " + c.ds[c.ds.length - 1].noi_dung.replace(/\s+/g, " ");
+  $("#bb-viet").placeholder = c ? "and then…" : "what's on your mind?"; luuNhap(); }
+function luuNhap(){ nho.set({t: $("#bb-viet").value, tiep: bbTiep}); }
+function demBB(){ const n = ($("#bb-viet").value.match(/\S+/g) || []).length;
+  $("#bb-dem").textContent = n ? `${n} word${n > 1 ? "s" : ""}` : (matchMedia("(pointer:fine)").matches ? "⌘/Ctrl + Enter to send" : "");
+  $("#bb-dai").hidden = n <= DAI_BB; }
+(function(){ const d = nho.get(); if (d.t) $("#bb-viet").value = d.t; bbTiep = d.tiep || null; demBB(); })();
+$("#bb-viet").addEventListener("input", () => { demBB(); luuNhap(); baoBB(""); });
+$("#bb-viet").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)){ e.preventDefault(); $("#bb-form").requestSubmit(); } });
+$("#bb-bo-tiep").onclick = () => { datTiep(null); $("#bb-viet").focus(); };
+$("#bb-thanh-bai").onclick = () => { const t = $("#bb-viet").value; moKhu("bai"); if (khu !== "bai") return; moSoan(null);
+  $("#s-noi-dung").value = t; ban = true; veTT(); demChu(); $("#bb-viet").value = ""; datTiep(null); demBB(); };
+$("#bb-form").addEventListener("submit", async e => {
+  e.preventDefault(); const t = $("#bb-viet").value.trim(), nut = $("#bb-gui");
+  if (!t){ baoBB("Nothing written yet."); $("#bb-viet").focus(); return; }
+  nut.disabled = true; baoBB("Floating…");
+  const {data, error} = await SB.from("bong_bong").insert({noi_dung: t, tiep_cua: bbTiep}).select("id,noi_dung,tiep_cua,an,tao_luc");
+  nut.disabled = false;
+  if (error || !data || !data.length){ baoBB("Didn't save" + (error ? ": " + error.message : ".")); return; }
+  $("#bb-viet").value = ""; datTiep(null); demBB(); baoBB("Floating on the pond now ○"); await taiBB(); $("#bb-viet").focus();
+});
+$("#bb-ds").addEventListener("click", async e => {
+  const tiep = e.target.closest("[data-tiep]");
+  if (tiep){ datTiep(+tiep.dataset.tiep); window.scrollTo({top: 0, behavior: "smooth"}); $("#bb-viet").focus({preventScroll:true}); return; }
+  const anB = e.target.closest("[data-an-bb]");
+  if (anB){ const c = BB.find(x => x.id === +anB.dataset.anBb); if (!c) return; anB.disabled = true;
+    const {error} = await SB.from("bong_bong").update({an: !c.an}).in("id", c.ds.map(x => x.id));
+    if (error){ anB.disabled = false; baoBB("Didn't change: " + error.message); return; }
+    baoBB(c.an ? "Floating again." : "Hidden from the pond."); taiBB(); return; }
+  const x = e.target.closest("[data-xoa-bb]"); if (!x) return; const id = +x.dataset.xoaBb;
+  if (xoaBB !== id){ xoaBB = id; veBB(); setTimeout(() => { if (xoaBB === id){ xoaBB = null; veBB(); } }, 4000); return; }
+  xoaBB = null; const {data, error} = await SB.from("bong_bong").delete().eq("id", id).select("id");
+  if (error || !data || !data.length){ baoBB("Didn't delete" + (error ? ": " + error.message : ".")); return; }
+  baoBB("Deleted."); taiBB();
+});
+
 /* ---------- sổ đọc ---------- */
 const COT_SACH = "id,ten,tac_gia,dang_doc,nam,diem,doc_lai,thu_tu";
 let SACH = [], suaSach = null, xoaSach = null;
@@ -605,7 +709,7 @@ async function vao(session){
   const {data: la, error} = await SB.rpc("la_quan_tri");
   if (error || la !== true){ await SB.auth.signOut(); an(); khoa(true); lac();
     $("#bao-dn").textContent = error ? "Chưa kiểm tra được quyền: " + error.message : "Tài khoản này không phải tài khoản quản trị."; return; }
-  $("#toi-email").textContent = session.user.email || ""; moKhoa(); $("#toi").hidden = $("#khu").hidden = $("#trang").hidden = false; veDau(); moKhu(khu, true);
+  $("#toi-email").textContent = session.user.email || ""; moKhoa(); $("#toi").hidden = $("#khu").hidden = $("#trang").hidden = false; veDau(); moKhu(khu, true); if (khu !== "hop") tai();
 }
 
 $("#dang-nhap").addEventListener("submit", async e => {
@@ -617,7 +721,7 @@ $("#dang-nhap").addEventListener("submit", async e => {
   if (error){ $("#bao-dn").textContent = error.status === 400 ? "Sai email hoặc mật khẩu." : "Chưa đăng nhập được: " + error.message; lac(); $("#mat-khau").select(); return; }
   $("#mat-khau").value = ""; $("#mat-khau").type = "password"; $("#xem-mk").setAttribute("aria-pressed", "false"); vao(data.session);
 });
-$("#dang-xuat").onclick = async () => { if (!boQua()) return; await SB.auth.signOut(); DS = []; BAI = []; SACH = []; $("#ds").innerHTML = $("#bai-ds").innerHTML = $("#so-ds").innerHTML = ""; vao(null); const c = $("#cong"); c.classList.add("gap-qt"); setTimeout(() => c.classList.remove("gap-qt"), 900); };
+$("#dang-xuat").onclick = async () => { if (!boQua()) return; await SB.auth.signOut(); DS = []; BAI = []; SACH = []; BB = []; $("#ds").innerHTML = $("#bai-ds").innerHTML = $("#so-ds").innerHTML = $("#bb-ds").innerHTML = ""; vao(null); const c = $("#cong"); c.classList.add("gap-qt"); setTimeout(() => c.classList.remove("gap-qt"), 900); };
 
 (async function(){
   const c = window.DUYEN_SB || {};

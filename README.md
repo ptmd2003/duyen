@@ -8,7 +8,7 @@ Trang chạy tại https://ptmd2003.github.io/duyen/. Đẩy lên nhánh `main` 
 - `index.html`: toàn bộ trang (giao diện, bài viết, sổ đọc sách)
 - `tex/`, `art/`: vân gỗ, vải, giấy và tranh gáy sách
 - `read.js`: bản dự phòng của sổ đọc sách (bản chính giờ nằm trên Supabase, sửa trong trang quản trị)
-- `quan-tri.html`: trang riêng của Duyên (cần đăng nhập): lời nhắn, viết/sửa bài, sổ đọc
+- `quan-tri.html`: trang riêng của Duyên (cần đăng nhập): bong bóng (ý nghĩ ngắn), lời nhắn, viết/sửa bài, sổ đọc
 - `du-lieu-ban-dau.sql`: chép bài viết và sổ đọc có sẵn lên Supabase (chạy một lần)
 - `tools/dong-bo.js`: kéo bài/sách từ Supabase về `index.html` + `read.js` để bản dự phòng luôn mới
 - `config.js`: địa chỉ Supabase và khoá publishable (công khai được)
@@ -45,6 +45,18 @@ Mọi bình luận đều nằm trong `quan-tri.html` → Mailbox, ghi rõ "comm
 3. Cũng ở đó, nên để bật "Confirm email": bạn mới phải bấm link trong thư xác nhận rồi mới bình luận được, đỡ bị máy spam bằng email giả. Lưu ý: email mặc định của Supabase chỉ gửi được vài thư mỗi giờ. Nếu nhiều bạn đăng ký cùng lúc thì cài SMTP riêng (Authentication → Emails → SMTP Settings), hoặc tắt "Confirm email" (khi đó email nào cũng đăng ký được, bình luận hiện liền).
 4. Authentication → URL Configuration: Site URL là `https://ptmd2003.github.io/duyen/`, và thêm địa chỉ đó vào Redirect URLs, để link trong thư xác nhận đưa bạn về lại trang.
 
+## Bong bóng (ý nghĩ vu vơ)
+- Mở `quan-tri.html`: ngăn **Thoughts** mở ra đầu tiên, con trỏ nằm sẵn trong ô viết. Gõ xong bấm "Let it float ○" (hoặc ⌘/Ctrl + Enter). Đang gõ dở mà tắt trang thì lần sau mở lại vẫn còn.
+- Viết tiếp một ý cũ: bấm "+ continue" dưới ý đó, rồi viết như thường. Các ý nối nhau thành một chuỗi.
+- Viết dài quá 80 chữ thì hiện "make it a post?": bấm vào là chữ chuyển sang ô viết bài.
+- Trên trang: mỗi chuỗi là một bong bóng trên mặt hồ (5 chuỗi mới nhất), không có chữ nào chỉ dẫn. Thỉnh thoảng một bong bóng vỡ thành gợn nước rồi nổi lên lại. Bấm vào thì mở tờ giấy có cả chuỗi, nút thích và bình luận.
+- Bình luận trên bong bóng là bình luận bình thường (bạn bè hiện liền, ẩn danh chờ duyệt), nằm trong Mailbox với chữ "on the thought …".
+- "Hide" ẩn cả chuỗi khỏi hồ, "Show again" cho hiện lại; "delete" xoá một ý (xoá ý đầu tiên là xoá cả chuỗi).
+- Link riêng cho một chuỗi: `…/duyen/#bb-<số>` (nút "View ↗").
+
+### Bật bong bóng (làm một lần)
+Supabase → SQL Editor: chạy lại cả file `supabase.sql` (có thêm phần "Thoughts / bong bóng"). Chưa chạy thì hồ chỉ không có bong bóng, không hỏng gì.
+
 ## Viết và sửa bài
 - Mở `quan-tri.html` → **Bài viết**. "+ Viết bài mới" hoặc bấm vào một bài để sửa. Lưu xong, tải lại trang chính là thấy.
 - Mỗi lần xuống dòng là một đoạn mới. Link YouTube để riêng một dòng sẽ thành video; gắn link: `[chữ](https://…)`.
@@ -66,6 +78,7 @@ Mọi bình luận đều nằm trong `quan-tri.html` → Mailbox, ghi rõ "comm
 - Lời đề từ của một cuốn: thêm `de:"..."` vào cuốn đó trong `SKIN`.
 
 ## Nhật ký cập nhật
+- 2026-12-01: Có "bong bóng" cho những ý nghĩ vu vơ. Duyên ghi nhanh trong ngăn Thoughts của trang quản trị (mở ra là viết được liền, viết tiếp thành chuỗi như Threads). Trên mặt hồ, mỗi chuỗi là một bong bóng trong veo, thỉnh thoảng vỡ thành gợn nước; bấm vào thì đọc được cả chuỗi, thả tim và bình luận. Cần chạy lại `supabase.sql` (mục "Bật bong bóng").
 - 2026-12-01: Lời nhắn dán cạnh sách (trên máy tính) không còn che chữ nữa. Giấy gấp gọn, chỉ hiện 2 dòng ở mép trang; bấm vào thì mở ra đọc hết, bấm lần nữa thì gấp lại.
 - 2026-11-30: Cuối mỗi bài giờ có phần bình luận. Bạn bè tạo tài khoản (tên, email, mật khẩu) thì bình luận hiện liền, có chiếc lá nhỏ cạnh tên, và tự xoá được bình luận của mình. Ai không muốn đăng ký thì viết ẩn danh, chờ Duyên duyệt. Trả lời của Duyên hiện ngay dưới bình luận. Trang quản trị ghi rõ đâu là bình luận của bạn bè, đâu là ẩn danh. Cần làm các bước trong mục "Bật bình luận".
 - 2026-11-30: Bấm vào một bông hoa trên mặt hồ giờ mở một cuốn sách chung có tất cả bài viết ("Những gì mình đã viết"), mới nhất trước, mục lục chia theo năm, mở ngay tới bài vừa bấm. Các cuốn trên kệ vẫn giữ như cũ để chia theo chủ đề. Bốn cuốn nhật ký theo năm cũng được gom lại thành một cuốn "Diary" duy nhất; link cũ kiểu `#sach-nk-2023` vẫn mở được.

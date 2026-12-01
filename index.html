@@ -288,6 +288,37 @@ mark.hl.on{background-size:100% 100%}
 .bl-nut{flex:none;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:#26301F;color:#FBF8EC;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
 .bl-nut[disabled]{opacity:.5}
 
+/* thoughts: bubbles on the pond, each opens a paper slip with the thread, likes and comments */
+#bt-ao{position:absolute;inset:0;pointer-events:none}
+.bt-bong{position:absolute;width:calc(var(--d)*1px);height:calc(var(--d)*1px);margin:calc(var(--d)*-.5px) 0 0 calc(var(--d)*-.5px);padding:0;border:0;border-radius:50%;background:none;pointer-events:auto;cursor:pointer;animation:bt-len 3.2s cubic-bezier(.2,.7,.3,1) both}
+.bt-bong::before{content:"";position:absolute;inset:-12px;border-radius:50%}
+.bt-bong i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,0) 22%),radial-gradient(circle at 70% 78%,rgba(255,236,246,.55),rgba(255,255,255,0) 40%),radial-gradient(circle,rgba(255,255,255,.06) 52%,rgba(226,240,255,.5) 70%,rgba(206,190,246,.6) 86%,rgba(255,255,255,.85) 100%);box-shadow:0 4px 10px rgba(40,90,60,.18);animation:bt-lac calc(var(--t)*1s) ease-in-out infinite alternate;animation-delay:calc(var(--t)*-.4s)}
+.bt-bong:hover i,.bt-bong:focus-visible i{box-shadow:0 0 0 3px rgba(255,255,255,.5),0 6px 14px rgba(40,90,60,.25)}
+.bt-bong:focus-visible{outline:2px solid #3A5C33;outline-offset:6px}
+.bt-bong.vo{animation:bt-vo .34s ease-out forwards}
+@keyframes bt-len{from{opacity:0;transform:translateY(70px) scale(.4)}to{opacity:1;transform:none}}
+@keyframes bt-lac{from{transform:translate(-3px,3px) scale(1,.97)}to{transform:translate(3px,-5px) scale(.97,1.02)}}
+@keyframes bt-vo{to{opacity:0;transform:scale(1.5)}}
+#bt-giay{position:fixed;inset:0;z-index:55;display:grid;place-items:center;padding:16px;background:rgba(20,35,18,.32)}
+#bt-giay[hidden]{display:none}
+.bt-to{position:relative;width:min(440px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:26px 24px 18px;background:#FFFDF2;box-shadow:0 22px 44px rgba(20,40,15,.42);transform:rotate(.5deg);color:#26301F;font-family:var(--f-ui);animation:bt-mo .38s cubic-bezier(.2,.8,.3,1)}
+@keyframes bt-mo{from{opacity:0;transform:translateY(24px) rotate(-2deg) scale(.96)}}
+.bt-ds{list-style:none;margin:0 30px 0 0;padding:0}
+.bt-mot{position:relative;padding:0 0 14px 20px}
+.bt-mot::before{content:"";position:absolute;left:4px;top:9px;width:8px;height:8px;border-radius:50%;background:#CFC6F2}
+.bt-mot:not(:last-child)::after{content:"";position:absolute;left:7.5px;top:21px;bottom:2px;width:1px;background:rgba(91,74,138,.35)}
+.bt-mot p{margin:0;font-family:var(--f-hand);font-size:19px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
+.bt-mot small{display:block;margin-top:2px;font-size:11px;letter-spacing:.06em;color:#7A8A6A}
+.bt-duoi{display:flex;align-items:center;gap:8px;margin:4px 0 2px;padding-top:6px;border-top:1px dashed rgba(76,90,65,.3)}
+.bt-thich{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px 0 4px;border:0;background:none;color:#4C5A41;font:inherit;font-size:14px;cursor:pointer}
+.bt-thich svg{fill:transparent;transition:fill .2s}
+.bt-thich.da{color:#C2566E}.bt-thich.da svg{fill:currentColor}
+.bt-thich.nay svg{animation:dap .45s ease}
+#bt-giay .binh-luan{margin-top:.6em;font-size:15px}
+#bt-giay .bl-mot p{margin:.25em 0 0;white-space:pre-line;overflow-wrap:anywhere}
+#bt-giay .bl-mot .bl-tl{margin-top:.4em;padding-left:.8em;border-left:2px solid #CFC6F2;color:#5B4A8A;font-size:.95em}
+@media (prefers-reduced-motion: reduce){.bt-bong,.bt-bong i,.bt-to{animation:none}}
+
 /* garden */
 #s-vuon{background:radial-gradient(700px 420px at 70% 55%,#C9E29A 0%,rgba(201,226,154,0) 64%),linear-gradient(180deg,#8FBB6C 0%,#74A659 45%,#568A4A 100%)}
 #s-vuon .tan{position:absolute;left:-6%;top:-6%;width:62%;height:36%;border-radius:40%;background:#274527;opacity:.86;filter:blur(34px)}
@@ -750,6 +781,7 @@ body.lat-trang #giay{opacity:0;transition:opacity .12s}
   </div>
   <div class="deco" id="lieu" aria-hidden="true"></div>
   <div id="hoa"></div>
+  <div id="bt-ao"></div>
 </section>
 
 <section class="scene" id="s-ke-sach" aria-label="Kệ sách">
@@ -832,6 +864,13 @@ body.lat-trang #giay{opacity:0;transition:opacity .12s}
 <div id="anhsang" aria-hidden="true"></div>
 <button id="doi" type="button" aria-label="Đổi ánh sáng: sáng, chiều, tối"><i></i></button>
 <div id="wash" aria-hidden="true"></div>
+
+<div id="bt-giay" role="dialog" aria-modal="true" aria-label="Ý nghĩ của Duyên" hidden><div class="bt-to">
+  <button class="bl-dong" type="button" aria-label="Đóng">×</button>
+  <ol class="bt-ds" id="bt-ds"></ol>
+  <div class="bt-duoi"><button class="bt-thich" id="bt-thich" type="button" aria-pressed="false" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.2-9.6C1.6 7.4 3.8 4 7.2 4c2 0 3.5 1.1 4.8 2.8C13.3 5.1 14.8 4 16.8 4c3.4 0 5.6 3.4 4.4 6.9-1.7 5-9.2 9.6-9.2 9.6z"/></svg><span class="so-thich"></span></button></div>
+  <section class="binh-luan" id="bt-bl" aria-label="Bình luận"></section>
+</div></div>
 
 <div id="bl-hop" role="dialog" aria-modal="true" aria-labelledby="bl-tieu" hidden><div class="bl-giay">
   <button class="bl-dong" type="button" aria-label="Đóng">×</button>
@@ -1397,7 +1436,8 @@ function blHTML(slug){ if (!blOn) return "";
     `<button type="button" class="bl-viet" data-bl-viet="${esc(slug)}">${list.length ? "viết thêm" : "viết bình luận"}</button>`;
 }
 // redraw every comment list in the open book and keep the reader on the same page (or move to `toi`)
-function veBL(toi){ const secs = $$(".binh-luan", flow); if (!secs.length) return;
+function veBL(toi){ const bt = $("#bt-bl"); if (bt.dataset.bl) bt.innerHTML = blHTML(bt.dataset.bl);
+  const secs = $$(".binh-luan", flow); if (!secs.length) return;
   if (B.busy){ setTimeout(() => veBL(toi), 300); return; }
   const sach = document.body.dataset.scene === "sach", cur = sach && currentPost(), off = cur ? B.page - pageOf(cur.firstElementChild) : 0;
   secs.forEach(s => s.innerHTML = blHTML(s.dataset.bl));
@@ -1432,12 +1472,13 @@ function veHop(){ if ($("#bl-hop").hidden) return; const ban = laBan();
   $("#bl-o-ten").hidden = !tkMoi; $("#bl-tk-nut").textContent = tkMoi ? "làm bạn" : "vào";
   $("#bl-mk").autocomplete = tkMoi ? "new-password" : "current-password";
   $("#bl-tk-ghi").textContent = tkMoi ? "tên này hiện trên bình luận của bạn" : "bạn bè bình luận là hiện liền, khỏi chờ duyệt"; }
-function moHop(slug){ blSlug = slug; const p = POSTS.find(x => x.s === slug); $("#bl-bai").textContent = p ? p.t : "";
+function moHop(slug){ blSlug = slug; const p = POSTS.find(x => x.s === slug), y = /^bb-/.test(slug);
+  $("#bl-bai").textContent = p ? p.t : y ? tenBB(slug) : ""; $("#bl-loi").placeholder = y ? "bạn nghĩ sao…" : "bạn nghĩ gì về bài này…";
   const la = BAN ? "ban" : (store.get("duyen-bl-la") === "ban" && SBF ? "ban" : "an");
   $(`#bl-hop [name=bl-la][value=${la}]`).checked = true; $("#bl-hop [name=bl-la][value=ban]").disabled = !SBF;
   $("#bl-msg").hidden = $("#bl-tk-msg").hidden = true; if (!$("#bl-ten").value) $("#bl-ten").value = store.get("duyen-ten") || "";
   $("#bl-hop").hidden = false; veHop(); (laBan() && !BAN ? $(tkMoi ? "#bl-tk-ten" : "#bl-email") : $("#bl-loi")).focus(); }
-function dongHop(){ $("#bl-hop").hidden = true; const b = blSlug && flow.querySelector(`[data-bl-viet="${blSlug}"]`); if (b) b.focus({preventScroll:true}); }
+function dongHop(){ $("#bl-hop").hidden = true; const b = blSlug && document.querySelector(`[data-bl-viet="${blSlug}"]`); if (b) b.focus({preventScroll:true}); }
 const baoLoi = (el, t) => { el.hidden = false; el.setAttribute("role", "alert"); el.textContent = t; };
 const loiTk = e => { const m = String((e && e.message) || "");
   if (/invalid login/i.test(m)) return "email hoặc mật khẩu chưa đúng.";
@@ -1450,7 +1491,7 @@ const loiTk = e => { const m = String((e && e.message) || "");
 /* notes: shared through Supabase when config.js has keys; otherwise kept in this browser */
 let SB = null; const MINE = store.get("duyen-nhan-cua-toi") || {};
 (async function(){ const c = window.DUYEN_SB || {}; if (!c.url || !c.key || !window.supabase) return;
-  try { SB = window.supabase.createClient(c.url, c.key, {auth:{persistSession:false}}); loadLikes(); taiBL(); batDauBan(c);
+  try { SB = window.supabase.createClient(c.url, c.key, {auth:{persistSession:false}}); loadLikes(); taiBL(); taiBB(); batDauBan(c);
     // paper notes only (not comments); before the comments SQL is run there is no binh_luan column, so ask without it
     const hoi = moi => { let q = SB.from("loi_nhan").select("slug,ten,loi,tra_loi").eq("cong_khai", true).eq("da_duyet", true); if (moi) q = q.eq("binh_luan", false);
       return q.not("slug", "is", null).order("tao_luc", {ascending:true}).limit(500); };
@@ -1493,12 +1534,14 @@ function paintLikes(){ const b = $("#b-thich"), s = postSlug(); $("#b-chia").hid
   b.querySelector(".so-thich").textContent = n ? n : ""; b.setAttribute("aria-label", (mine ? "Bỏ thích" : "Thích") + " bài này" + (n ? `, ${n} lượt thích` : "")); }
 async function loadLikes(){ try { const {data, error} = await SB.from("luot_thich").select("slug,so"); if (error || !Array.isArray(data)) throw error;
   data.forEach(r => (LIKES[r.slug] = r.so)); likesOn = true; paintLikes(); } catch(e){ likesOn = false; } }
-$("#b-thich").addEventListener("click", async () => { const b = $("#b-thich"), s = b.dataset.thich; if (!s || !SB) return; const mine = MY_LIKES.has(s), d = mine ? -1 : 1;
-  mine ? MY_LIKES.delete(s) : MY_LIKES.add(s); LIKES[s] = Math.max(0, (LIKES[s] || 0) + d); store.set("duyen-thich", [...MY_LIKES]); paintLikes();
+// one like toggle for posts (bottom bar) and thoughts (the paper slip); `ve` repaints whichever button it was
+async function bamThich(s, b, ve){ if (!s || !SB) return; const mine = MY_LIKES.has(s), d = mine ? -1 : 1;
+  mine ? MY_LIKES.delete(s) : MY_LIKES.add(s); LIKES[s] = Math.max(0, (LIKES[s] || 0) + d); store.set("duyen-thich", [...MY_LIKES]); ve();
   if (d > 0 && !still){ b.classList.remove("nay"); void b.offsetWidth; b.classList.add("nay"); }
   try { const {data, error} = await SB.rpc("thich", {p_slug: s, p_cong: d}); if (error) throw error; if (typeof data === "number") LIKES[s] = data; }
   catch(err){ mine ? MY_LIKES.add(s) : MY_LIKES.delete(s); LIKES[s] = Math.max(0, (LIKES[s] || 0) - d); store.set("duyen-thich", [...MY_LIKES]); }
-  paintLikes(); });
+  ve(); }
+$("#b-thich").addEventListener("click", () => bamThich($("#b-thich").dataset.thich, $("#b-thich"), paintLikes));
 new MutationObserver(() => { const o = !$("#form").hidden; $("#b-nhan").textContent = o ? "Đóng" : "Để lại lời nhắn"; $("#b-nhan").setAttribute("aria-expanded", o); }).observe($("#form"), {attributes:true, attributeFilter:["hidden"]});
 $("#b-nhan").onclick = () => { const f = $("#form"); f.hidden = !f.hidden; $("#form-msg").hidden = true;
   if (!f.hidden){ if (!$("#ten-ban").value) $("#ten-ban").value = store.get("duyen-ten") || ""; $("#loi-nhan").focus(); } };
@@ -1525,14 +1568,15 @@ $("#form").addEventListener("submit", async e => {
   btn.disabled = false;
 });
 /* comments: open the card, switch friend/anonymous, sign in or sign up, send, delete your own */
-flow.addEventListener("click", async e => {
+async function blBam(e){
   const v = e.target.closest("[data-bl-viet]"); if (v){ moHop(v.dataset.blViet); return; }
   const x = e.target.closest("[data-bl-xoa]"); if (!x || !SBF) return; const id = +x.dataset.blXoa;
   if (xoaBl !== id){ xoaBl = id; x.textContent = "bấm lần nữa để xoá"; setTimeout(() => { if (xoaBl === id && document.contains(x)){ xoaBl = null; x.textContent = "xoá"; } }, 4000); return; }
   xoaBl = null; x.disabled = true;
   try { const {error} = await SBF.from("loi_nhan").delete().eq("id", id); if (error) throw error;
     for (const s in BL) BL[s] = BL[s].filter(c => c.id !== id); CUA_TOI.delete(id); veBL(); $("#bao").textContent = "Đã xoá bình luận"; }
-  catch(err){ x.disabled = false; x.textContent = "chưa xoá được, thử lại nha"; } });
+  catch(err){ x.disabled = false; x.textContent = "chưa xoá được, thử lại nha"; } }
+flow.addEventListener("click", blBam); $("#bt-bl").addEventListener("click", blBam);
 $("#bl-hop .bl-dong").onclick = dongHop;
 $("#bl-hop").addEventListener("click", async e => {
   if (e.target === e.currentTarget){ dongHop(); return; }
@@ -1573,6 +1617,54 @@ $("#bl-form").addEventListener("submit", async e => {
     dongHop(); veBL(`#p-${slug} .bl-mot:last-child`); $("#bao").textContent = ban ? "Đã đăng bình luận" : "Đã gửi, chờ Duyên đọc";
   } catch(err){ baoLoi(msg, /trung/.test((err && err.message) || "") ? "bình luận này gửi rồi nè." : "chưa gửi được, bạn thử lại sau nha."); }
   nut.disabled = false; });
+
+/* ---------- thoughts: bubbles on the pond ----------
+   bong_bong rows; a thought with tiep_cua continues the thread that starts at that id. One bubble per thread (newest 5),
+   no labels. Tap one: it pops and a paper slip shows the thread, a like and the comments (slug "bb-<first id>"). */
+let BB = [], bbOn = false, bbCho = null, bbMo = null, bbTam = 0;
+const BT_SPOTS = [[13,72],[27,84],[7,90],[36,70],[21,62]], BT_SPOTS_M = [[86,47],[91,62],[80,92],[70,79],[93,84]];
+const lucNao = t => { const s = (Date.now() - new Date(t)) / 1e3; if (!(s >= 0)) return ngayNgan(t);
+  return s < 60 ? "vừa xong" : s < 3600 ? `${s / 60 | 0} phút trước` : s < 86400 ? `${s / 3600 | 0} giờ trước` : s < 172800 ? "hôm qua" : s < 6048e2 ? `${s / 86400 | 0} ngày trước` : ngayNgan(t); };
+const tenBB = slug => { const c = BB.find(x => "bb-" + x.id === slug), t = c ? c.ds[0].noi_dung.replace(/\s+/g, " ") : ""; return t.length > 70 ? t.slice(0, 68) + "…" : t; };
+async function taiBB(){
+  try { const {data, error} = await SB.from("bong_bong").select("id,noi_dung,tiep_cua,tao_luc").order("tao_luc", {ascending:true}).limit(1000);
+    if (error || !Array.isArray(data)) throw error;
+    BB = data.filter(x => !x.tiep_cua).map(g => ({id:g.id, ds:[g].concat(data.filter(x => x.tiep_cua === g.id))}));
+    BB.forEach(c => c.moi = c.ds[c.ds.length - 1].tao_luc); BB.sort((a, b) => a.moi < b.moi ? 1 : -1); bbOn = BB.length > 0;
+  } catch(e){ BB = []; bbOn = false; }   // no bong_bong table yet (SQL not run): no bubbles
+  veBong(); if (bbCho && document.body.dataset.scene === "nuoc") moBB(bbCho); }
+function veBong(){ const ao = $("#bt-ao"), m = innerWidth < 760, S = m ? BT_SPOTS_M : BT_SPOTS;
+  if (!bbOn){ ao.innerHTML = ""; ao.dataset.co = ""; return; }
+  const ds = BB.slice(0, 5), co = ds.map(c => c.id).join() + (m ? "m" : "");
+  if (ao.dataset.co !== co){ const r = rng(77);
+    ao.innerHTML = ds.map((c, i) => `<button type="button" class="bt-bong" data-bb="${c.id}" aria-label="Một ý nghĩ của Duyên, ${esc(lucNao(c.moi))}" style="--d:${(m ? 22 : 26) + Math.min(c.ds.length, 4) * 4 + (i ? 0 : 6)};--t:${(2.6 + r() * 2.4).toFixed(1)};animation-delay:${(i * .5).toFixed(1)}s"><i></i></button>`).join("");
+    ao.dataset.co = co; }
+  $$(".bt-bong", ao).forEach((b, i) => { b.style.left = S[i][0] + "%"; b.style.top = S[i][1] + "%"; });
+  clearTimeout(bbTam); if (!still) bbTam = setTimeout(voNgauNhien, 6000 + Math.random() * 5000); }
+// pop a bubble (ring on the water), then it rises again from below
+function vo(b){ const k = b.getBoundingClientRect(); water.ripple(k.left + k.width / 2, k.top + k.height / 2);
+  if (still) return; b.classList.add("vo");
+  setTimeout(() => { b.classList.remove("vo"); b.style.animation = "none"; void b.offsetWidth; b.style.animation = ""; b.style.animationDelay = (.6 + Math.random()).toFixed(1) + "s"; }, 360); }
+function voNgauNhien(){ const ds = $$(".bt-bong");
+  if (ds.length && document.body.dataset.scene === "nuoc" && $("#bt-giay").hidden && !document.hidden) vo(ds[Math.random() * ds.length | 0]);
+  bbTam = setTimeout(voNgauNhien, 7000 + Math.random() * 7000); }
+function veThichBB(){ const b = $("#bt-thich"), s = b.dataset.thich, mine = MY_LIKES.has(s), n = LIKES[s] || 0; b.hidden = !likesOn;
+  b.setAttribute("aria-pressed", mine); b.classList.toggle("da", mine); b.querySelector(".so-thich").textContent = n ? n : "";
+  b.setAttribute("aria-label", (mine ? "Bỏ thích" : "Thích") + " ý nghĩ này" + (n ? `, ${n} lượt thích` : "")); }
+function moBB(id){ const c = BB.find(x => x.id === id); bbCho = null; if (!c) return;
+  bbMo = id; const slug = "bb-" + id;
+  $("#bt-ds").innerHTML = c.ds.map(x => `<li class="bt-mot"><p>${links(esc(x.noi_dung))}</p><small>${esc(lucNao(x.tao_luc))}</small></li>`).join("");
+  $("#bt-thich").dataset.thich = slug; veThichBB(); $("#bt-bl").dataset.bl = slug; $("#bt-bl").innerHTML = blHTML(slug);
+  $("#bt-giay").hidden = false; $("#bt-giay .bt-to").scrollTop = 0; history.replaceState(null, "", "#" + slug); $("#bt-giay .bl-dong").focus(); }
+function dongBB(im){ if ($("#bt-giay").hidden) return; $("#bt-giay").hidden = true; $("#bt-bl").dataset.bl = "";
+  if (im) return; if (/^#bb-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+  const b = $(`.bt-bong[data-bb="${bbMo}"]`); if (b) b.focus({preventScroll:true}); }
+$("#bt-ao").addEventListener("click", e => { const b = e.target.closest(".bt-bong"); if (!b) return; vo(b); const id = +b.dataset.bb; setTimeout(() => moBB(id), still ? 0 : 220); });
+$("#bt-giay .bl-dong").onclick = () => dongBB();
+$("#bt-giay").addEventListener("click", e => { if (e.target === e.currentTarget) dongBB(); });
+$("#bt-thich").addEventListener("click", () => bamThich($("#bt-thich").dataset.thich, $("#bt-thich"), veThichBB));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#bl-hop").hidden) dongBB(); });
+addEventListener("resize", () => { if (document.body.dataset.scene === "nuoc") veBong(); });
 
 /* ---------- garden ---------- */
 (function(){
@@ -1616,6 +1708,7 @@ function route(){
   if (/^sach-nk-\d{4}$/.test(h) && BOOKS.includes("nhat-ky")){ h = "sach-nhat-ky"; history.replaceState(null, "", "#" + h); }
   if (h === "ke-sach") scene = h;
   else if (h.startsWith("sach-") && (BOOKS.includes(h.slice(5)) || h === "sach-tat-ca")){ scene = "sach"; arg = h.slice(5); }
+  else if (/^bb-\d+$/.test(h)) bbCho = +h.slice(3);
   else if (h.startsWith("bai-")){ const p = POSTS.find(x => x.s === h.slice(4)); if (p){ scene = "sach"; arg = "tat-ca"; slug = p.s; } }
   const go = () => {
     document.body.dataset.scene = scene;
@@ -1624,7 +1717,7 @@ function route(){
     scene === "nuoc" ? water.start() : water.stop(); scene === "vuon" ? silk.start() : silk.stop();
     $("#form").hidden = true; $$(".gay.ra").forEach(g => g.classList.remove("ra"));
     if (scene === "sach") openBook(arg, slug);
-    if (scene === "nuoc") placeFlowers();
+    if (scene === "nuoc"){ placeFlowers(); veBong(); if (bbCho && bbOn) moBB(bbCho); } else dongBB(true);
     keHint();
     if (scene === "ke-sach") shelfMaybe();
   };
