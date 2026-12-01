@@ -16,7 +16,7 @@ const FAKE = `window.supabase={createClient(u,k,o){const ban=!!(o&&o.auth&&o.aut
    signUp(c){window.__signup=c;if(window.__confirm)return Promise.resolve({data:{user:{id:'u1'},session:null},error:null});ses={user:{id:'u1',user_metadata:c.options.data}};fire('SIGNED_IN');return Promise.resolve({data:{session:ses},error:null})},
    signInWithPassword(c){if(c.password!=='matkhau')return Promise.resolve({data:{},error:{message:'Invalid login credentials',status:400}});ses={user:{id:'u1',user_metadata:{ten:'Lan'}}};fire('SIGNED_IN');return Promise.resolve({data:{session:ses},error:null})},
    signOut(){ses=null;fire('SIGNED_OUT');return Promise.resolve({error:null})}}:{},
- from(t){let bl=false,mine=false,op='select';const q={select(){return q},not(){return q},order(){return q},
+ from(t){let bl=false,mine=false,op='select';const q={select(){return q},not(){return q},order(){return q},is(){return q},
   eq(k,v){if(k==='binh_luan'&&v===true)bl=true;if(k==='user_id')mine=true;if(op==='delete')window.__del=(window.__del||[]).concat([v]);return q},
   limit(){return Promise.resolve({data:t==='bong_bong'?(window.__bb||[]):mine?(window.__mine||[]):bl?(window.__bl||[]):(window.__rows||[]),error:null})},
   insert(r){op='insert';if(ban)window.__insBan=(window.__insBan||[]).concat(r);else window.__ins=(window.__ins||[]).concat(r);return q},
@@ -191,6 +191,28 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
 
     c = await open(false);
     check('comments: no comment section when Supabase is off', await c.evaluate(() => [...document.querySelectorAll('.binh-luan')].every(s => !s.innerHTML)));
+    await c.context().close(); }
+
+  // mailbox: the nav button opens the card in letter mode; anonymous letters are private and gone, friends see theirs + replies
+  { let c = await open(true);
+    await c.click('#nut-thu'); await c.waitForTimeout(150);
+    const m = await c.evaluate(() => ({ open: !document.getElementById('bl-hop').hidden, thu: document.getElementById('bl-hop').hasAttribute('data-thu'), title: document.getElementById('bl-tieu').textContent,
+      list: document.getElementById('thu-cu').hidden, hint: document.getElementById('bl-ghi').textContent, focus: document.activeElement.id }));
+    check('mailbox: nav button opens a letter card, anonymous by default', m.open && m.thu && /thư/.test(m.title) && m.list && /không xem lại/.test(m.hint) && m.focus === 'bl-loi', m);
+    await c.fill('#bl-loi', 'thư cho Duyên'); await c.fill('#bl-ten', 'Hoa'); await c.click('#bl-form button[type=submit]'); await c.waitForTimeout(300);
+    check('mailbox: anonymous letter is private, no post, not a comment', JSON.stringify(await c.evaluate(() => window.__ins)) === JSON.stringify([{ slug:null, ten:'Hoa', loi:'thư cho Duyên', cong_khai:false }]) && /hộp thư/.test(await c.textContent('#bl-msg')), await c.evaluate(() => window.__ins));
+    await c.keyboard.press('Escape'); await c.waitForTimeout(100);
+    check('mailbox: closing goes back to the nav button', await c.evaluate(() => document.activeElement.id === 'nut-thu'));
+    await c.context().close();
+    c = await open(true, `window.__mine=[{id:5,loi:'thư cũ',tra_loi:'cảm ơn <b>nha</b>',tao_luc:'2026-11-20T10:00:00Z'}];`);
+    await c.click('#nut-thu'); await c.click('.bl-che label:first-child'); await c.waitForTimeout(100);
+    check('mailbox: friend mode says signing in shows your letters', /đọc lại thư/.test(await c.textContent('#bl-tk-ghi')));
+    await c.fill('#bl-email', 'lan@vd.com'); await c.fill('#bl-mk', 'matkhau'); await c.click('#bl-tk-nut'); await c.waitForTimeout(400);
+    const ds = await c.evaluate(() => { const el = document.getElementById('thu-cu'); return { vis: !el.hidden, t: el.textContent, esc: !el.querySelector('.thu-tl b + b, .thu-tl p b') && /cảm ơn <b>nha<\/b>/.test(el.textContent) }; });
+    check('mailbox: signed-in friend sees their letters with Duyên\'s reply, escaped', ds.vis && /thư cũ/.test(ds.t) && ds.esc, ds);
+    await c.fill('#bl-loi', 'thư mới'); await c.click('#bl-form button[type=submit]'); await c.waitForTimeout(300);
+    const sau = await c.evaluate(() => [...document.querySelectorAll('#thu-cu .thu-mot p:not(.thu-tl)')].map(p => p.textContent));
+    check('mailbox: friend letter goes through the signed-in client and tops the list', JSON.stringify(await c.evaluate(() => window.__insBan)) === JSON.stringify([{ slug:null, loi:'thư mới', binh_luan:false }]) && sau[0] === 'thư mới' && sau[1] === 'thư cũ', sau);
     await c.context().close(); }
 
   // thoughts: every thought is its own bubble (no threads on the site), a few random ones drift; tapping one opens it with likes + comments

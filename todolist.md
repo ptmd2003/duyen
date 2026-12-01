@@ -140,7 +140,9 @@ I. Embeds and links lost in the WordPress import ✅
 - [ ] Comments: "forgot password" (reset email + set a new password on the site), change display name
 - [ ] Custom SMTP for sign-up emails if many friends join (Supabase's built-in sender only sends a few per hour)
 - [ ] Email notification on new note (Database Webhook → Edge Function)
-- [ ] Show the inbox (`#hop-thu`) form again; its code is already there. Now the only way to send Duyên a private letter, since the paper note form is gone
+- [X] Mailbox in the nav (`#nut-thu`): opens the comment card in letter mode (`moHop(null)`). Anonymous letters are private and can't be read back; signed-in friends see their sent letters + Duyên's replies (`taiThu()`/`veThu()`). Old hidden `#hop-thu` code removed
+- [ ] **Owner:** run the last part of `supabase.sql` ("Bình luận không cần duyệt + hộp thư cho bạn bè"); until then friend letters fail with "chưa gửi được"
+- [ ] Mailbox: a little badge when Duyên replied to a friend's letter
 - [X] Paper notes merged into comments: the bottom-bar button is now "Bình luận" and opens the comment card for the post being read; the "dán lên trang" form is gone. Anyone can comment and it shows right away (trigger `nguoi_gui` approves anonymous comments); Duyên deletes/hides spam in `quan-tri.html`. No "waiting for Duyên" copy anywhere. Old pinned notes still display until the SQL turns them into comments
 - [ ] **Owner:** run the "Bình luận không cần duyệt" part of `supabase.sql` (until then anonymous comments show for the writer but disappear on reload until approved)
 - [ ] Pinned paper notes on pages: maybe let Duyên pin her own notes from the admin (decide)

@@ -78,6 +78,7 @@ Supabase → SQL Editor: chạy lại cả file `supabase.sql` (có thêm phần
 - Lời đề từ của một cuốn: thêm `de:"..."` vào cuốn đó trong `SKIN`.
 
 ## Nhật ký cập nhật
+- 2026-12-01: Thanh trên cùng có thêm "mailbox" để viết thư riêng cho Duyên. Viết ẩn danh thì gửi xong là bay luôn; còn đăng nhập làm bạn thì đọc lại được thư mình đã gửi và lời Duyên trả lời ngay trong hộp thư. Duyên trả lời thư như cũ trong trang quản trị.
 - 2026-12-01: Bong bóng giờ là từng ý nghĩ rời, không còn chuỗi trên trang (chuỗi chỉ Duyên thấy trong trang quản trị). Mỗi lần ghé, vài ý nghĩ ngẫu nhiên trôi lững lờ trên mặt hồ, rê chuột lại gần là né đi, thỉnh thoảng vỡ rồi nổi lên lại thành một ý nghĩ khác.
 - 2026-12-01: Gộp "để lại lời nhắn" vào bình luận. Nút dưới sách giờ là "Bình luận", ai cũng viết được, hiện liền, không cần chờ duyệt; Duyên xoá hoặc ẩn bình luận spam trong trang quản trị. Các lời nhắn đã dán lên trang trước đây sẽ thành bình luận của bài đó (sau khi chạy phần SQL mới).
 - 2026-12-01: Trên máy tính, thanh dưới sách có nút mục lục và thanh kéo để nhảy tới trang. Mục lục mở ra phủ lên trang trái, bấm tên bài là tới.

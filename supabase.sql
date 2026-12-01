@@ -250,9 +250,10 @@ revoke all on public.bong_bong from anon, authenticated;
 grant select on public.bong_bong to anon;
 grant select, insert, update, delete on public.bong_bong to authenticated;
 
--- ---------- Bình luận không cần duyệt (chạy lại được nhiều lần) ----------
+-- ---------- Bình luận không cần duyệt + hộp thư cho bạn bè (chạy lại được nhiều lần) ----------
 -- Lời nhắn dán giấy gộp vào bình luận: ai cũng bình luận được, hiện liền, Duyên xoá/ẩn bất cứ lúc nào trong quan-tri.html.
--- Thư riêng (hộp thư, slug null) vẫn chỉ Duyên đọc.
+-- Thư riêng (hộp thư, slug null) chỉ Duyên đọc. Bạn bè (đã đăng nhập) gửi thư thì đọc lại được thư của mình và lời Duyên trả lời;
+-- người ẩn danh gửi xong là thôi.
 create or replace function public.loi_nhan_nguoi_gui() returns trigger
 language plpgsql security definer set search_path = public as $$
 declare uid uuid := auth.uid(); t text;
@@ -263,8 +264,10 @@ begin
     new.da_duyet := coalesce(new.binh_luan, false);
   else
     select left(nullif(btrim(raw_user_meta_data->>'ten'), ''), 40) into t from auth.users where id = uid;
-    new.user_id := uid; new.cua_ban := true; new.binh_luan := true; new.cong_khai := true; new.da_duyet := true;
-    new.ten := coalesce(t, 'một người bạn');
+    new.user_id := uid; new.cua_ban := true; new.ten := coalesce(t, 'một người bạn');
+    if new.binh_luan then new.cong_khai := true; new.da_duyet := true;      -- bình luận: hiện liền
+    else new.slug := null; new.cong_khai := false; new.da_duyet := false;   -- thư: chỉ Duyên đọc
+    end if;
   end if;
   if new.binh_luan and (new.slug is null or not new.cong_khai) then
     raise exception 'binh luan phai thuoc mot bai va cong khai' using errcode = 'P0001';
@@ -272,6 +275,12 @@ begin
   return new;
 end $$;
 revoke all on function public.loi_nhan_nguoi_gui() from public, anon, authenticated;
+
+-- Bạn bè: bình luận (công khai, thuộc một bài) hoặc thư (riêng, không thuộc bài nào). Đọc lại thư của mình qua policy "ban be doc cua minh".
+drop policy if exists "ban be viet" on public.loi_nhan;
+create policy "ban be viet" on public.loi_nhan for insert to authenticated
+  with check (user_id = (select auth.uid()) and cua_ban
+    and ((binh_luan and cong_khai and slug is not null) or (not binh_luan and not cong_khai and slug is null)));
 
 -- Người ẩn danh: bình luận (trigger tự duyệt) hoặc thư riêng (chờ). Không ai tự đặt da_duyet được vì anon không có quyền ghi cột đó.
 drop policy if exists "gui loi nhan" on public.loi_nhan;

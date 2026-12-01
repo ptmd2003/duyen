@@ -58,6 +58,8 @@ body[data-scene="vuon"]{--fg:var(--sun)}
 .top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 clamp(10px,1.6vw,18px);font-size:16px;text-decoration:none;text-underline-offset:6px}
 .top nav a[aria-current="page"]{text-decoration:underline}
 .top nav a[hidden]{display:none}
+.top nav .nav-thu{display:inline-flex;align-items:center;min-height:44px;padding:0 clamp(10px,1.6vw,18px);border:0;background:none;color:inherit;font:inherit;font-size:16px;white-space:nowrap;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:6px;transition:text-decoration-color .2s}
+.top nav .nav-thu:hover{text-decoration-color:currentColor}
 
 h1.big{font-family:var(--f-display);font-weight:400;font-size:clamp(44px,7vw,92px);line-height:.96;letter-spacing:-.025em;text-wrap:balance;color:var(--fg);transition:color .6s}
 
@@ -260,6 +262,18 @@ mark.hl.on{background-size:100% 100%}
 .bl-la-ban button{min-height:32px;padding:0;border:0;background:none;font:inherit;color:#4C5A41;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .bl-msg{margin:0 0 8px;font-size:13px;line-height:1.45;color:#4C5A41}
 .bl-msg[role=alert]{color:#8A2E3C}
+/* mailbox: the same card in letter mode (stamp, your sent letters + Duyên's replies when signed in) */
+#bl-hop[data-thu] .bl-giay::before{content:"";position:absolute;top:14px;right:52px;width:30px;height:36px;background:radial-gradient(circle at 50% 42%,#F2B8C6 0 7px,transparent 8px),#FBE9EE;outline:2px dashed #FFFDF2;outline-offset:-3px;box-shadow:0 0 0 1px rgba(194,86,110,.35);transform:rotate(6deg)}
+#thu-cu{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(76,90,65,.35)}
+#thu-cu[hidden]{display:none}
+#thu-cu h4{margin:0 0 6px;font-family:var(--f-display);font-weight:400;font-size:19px}
+#thu-cu ol{margin:0;padding:0;list-style:none}
+.thu-mot{padding:8px 0;border-bottom:1px solid rgba(76,90,65,.12)}
+.thu-mot small{font-size:11px;letter-spacing:.06em;color:#7A8A6A}
+.thu-mot p{margin:.2em 0 0;font-family:var(--f-hand);font-size:17px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
+.thu-mot .thu-tl{margin-top:.4em;padding-left:.8em;border-left:2px solid #CFC6F2;color:#5B4A8A;font-family:var(--f-ui);font-size:14px}
+.thu-mot .thu-tl b{font-weight:500;margin-right:.3em}
+.thu-trong{margin:0;font-size:13px;color:#7A8A6A}
 .bl-cuoi{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .bl-cuoi small{font-size:12px;line-height:1.4;color:#7A8A6A}
 .bl-nut{flex:none;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:#26301F;color:#FBF8EC;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
@@ -385,11 +399,6 @@ body[data-light="toi"] .do.den{box-shadow:0 0 90px 40px rgba(255,220,140,.8)}
 .thich{display:flex;flex-wrap:wrap;gap:10px}
 .thich span{padding:6px 12px;background:var(--paper-2);color:#26301F;font-family:var(--f-hand);font-size:19px;transform:rotate(var(--r,-2deg));box-shadow:0 5px 10px rgba(70,80,50,.2)}
 .ve-trong .cam{margin-top:0}.ve-trong .cam li{margin-bottom:0}.ve-trong .cam li::after{display:none}
-#hop-thu{display:flex;flex-direction:column;gap:10px;max-width:440px;padding:20px;background:var(--paper-2);color:#26301F;box-shadow:0 12px 24px rgba(70,80,50,.22);transform:rotate(-.6deg)}
-#hop-thu label{font-size:13px;font-weight:500}
-#hop-thu textarea{width:100%;padding:10px 12px;border:1px solid #6B7C5E;background:#fff;font-family:var(--f-hand);font-size:19px;color:#26301F;resize:none}
-#hop-thu button{align-self:flex-start;min-height:46px;padding:0 20px;border:0;border-radius:999px;background:#26301F;color:var(--paper-2);cursor:pointer}
-#hop-thu p{font-family:var(--f-ui);font-size:13px;max-width:none;color:#26301F}
 @media (max-width:860px){#s-ve-minh .o-cua{position:relative;right:auto;top:auto;width:100%;aspect-ratio:16/10;margin-bottom:26px}.ve-trong .cot{max-width:none}}
 
 .gay-hang{transform:translateX(-22%)}
@@ -399,7 +408,7 @@ body[data-light="toi"] .do.den{box-shadow:0 0 90px 40px rgba(255,220,140,.8)}
 .chao{max-width:calc(100vw - 36px)}.nha{max-width:100%}
 .top nav a{white-space:nowrap}
 @media (max-width:820px){.gay-hang{transform:translateX(-50%)}}
-@media (max-width:520px){.top{padding-left:14px;padding-right:10px;gap:8px}.top nav a{font-size:14px;padding-left:7px;padding-right:7px}.top .brand,.top>a:first-child{font-size:27px}}
+@media (max-width:520px){.top{padding-left:14px;padding-right:10px;gap:8px}.top nav a,.top nav .nav-thu{font-size:14px;padding-left:7px;padding-right:7px}.top .brand,.top>a:first-child{font-size:27px}}
 
 /* shelf v3: tiers, real-looking spines */
 .gay-hang{flex-direction:column;align-items:stretch;gap:0;padding:0 calc(14px*var(--k,1));transform:translateX(-18%)}
@@ -744,6 +753,7 @@ body.lat-trang #giay{opacity:0;transition:opacity .12s}
   <a class="brand" href="#nuoc">duyên</a>
   <nav aria-label="Chính">
     <a href="#ke-sach" data-nav="viet">bookshelf</a>
+    <button id="nut-thu" class="nav-thu" type="button" aria-haspopup="dialog">mailbox</button>
     <!-- projects: tạm ẩn -->
     <button id="dan" type="button" aria-pressed="false" aria-label="Tiếng đàn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
   </nav>
@@ -864,6 +874,7 @@ body.lat-trang #giay{opacity:0;transition:opacity .12s}
     <p class="bl-msg" id="bl-msg" hidden></p>
     <div class="bl-cuoi"><small id="bl-ghi"></small><button class="bl-nut" type="submit">gửi</button></div>
   </form>
+  <section id="thu-cu" aria-label="Thư bạn đã gửi" hidden></section>
 </div></div>
 
 <script src="read.js"></script>
@@ -1399,7 +1410,7 @@ function openBook(year, slug){
    in quan-tri.html. Friends sign in with their own client (SBF, session kept in localStorage "duyen-ban-be"), sign with their
    account name and can delete their own; anonymous ones go through SB. */
 const BL = {}, CUA_TOI = new Set();
-let blOn = false, SBF = null, BAN = null, blSlug = null, xoaBl = null, tkMoi = false, blTu = null;
+let blOn = false, SBF = null, BAN = null, blSlug = null, xoaBl = null, tkMoi = false, blTu = null, THU = null;
 const ngayNgan = t => { const d = new Date(t); return isNaN(d) ? "" : [d.getDate(), d.getMonth() + 1].map(x => String(x).padStart(2, "0")).join(".") + "." + String(d.getFullYear()).slice(2); };
 function blHTML(slug){ if (!blOn) return "";
   const list = BL[slug] || [];
@@ -1431,20 +1442,30 @@ function batDauBan(c){
   } catch(e){ SBF = null; } }
 async function datBan(s){ const u = s && s.user;
   if ((BAN && BAN.id) === (u && u.id) && (!u || BAN.ten === ((u.user_metadata || {}).ten || "").trim())) return;
-  BAN = u ? {id:u.id, ten:((u.user_metadata || {}).ten || "").trim() || "một người bạn"} : null; CUA_TOI.clear();
+  BAN = u ? {id:u.id, ten:((u.user_metadata || {}).ten || "").trim() || "một người bạn"} : null; CUA_TOI.clear(); THU = null;
   if (BAN){ try { const {data} = await SBF.from("loi_nhan").select("id").eq("user_id", BAN.id).limit(1000); (data || []).forEach(r => CUA_TOI.add(r.id)); } catch(e){} }
   veBL(); veHop(); }
 const laBan = () => ($("#bl-hop [name=bl-la]:checked") || {}).value === "ban";
-function veHop(){ if ($("#bl-hop").hidden) return; const ban = laBan();
+// mailbox (blSlug === null): a friend's own letters, newest first, with Duyên's replies
+async function taiThu(){ if (!SBF || !BAN) return; const id = BAN.id;
+  try { const {data, error} = await SBF.from("loi_nhan").select("id,loi,tra_loi,tao_luc").eq("user_id", id).is("slug", null).order("tao_luc", {ascending:false}).limit(100);
+    if (error) throw error; if ((BAN && BAN.id) === id){ THU = data || []; veThu(); } } catch(e){} }
+function veThu(){ const el = $("#thu-cu"); if (!THU) return;
+  el.innerHTML = `<h4>thư bạn đã gửi</h4>` + (THU.length ? `<ol>${THU.map(x => `<li class="thu-mot"><small>${ngayNgan(x.tao_luc)}</small><p>${esc(x.loi)}</p>${x.tra_loi ? `<p class="thu-tl"><b>Duyên</b>${esc(x.tra_loi)}</p>` : ""}</li>`).join("")}</ol>` : `<p class="thu-trong">chưa có thư nào, viết lá đầu tiên đi</p>`); }
+function veHop(){ if ($("#bl-hop").hidden) return; const ban = laBan(), thu = blSlug === null;
+  $("#thu-cu").hidden = !(thu && ban && BAN); if (thu && ban && BAN){ if (THU) veThu(); else taiThu(); }
+  $("#bl-ghi").textContent = thu && !ban ? "thư ẩn danh gửi đi là bay luôn, không xem lại được đâu nha" : "";
   $("#bl-tk").hidden = !ban || !!BAN; $("#bl-form").hidden = ban && !BAN; $("#bl-o-an").hidden = ban;
   $("#bl-la-ban").hidden = !(ban && BAN);
   if (ban && BAN) $("#bl-la-ban").innerHTML = `đang viết với tên <b>${esc(BAN.ten)}</b> · <button type="button" id="bl-thoat">đăng xuất</button>`;
   $$("#bl-tk .bl-tab button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.tk === "moi") === tkMoi));
   $("#bl-o-ten").hidden = !tkMoi; $("#bl-tk-nut").textContent = tkMoi ? "làm bạn" : "vào";
   $("#bl-mk").autocomplete = tkMoi ? "new-password" : "current-password";
-  $("#bl-tk-ghi").textContent = tkMoi ? "tên này hiện trên bình luận của bạn" : ""; }
-function moHop(slug){ blSlug = slug; const p = POSTS.find(x => x.s === slug), y = /^bb-/.test(slug);
-  $("#bl-bai").textContent = p ? p.t : y ? tenBB(slug) : ""; $("#bl-loi").placeholder = y ? "bạn nghĩ sao…" : "bạn nghĩ gì về bài này…";
+  $("#bl-tk-ghi").textContent = tkMoi ? "tên này hiện trên bình luận của bạn" : thu ? "đăng nhập để đọc lại thư đã gửi" : ""; }
+function moHop(slug){ blSlug = slug; const p = POSTS.find(x => x.s === slug), y = /^bb-/.test(slug), thu = slug === null;
+  $("#bl-hop").toggleAttribute("data-thu", thu); $("#bl-tieu").textContent = thu ? "viết thư cho Duyên" : "viết bình luận";
+  $("#bl-bai").textContent = p ? p.t : y ? tenBB(slug) : ""; $("#bl-bai").hidden = thu;
+  $("#bl-loi").placeholder = thu ? "viết gì đó cho Duyên…" : y ? "bạn nghĩ sao…" : "bạn nghĩ gì về bài này…";
   const la = BAN ? "ban" : (store.get("duyen-bl-la") === "ban" && SBF ? "ban" : "an");
   $(`#bl-hop [name=bl-la][value=${la}]`).checked = true; $("#bl-hop [name=bl-la][value=ban]").disabled = !SBF;
   $("#bl-msg").hidden = $("#bl-tk-msg").hidden = true; if (!$("#bl-ten").value) $("#bl-ten").value = store.get("duyen-ten") || "";
@@ -1513,6 +1534,7 @@ async function bamThich(s, b, ve){ if (!s || !SB) return; const mine = MY_LIKES.
 $("#b-thich").addEventListener("click", () => bamThich($("#b-thich").dataset.thich, $("#b-thich"), paintLikes));
 // the bottom-bar button opens the comment card for the post being read (comments live at the end of the post)
 $("#b-nhan").onclick = () => { const slug = postSlug(); if (slug){ blTu = $("#b-nhan"); moHop(slug); } };
+$("#nut-thu").onclick = () => { blTu = $("#nut-thu"); moHop(null); };
 /* comments: open the card, switch friend/anonymous, sign in or sign up, send, delete your own */
 async function blBam(e){
   const v = e.target.closest("[data-bl-viet]"); if (v){ blTu = null; moHop(v.dataset.blViet); return; }
@@ -1552,6 +1574,14 @@ $("#bl-form").addEventListener("submit", async e => {
   if (Date.now() - (store.get("duyen-gui-luc") || 0) < 15000) return baoLoi(msg, "bạn vừa gửi rồi, đợi chút xíu nha.");
   if (ban && !BAN) return;
   nut.disabled = true; msg.hidden = true;
+  if (slug === null){ try {   // a letter: only Duyên reads it; a friend sees it again in their mailbox
+      if (ban){ const {data, error} = await SBF.from("loi_nhan").insert({slug:null, loi:m, binh_luan:false}).select("id,tao_luc"); if (error) throw error;
+        const r = (data || [])[0] || {}; (THU = THU || []).unshift({id:r.id, loi:m, tra_loi:null, tao_luc:r.tao_luc || new Date().toISOString()}); veThu(); }
+      else { const t = $("#bl-ten").value.trim(); if (!(await guiLoiNhan({slug:null, ten:t || null, loi:m, cong_khai:false}))) throw new Error("offline"); if (t) store.set("duyen-ten", t); }
+      store.set("duyen-gui-luc", Date.now()); store.set("duyen-bl-la", ban ? "ban" : "an"); $("#bl-loi").value = "";
+      msg.hidden = false; msg.removeAttribute("role"); msg.textContent = "đã bỏ vào hộp thư ✓";
+    } catch(err){ baoLoi(msg, /trung/.test((err && err.message) || "") ? "thư này gửi rồi nè." : "chưa gửi được, bạn thử lại sau nha."); }
+    nut.disabled = false; return; }
   try {
     if (ban){ const {data, error} = await SBF.from("loi_nhan").insert({slug, loi:m, binh_luan:true}).select("id,ten,tao_luc"); if (error) throw error;
       const r = (data || [])[0] || {}; if (r.id) CUA_TOI.add(r.id);
@@ -1744,12 +1774,6 @@ $("#gay").addEventListener("click", e => { const g = e.target.closest(".gay"); i
   const oc = $("#o-cua"); if (oc){ const r = rng(88), gr = ["#7FAE62","#95C277","#5E8E4E","#B7D27E","#A9D07C"]; let h = "";
   for (let i = 0; i < 46; i++){ const w = 8 + r()*9; h += `<i style="left:${(22 + r()*72).toFixed(1)}%;top:${(4 + r()*52).toFixed(1)}%;width:${w.toFixed(1)}%;height:${(w*.62).toFixed(1)}%;background:${gr[(r()*5)|0]};opacity:${(.75 + r()*.25).toFixed(2)};--a:${(-4 - r()*5).toFixed(1)}deg;--b:${(3 + r()*6).toFixed(1)}deg;animation-duration:${(4 + r()*4).toFixed(1)}s;animation-delay:-${(r()*5).toFixed(1)}s"></i>`; }
   oc.insertAdjacentHTML("beforeend", h);
-  }
-  if ($("#hop-thu")){
-  $("#hop-thu").addEventListener("submit", function(e){ e.preventDefault(); const v = $("#thu").value.trim(), b = $("#thu-bao");
-    if (!v){ b.textContent = "Viết vài chữ trước đã nha."; return; }
-    guiLoiNhan({slug:null, ten:null, loi:v, cong_khai:false}).then(sent => { if (!sent){ b.textContent = "Hộp thư chưa mở nên thư chưa gửi đi được."; return; } $("#thu").value = ""; b.textContent = "Đã bỏ vào hộp thư."; }).catch(() => { b.textContent = "Chưa gửi được, thử lại sau nha."; }); });
-  $("#thu").addEventListener("input", () => { $("#thu-bao").textContent = ""; });
   }
 })();
 (function(){
