@@ -78,6 +78,7 @@ Supabase → SQL Editor: chạy lại cả file `supabase.sql` (có thêm phần
 - Lời đề từ của một cuốn: thêm `de:"..."` vào cuốn đó trong `SKIN`.
 
 ## Nhật ký cập nhật
+- 2026-12-01: Hộp thư giờ là một trang riêng (bấm "mailbox" trên thanh trên cùng, hoặc link `#thu`), không còn là cái hộp nhỏ bật lên nữa. Trên trang là một tờ thư kẻ dòng có tem, "Gửi Duyên," rồi viết bao nhiêu cũng được (tới 3000 chữ, bình luận vẫn 500). Gửi xong tờ thư gấp lại bay đi. Bạn bè đăng nhập thì thấy các thư mình đã gửi và lời Duyên hồi âm nằm ngay bên cạnh. Ô bình luận vẫn là hộp nhỏ như cũ.
 - 2026-12-01: Sửa lỗi tạo tài khoản/đăng nhập báo "email chưa đúng nè" dù email đúng (hay gặp trên iPhone, trong trình duyệt của Messenger): trang tự bỏ dấu cách và ký tự vô hình bàn phím lỡ chèn vào email, và dòng báo lỗi tự biến mất khi bạn gõ lại.
 - 2026-12-01: Hộp tài khoản bạn bè nói thẳng hơn: hai ngăn là "đăng nhập" và "tạo tài khoản", nút cũng ghi y vậy. Nút và ô nhập nhỏ lại cho vừa điện thoại. Khi Supabase hết lượt gửi thư xác nhận (thư miễn phí chỉ được khoảng 2 thư/giờ), trang báo rõ là thử lại sau chừng 1 tiếng thay vì "đông quá".
 - 2026-12-01: Bạn bè có cuốn sổ riêng ở `ban-be.html` (bìa tím, cùng kiểu sổ quản trị của Duyên). Mở sổ là thấy hết thư mình đã gửi Duyên, các bình luận mình đã viết (bấm là về đúng bài), và lời Duyên hồi âm, có nhãn "hồi âm mới". Viết thư mới, xoá thư/bình luận của mình, đổi tên, đổi mật khẩu, quên mật khẩu đều làm ở đây.

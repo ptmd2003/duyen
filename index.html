@@ -58,8 +58,6 @@ body[data-scene="vuon"]{--fg:var(--sun)}
 .top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 clamp(10px,1.6vw,18px);font-size:16px;text-decoration:none;text-underline-offset:6px}
 .top nav a[aria-current="page"]{text-decoration:underline}
 .top nav a[hidden]{display:none}
-.top nav .nav-thu{display:inline-flex;align-items:center;min-height:44px;padding:0 clamp(10px,1.6vw,18px);border:0;background:none;color:inherit;font:inherit;font-size:16px;white-space:nowrap;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:6px;transition:text-decoration-color .2s}
-.top nav .nav-thu:hover{text-decoration-color:currentColor}
 
 h1.big{font-family:var(--f-display);font-weight:400;font-size:clamp(44px,7vw,92px);line-height:.96;letter-spacing:-.025em;text-wrap:balance;color:var(--fg);transition:color .6s}
 
@@ -264,18 +262,46 @@ mark.hl.on{background-size:100% 100%}
 .bl-la-ban button{min-height:32px;padding:0;border:0;background:none;font:inherit;color:#4C5A41;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .bl-msg{margin:0 0 8px;font-size:13px;line-height:1.45;color:#4C5A41}
 .bl-msg[role=alert]{color:#8A2E3C}
-/* mailbox: the same card in letter mode (stamp, your sent letters + Duyên's replies when signed in) */
-#bl-hop[data-thu] .bl-giay::before{content:"";position:absolute;top:14px;right:52px;width:30px;height:36px;background:radial-gradient(circle at 50% 42%,#F2B8C6 0 7px,transparent 8px),#FBE9EE;outline:2px dashed #FFFDF2;outline-offset:-3px;box-shadow:0 0 0 1px rgba(194,86,110,.35);transform:rotate(6deg)}
-#thu-cu{margin-top:16px;padding-top:12px;border-top:1px dashed rgba(76,90,65,.35)}
-#thu-cu[hidden]{display:none}
-#thu-cu h4{margin:0 0 6px;font-family:var(--f-display);font-weight:400;font-size:19px}
-#thu-cu ol{margin:0;padding:0;list-style:none}
-.thu-mot{padding:8px 0;border-bottom:1px solid rgba(76,90,65,.12)}
-.thu-mot small{font-size:11px;letter-spacing:.06em;color:#7A8A6A}
-.thu-mot p{margin:.2em 0 0;font-family:var(--f-hand);font-size:17px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
-.thu-mot .thu-tl{margin-top:.4em;padding-left:.8em;border-left:2px solid #CFC6F2;color:#5B4A8A;font-family:var(--f-ui);font-size:14px}
-.thu-mot .thu-tl b{font-weight:500;margin-right:.3em}
-.thu-trong{margin:0;font-size:13px;color:#7A8A6A}
+/* mailbox page (#thu): a quiet lilac room, one lined letter with a stamp; a friend's sent letters + Duyên's replies beside it */
+#s-thu{overflow-y:auto;background:linear-gradient(170deg,#F3ECEA 0%,#ECE3EA 45%,#DED5E6 100%)}
+#s-thu .ht-den{position:absolute;left:-12%;top:-18%;width:68%;height:80%;background:radial-gradient(closest-side,rgba(255,238,206,.85),rgba(255,238,206,0));pointer-events:none}
+.ht-trong{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,580px);grid-template-areas:"dau giay" "cu giay";column-gap:clamp(32px,6vw,96px);row-gap:28px;align-items:start;max-width:1220px;margin:0 auto;padding:clamp(110px,17vh,160px) clamp(18px,5vw,72px) 100px}
+.ht-dau{grid-area:dau}
+.ht-dau p{margin-top:20px;max-width:30ch;font-family:var(--f-display);font-size:clamp(19px,1.9vw,24px);line-height:1.35;color:#4D4258}
+.ht-giay{grid-area:giay;position:relative;padding:38px clamp(20px,3.6vw,40px) 24px;background:#FFFDF7;box-shadow:0 1px 0 rgba(80,60,100,.08),0 24px 48px -18px rgba(70,50,95,.4);transform:rotate(.5deg);color:#2E2638}
+.ht-giay::after{content:"";position:absolute;left:50%;top:-12px;width:110px;height:26px;background:rgba(206,192,236,.75);transform:translateX(-50%) rotate(-2deg)}
+.ht-tem{position:absolute;top:22px;right:22px;width:52px;height:62px;background:radial-gradient(circle at 50% 44%,#F2B8C6 0 10px,#FBE3EA 11px 15px,transparent 16px),#FBE9EE;outline:3px dashed #FFFDF7;outline-offset:-4px;box-shadow:0 0 0 1px rgba(194,86,110,.35);transform:rotate(7deg)}
+.ht-tem::after{content:"";position:absolute;left:-30px;top:26px;width:46px;height:46px;border:1.5px solid rgba(110,90,140,.35);border-radius:50%}
+.ht-gui{margin:0 70px 6px 0;font-family:var(--f-hand);font-size:24px;line-height:1.2}
+#ht-loi{display:block;width:100%;min-height:calc(34px*8);margin:0 0 6px;padding:0 2px;border:0;background:repeating-linear-gradient(to bottom,transparent 0 33px,rgba(110,90,150,.2) 33px 34px);background-attachment:local;color:#2E2638;font-family:var(--f-hand);font-size:20px;line-height:34px;resize:vertical}
+#ht-loi:focus{outline:none}#ht-loi::placeholder{color:#9C90AA}
+.ht-giay:has(#ht-loi:focus-visible){outline:1.5px solid rgba(110,90,150,.4);outline-offset:6px}
+.ht-ky{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:8px 0 12px}
+.ht-ky .bl-che{flex:0 1 240px;margin:0}
+.ht-ban{margin:0;font-size:14px;color:#5E5270}.ht-ban[hidden]{display:none}
+.ht-ban b{font-family:var(--f-hand);font-weight:400;font-size:20px;color:#2E2638}
+.ht-ban a,.ht-ban button{min-height:32px;padding:0;border:0;background:none;font:inherit;color:#5E5270;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ht-o{display:flex;align-items:center;gap:8px;flex:1 1 200px;font-size:13px;color:#5E5270}.ht-o[hidden]{display:none}
+.ht-o input{flex:1;min-width:0;padding:6px 2px;border:0;border-bottom:1px solid rgba(110,90,150,.35);background:none;color:#2E2638;font-family:var(--f-hand);font-size:19px}
+.ht-o input:focus{outline:none;border-bottom-color:#2E2638}
+#ht-tk #bl-tk{margin-top:4px;padding-top:12px;border-top:1px dashed rgba(110,90,150,.3)}
+.ht-giay .bl-cuoi small{color:#7D7090}
+.ht-giay #ht-nut[hidden]{display:none}
+.ht-giay.bay{animation:bay-thu 1.5s cubic-bezier(.5,0,.3,1)}
+@keyframes bay-thu{0%{transform:rotate(.5deg)}30%{transform:rotate(-1deg) scale(.94,.5);opacity:1}55%{transform:translate(40vw,-30vh) rotate(18deg) scale(.3);opacity:0}56%{transform:translateY(40px) rotate(.5deg);opacity:0}100%{transform:rotate(.5deg);opacity:1}}
+.ht-cu{grid-area:cu}.ht-cu[hidden]{display:none}
+.ht-cu h2{margin:0 0 10px;font-family:var(--f-ui);font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#5E5270}
+.ht-cu ol{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.thu-mot{position:relative;padding:14px 16px 14px;background:rgba(255,253,247,.72);border-left:3px solid #CFC2EC;box-shadow:0 8px 18px -12px rgba(70,50,95,.45)}
+.thu-mot small{font-size:11px;letter-spacing:.06em;color:#7D7090}
+.thu-mot p{margin:.25em 0 0;font-family:var(--f-hand);font-size:17px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere;color:#2E2638}
+.thu-mot .thu-tl{margin-top:.6em;padding:8px 10px;background:#F1ECFA;color:#4B3C78;font-family:var(--f-ui);font-size:14px}
+.thu-mot .thu-tl b{display:block;margin-bottom:2px;font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.thu-trong{margin:0;font-size:14px;color:#7D7090}
+@media (max-width:860px){.ht-trong{grid-template-columns:minmax(0,1fr);grid-template-areas:"dau" "giay" "cu";padding-top:96px;row-gap:22px}.ht-dau p{margin-top:12px}}
+@media (max-width:520px){.ht-giay{padding:30px 16px 16px;transform:none}.ht-tem{top:16px;right:14px;width:40px;height:48px}.ht-tem::after{display:none}.ht-gui{font-size:21px;margin-right:52px}
+  #ht-loi{font-size:18px;line-height:32px;min-height:calc(32px*7);background:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(110,90,150,.2) 31px 32px)}.ht-ky .bl-che{flex:1 1 100%}}
+@media (prefers-reduced-motion:reduce){.ht-giay.bay{animation:none}}
 .bl-cuoi{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .bl-cuoi small{font-size:12px;line-height:1.4;color:#7A8A6A}
 .bl-nut{flex:none;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:#26301F;color:#FBF8EC;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
@@ -411,7 +437,7 @@ body[data-light="toi"] .do.den{box-shadow:0 0 90px 40px rgba(255,220,140,.8)}
 .chao{max-width:calc(100vw - 36px)}.nha{max-width:100%}
 .top nav a{white-space:nowrap}
 @media (max-width:820px){.gay-hang{transform:translateX(-50%)}}
-@media (max-width:520px){.top{padding-left:14px;padding-right:10px;gap:8px}.top nav a,.top nav .nav-thu{font-size:14px;padding-left:7px;padding-right:7px}.top .brand,.top>a:first-child{font-size:27px}}
+@media (max-width:520px){.top{padding-left:14px;padding-right:10px;gap:8px}.top nav a{font-size:14px;padding-left:7px;padding-right:7px}.top .brand,.top>a:first-child{font-size:27px}}
 
 /* shelf v3: tiers, real-looking spines */
 .gay-hang{flex-direction:column;align-items:stretch;gap:0;padding:0 calc(14px*var(--k,1));transform:translateX(-18%)}
@@ -684,6 +710,7 @@ body[data-light="toi"] .do.den{box-shadow:0 0 90px 40px rgba(255,220,140,.8)}
 }
 /* shelf on phones (Phase 2.5 B) */
 .top{transition:color .6s,background .3s,box-shadow .3s}
+body.cuon[data-scene="thu"] .top{background:rgba(240,232,236,.75);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(80,60,100,.1)}
 body.cuon[data-scene="ke-sach"] .top{background:rgba(228,233,212,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(60,80,40,.12)}
 @media (max-width:619px){.treo{left:-13%}.nen{right:7%}}
 /* like + share in the bottom bar */
@@ -756,7 +783,7 @@ body.lat-trang #giay{opacity:0;transition:opacity .12s}
   <a class="brand" href="#nuoc">duyên</a>
   <nav aria-label="Chính">
     <a href="#ke-sach" data-nav="viet">bookshelf</a>
-    <button id="nut-thu" class="nav-thu" type="button" aria-haspopup="dialog">mailbox</button>
+    <a href="#thu" data-nav="thu" id="nut-thu">mailbox</a>
     <!-- projects: tạm ẩn -->
     <button id="dan" type="button" aria-pressed="false" aria-label="Tiếng đàn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
   </nav>
@@ -809,6 +836,37 @@ body.lat-trang #giay{opacity:0;transition:opacity .12s}
     <button class="nut nut-tron" id="b-chia" type="button" aria-label="Chia sẻ bài này" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
     <button class="nut dam" id="b-nhan" type="button" aria-haspopup="dialog" hidden>Bình luận</button>
     <span id="bao" class="an-chu" aria-live="polite"></span>
+  </div>
+</section>
+
+<section class="scene" id="s-thu" aria-label="Hộp thư">
+  <div class="ht-den" aria-hidden="true"></div>
+  <div class="ht-trong">
+    <div class="ht-dau">
+      <h1 class="big">Hộp thư<br><em>của mình.</em></h1>
+      <p>thư bỏ vào đây chỉ mình Duyên mở ra đọc thôi, không hiện ở đâu hết. nên viết gì cũng được.</p>
+    </div>
+    <div class="ht-giay" id="ht-giay">
+      <span class="ht-tem" aria-hidden="true"></span>
+      <form id="ht-form" novalidate aria-label="Viết thư cho Duyên">
+        <p class="ht-gui" aria-hidden="true">Gửi Duyên,</p>
+        <label class="an-chu" for="ht-loi">Thư cho Duyên</label>
+        <textarea id="ht-loi" maxlength="3000" placeholder="dạo này mình…"></textarea>
+        <div class="ht-ky">
+          <div class="bl-che" role="radiogroup" aria-label="Gửi với tư cách">
+            <label><input type="radio" name="ht-la" value="ban">bạn bè</label>
+            <label><input type="radio" name="ht-la" value="an">ẩn danh</label>
+          </div>
+          <p class="ht-ban" id="ht-ban" hidden></p>
+          <label class="ht-o" id="ht-o-an">ký tên<input id="ht-ten" maxlength="40" autocomplete="off" placeholder="không ký cũng được"></label>
+        </div>
+        <input id="ht-web" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <p class="bl-msg" id="ht-msg" hidden></p>
+        <div class="bl-cuoi"><small id="ht-ghi"></small><button class="bl-nut" id="ht-nut" type="submit">gửi thư</button></div>
+      </form>
+      <div id="ht-tk"></div>
+    </div>
+    <section class="ht-cu" id="ht-cu" aria-labelledby="ht-cu-dau" hidden></section>
   </div>
 </section>
 
@@ -878,7 +936,6 @@ body.lat-trang #giay{opacity:0;transition:opacity .12s}
     <p class="bl-msg" id="bl-msg" hidden></p>
     <div class="bl-cuoi"><small id="bl-ghi"></small><button class="bl-nut" type="submit">gửi</button></div>
   </form>
-  <section id="thu-cu" aria-label="Thư bạn đã gửi" hidden></section>
 </div></div>
 
 <script src="read.js"></script>
@@ -1448,28 +1505,47 @@ async function datBan(s){ const u = s && s.user;
   if ((BAN && BAN.id) === (u && u.id) && (!u || BAN.ten === ((u.user_metadata || {}).ten || "").trim())) return;
   BAN = u ? {id:u.id, ten:((u.user_metadata || {}).ten || "").trim() || "một người bạn"} : null; CUA_TOI.clear(); THU = null;
   if (BAN){ try { const {data} = await SBF.from("loi_nhan").select("id").eq("user_id", BAN.id).limit(1000); (data || []).forEach(r => CUA_TOI.add(r.id)); } catch(e){} }
-  veBL(); veHop(); }
+  veBL(); veHop(); veTrangThu(); }
 const laBan = () => ($("#bl-hop [name=bl-la]:checked") || {}).value === "ban";
-// mailbox (blSlug === null): a friend's own letters, newest first, with Duyên's replies
+// mailbox page: a friend's own letters, newest first, with Duyên's replies
 async function taiThu(){ if (!SBF || !BAN) return; const id = BAN.id;
   try { const {data, error} = await SBF.from("loi_nhan").select("id,loi,tra_loi,tao_luc").eq("user_id", id).is("slug", null).order("tao_luc", {ascending:false}).limit(100);
     if (error) throw error; if ((BAN && BAN.id) === id){ THU = data || []; veThu(); } } catch(e){} }
-function veThu(){ const el = $("#thu-cu"); if (!THU) return;
-  el.innerHTML = `<h4>thư bạn đã gửi</h4>` + (THU.length ? `<ol>${THU.map(x => `<li class="thu-mot"><small>${ngayNgan(x.tao_luc)}</small><p>${esc(x.loi)}</p>${x.tra_loi ? `<p class="thu-tl"><b>Duyên</b>${esc(x.tra_loi)}</p>` : ""}</li>`).join("")}</ol>` : `<p class="thu-trong">chưa có thư nào, viết lá đầu tiên đi</p>`); }
-function veHop(){ if ($("#bl-hop").hidden) return; const ban = laBan(), thu = blSlug === null;
-  $("#thu-cu").hidden = !(thu && ban && BAN); if (thu && ban && BAN){ if (THU) veThu(); else taiThu(); }
-  $("#bl-ghi").textContent = thu && !ban ? "thư ẩn danh gửi đi là bay luôn, không xem lại được đâu nha" : "";
-  $("#bl-tk").hidden = !ban || !!BAN; $("#bl-form").hidden = ban && !BAN; $("#bl-o-an").hidden = ban;
-  $("#bl-la-ban").hidden = !(ban && BAN);
-  if (ban && BAN) $("#bl-la-ban").innerHTML = `đang viết với tên <b>${esc(BAN.ten)}</b> · <a href="ban-be.html">sổ của bạn</a> · <button type="button" id="bl-thoat">đăng xuất</button>`;
+function veThu(){ const el = $("#ht-cu"); if (!THU) return;
+  el.innerHTML = `<h2 id="ht-cu-dau">thư bạn đã gửi</h2>` + (THU.length ? `<ol>${THU.map(x => `<li class="thu-mot"><small>${ngayNgan(x.tao_luc)}</small><p>${esc(x.loi)}</p>${x.tra_loi ? `<p class="thu-tl"><b>Duyên</b>${esc(x.tra_loi)}</p>` : ""}</li>`).join("")}</ol>` : `<p class="thu-trong">chưa có thư nào, viết lá đầu tiên đi</p>`); }
+// the friend account form (#bl-tk) lives in the comment card, and moves onto the mailbox page while that is open
+const trangThu = () => document.body.dataset.scene === "thu";
+function veTk(){ const thu = $("#ht-tk").contains($("#bl-tk"));
   $$("#bl-tk .bl-tab button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.tk === "moi") === tkMoi));
   $("#bl-o-ten").hidden = !tkMoi; $("#bl-quen").hidden = tkMoi; $("#bl-tk-nut").textContent = tkMoi ? "tạo tài khoản" : "đăng nhập";
   $("#bl-mk").autocomplete = tkMoi ? "new-password" : "current-password";
   $("#bl-tk-ghi").textContent = tkMoi ? "tên này hiện trên bình luận của bạn" : thu ? "đăng nhập để đọc lại thư đã gửi" : ""; }
-function moHop(slug){ blSlug = slug; const p = POSTS.find(x => x.s === slug), y = /^bb-/.test(slug), thu = slug === null;
-  $("#bl-hop").toggleAttribute("data-thu", thu); $("#bl-tieu").textContent = thu ? "viết thư cho Duyên" : "viết bình luận";
-  $("#bl-bai").textContent = p ? p.t : y ? tenBB(slug) : ""; $("#bl-bai").hidden = thu;
-  $("#bl-loi").placeholder = thu ? "viết gì đó cho Duyên…" : y ? "bạn nghĩ sao…" : "bạn nghĩ gì về bài này…";
+function veHop(){ if ($("#bl-hop").hidden) return; const ban = laBan();
+  $("#bl-tk").hidden = !ban || !!BAN; $("#bl-form").hidden = ban && !BAN; $("#bl-o-an").hidden = ban;
+  $("#bl-la-ban").hidden = !(ban && BAN);
+  if (ban && BAN) $("#bl-la-ban").innerHTML = `đang viết với tên <b>${esc(BAN.ten)}</b> · <a href="ban-be.html">sổ của bạn</a> · <button type="button" id="bl-thoat">đăng xuất</button>`;
+  veTk(); }
+/* mailbox page (#thu): a letter only Duyên reads. Anonymous ones fly off for good; a signed-in friend's letters stay
+   listed beside the paper with Duyên's replies (taiThu()/veThu()) */
+const htLaBan = () => ($("#s-thu [name=ht-la]:checked") || {}).value === "ban";
+function moTrangThu(){ $("#ht-tk").appendChild($("#bl-tk"));
+  const la = BAN ? "ban" : (store.get("duyen-bl-la") === "ban" && SBF ? "ban" : "an");
+  $(`#s-thu [name=ht-la][value=${la}]`).checked = true; $("#s-thu [name=ht-la][value=ban]").disabled = !SBF;
+  if (!$("#ht-ten").value) $("#ht-ten").value = store.get("duyen-ten") || "";
+  $("#ht-msg").hidden = $("#bl-tk-msg").hidden = true; veTrangThu(); }
+let htChon = false;   // the visitor picked friend/anonymous on the page themselves
+function veTrangThu(){ if (!trangThu()) return; $("#s-thu [name=ht-la][value=ban]").disabled = !SBF;
+  if (BAN && !htChon) $("#s-thu [name=ht-la][value=ban]").checked = true;
+  const ban = htLaBan();
+  $("#bl-tk").hidden = !ban || !!BAN; $("#ht-nut").hidden = ban && !BAN; $("#ht-o-an").hidden = ban; $("#ht-ban").hidden = !(ban && BAN);
+  if (ban && BAN) $("#ht-ban").innerHTML = `ký tên <b>${esc(BAN.ten)}</b> · <a href="ban-be.html">sổ của bạn</a> · <button type="button" id="ht-thoat">đăng xuất</button>`;
+  $("#ht-ghi").textContent = !ban ? "thư ẩn danh gửi đi là bay luôn, không xem lại được đâu nha" : BAN ? "thư nằm lại bên cạnh, Duyên hồi âm là bạn đọc được" : "";
+  $("#ht-cu").hidden = !(ban && BAN); if (ban && BAN){ if (THU) veThu(); else taiThu(); }
+  veTk(); }
+function moHop(slug){ blSlug = slug; const p = POSTS.find(x => x.s === slug), y = /^bb-/.test(slug);
+  $("#bl-form").before($("#bl-tk"));
+  $("#bl-bai").textContent = p ? p.t : y ? tenBB(slug) : "";
+  $("#bl-loi").placeholder = y ? "bạn nghĩ sao…" : "bạn nghĩ gì về bài này…";
   const la = BAN ? "ban" : (store.get("duyen-bl-la") === "ban" && SBF ? "ban" : "an");
   $(`#bl-hop [name=bl-la][value=${la}]`).checked = true; $("#bl-hop [name=bl-la][value=ban]").disabled = !SBF;
   $("#bl-msg").hidden = $("#bl-tk-msg").hidden = true; if (!$("#bl-ten").value) $("#bl-ten").value = store.get("duyen-ten") || "";
@@ -1540,7 +1616,6 @@ async function bamThich(s, b, ve){ if (!s || !SB) return; const mine = MY_LIKES.
 $("#b-thich").addEventListener("click", () => bamThich($("#b-thich").dataset.thich, $("#b-thich"), paintLikes));
 // the bottom-bar button opens the comment card for the post being read (comments live at the end of the post)
 $("#b-nhan").onclick = () => { const slug = postSlug(); if (slug){ blTu = $("#b-nhan"); moHop(slug); } };
-$("#nut-thu").onclick = () => { blTu = $("#nut-thu"); moHop(null); };
 /* comments: open the card, switch friend/anonymous, sign in or sign up, send, delete your own */
 async function blBam(e){
   const v = e.target.closest("[data-bl-viet]"); if (v){ blTu = null; moHop(v.dataset.blViet); return; }
@@ -1554,8 +1629,9 @@ flow.addEventListener("click", blBam); $("#bt-bl").addEventListener("click", blB
 $("#bl-hop .bl-dong").onclick = dongHop;
 $("#bl-hop").addEventListener("click", async e => {
   if (e.target === e.currentTarget){ dongHop(); return; }
-  const t = e.target.closest("[data-tk]"); if (t){ tkMoi = t.dataset.tk === "moi"; $("#bl-tk-msg").hidden = true; veHop(); $(tkMoi ? "#bl-tk-ten" : "#bl-email").focus(); return; }
   if (e.target.id === "bl-thoat" && SBF){ try { await SBF.auth.signOut(); } catch(err){} await datBan(null); $("#bl-email").focus(); } });
+$("#bl-tk").addEventListener("click", e => { const t = e.target.closest("[data-tk]"); if (!t) return;
+  tkMoi = t.dataset.tk === "moi"; $("#bl-tk-msg").hidden = true; veHop(); veTrangThu(); $(tkMoi ? "#bl-tk-ten" : "#bl-email").focus(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#bl-hop").hidden) dongHop(); });
 $$("#bl-hop [name=bl-la]").forEach(r => r.addEventListener("change", () => { veHop(); $("#bl-msg").hidden = $("#bl-tk-msg").hidden = true; }));
 $("#bl-loi").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)){ e.preventDefault(); $("#bl-form").requestSubmit(); } });
@@ -1570,10 +1646,32 @@ $("#bl-tk").addEventListener("submit", async e => {
   try { const r = tkMoi ? await SBF.auth.signUp({email, password:mk, options:{data:{ten}, emailRedirectTo: location.origin + location.pathname}})
                         : await SBF.auth.signInWithPassword({email, password:mk});
     if (r.error) throw r.error; $("#bl-mk").value = "";
-    if (r.data && r.data.session){ await datBan(r.data.session); $("#bl-loi").focus(); }
+    if (r.data && r.data.session){ await datBan(r.data.session); $(trangThu() ? "#ht-loi" : "#bl-loi").focus(); }
     else { msg.hidden = false; msg.removeAttribute("role"); msg.textContent = `Duyên vừa gửi thư xác nhận tới ${email}. bấm link trong thư là xong, rồi quay lại đây viết nha.`; }
   } catch(err){ baoLoi(msg, loiTk(err)); }
   nut.disabled = false; });
+$("#ht-form").addEventListener("submit", async e => {
+  e.preventDefault(); const m = $("#ht-loi").value.trim(), ban = htLaBan(), msg = $("#ht-msg"), nut = $("#ht-nut");
+  if (!m){ baoLoi(msg, "bạn chưa viết gì nè."); return $("#ht-loi").focus(); }
+  if ($("#ht-web").value) return;
+  if (Date.now() - (store.get("duyen-gui-luc") || 0) < 15000) return baoLoi(msg, "bạn vừa gửi rồi, đợi chút xíu nha.");
+  if (ban && !BAN) return;
+  nut.disabled = true; msg.hidden = true;
+  try {
+    if (ban){ const {data, error} = await SBF.from("loi_nhan").insert({slug:null, loi:m, binh_luan:false}).select("id,tao_luc"); if (error) throw error;
+      const r = (data || [])[0] || {}; (THU = THU || []).unshift({id:r.id, loi:m, tra_loi:null, tao_luc:r.tao_luc || new Date().toISOString()}); veThu(); }
+    else { const t = $("#ht-ten").value.trim(); if (!(await guiLoiNhan({slug:null, ten:t || null, loi:m, cong_khai:false}))) throw new Error("offline"); if (t) store.set("duyen-ten", t); }
+    store.set("duyen-gui-luc", Date.now()); store.set("duyen-bl-la", ban ? "ban" : "an"); $("#ht-loi").value = "";
+    const g = $("#ht-giay"); g.classList.remove("bay"); void g.offsetWidth; if (!still) g.classList.add("bay");
+    msg.hidden = false; msg.removeAttribute("role"); msg.textContent = "đã bỏ vào hộp thư ✓";
+  } catch(err){ baoLoi(msg, /trung/.test((err && err.message) || "") ? "thư này gửi rồi nè." : "chưa gửi được, bạn thử lại sau nha."); }
+  nut.disabled = false; });
+$("#ht-giay").addEventListener("animationend", e => e.currentTarget.classList.remove("bay"));
+$("#ht-form").addEventListener("input", e => { if (e.target.id !== "ht-web" && $("#ht-msg").getAttribute("role")) $("#ht-msg").hidden = true; });
+$("#ht-loi").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)){ e.preventDefault(); $("#ht-form").requestSubmit(); } });
+$$("#s-thu [name=ht-la]").forEach(r => r.addEventListener("change", () => { htChon = true; $("#ht-msg").hidden = $("#bl-tk-msg").hidden = true; veTrangThu(); }));
+$("#ht-ban").addEventListener("click", async e => { if (e.target.id !== "ht-thoat" || !SBF) return;
+  try { await SBF.auth.signOut(); } catch(err){} await datBan(null); $("#bl-email").focus(); });
 $("#bl-form").addEventListener("submit", async e => {
   e.preventDefault(); const m = $("#bl-loi").value.trim(), ban = laBan(), slug = blSlug, msg = $("#bl-msg"), nut = e.target.querySelector("[type=submit]");
   if (!m){ baoLoi(msg, "bạn chưa viết gì nè."); return $("#bl-loi").focus(); }
@@ -1581,14 +1679,6 @@ $("#bl-form").addEventListener("submit", async e => {
   if (Date.now() - (store.get("duyen-gui-luc") || 0) < 15000) return baoLoi(msg, "bạn vừa gửi rồi, đợi chút xíu nha.");
   if (ban && !BAN) return;
   nut.disabled = true; msg.hidden = true;
-  if (slug === null){ try {   // a letter: only Duyên reads it; a friend sees it again in their mailbox
-      if (ban){ const {data, error} = await SBF.from("loi_nhan").insert({slug:null, loi:m, binh_luan:false}).select("id,tao_luc"); if (error) throw error;
-        const r = (data || [])[0] || {}; (THU = THU || []).unshift({id:r.id, loi:m, tra_loi:null, tao_luc:r.tao_luc || new Date().toISOString()}); veThu(); }
-      else { const t = $("#bl-ten").value.trim(); if (!(await guiLoiNhan({slug:null, ten:t || null, loi:m, cong_khai:false}))) throw new Error("offline"); if (t) store.set("duyen-ten", t); }
-      store.set("duyen-gui-luc", Date.now()); store.set("duyen-bl-la", ban ? "ban" : "an"); $("#bl-loi").value = "";
-      msg.hidden = false; msg.removeAttribute("role"); msg.textContent = "đã bỏ vào hộp thư ✓";
-    } catch(err){ baoLoi(msg, /trung/.test((err && err.message) || "") ? "thư này gửi rồi nè." : "chưa gửi được, bạn thử lại sau nha."); }
-    nut.disabled = false; return; }
   try {
     if (ban){ const {data, error} = await SBF.from("loi_nhan").insert({slug, loi:m, binh_luan:true}).select("id,ten,tao_luc"); if (error) throw error;
       const r = (data || [])[0] || {}; if (r.id) CUA_TOI.add(r.id);
@@ -1714,7 +1804,7 @@ const wash = $("#wash"); let first = true; wash.innerHTML = `<span class="troi">
 function route(){
   let h = (location.hash || "#nuoc").slice(1), scene = "nuoc", arg = null, slug = null;
   if (/^sach-nk-\d{4}$/.test(h) && BOOKS.includes("nhat-ky")){ h = "sach-nhat-ky"; history.replaceState(null, "", "#" + h); }
-  if (h === "ke-sach") scene = h;
+  if (h === "ke-sach" || h === "thu") scene = h;
   else if (h.startsWith("sach-") && (BOOKS.includes(h.slice(5)) || h === "sach-tat-ca")){ scene = "sach"; arg = h.slice(5); }
   else if (/^bb-\d+$/.test(h)) bbCho = +h.slice(3);
   else if (h.startsWith("bai-")){ const p = POSTS.find(x => x.s === h.slice(4)); if (p){ scene = "sach"; arg = "tat-ca"; slug = p.s; } }
@@ -1728,6 +1818,7 @@ function route(){
     if (scene === "nuoc"){ placeFlowers(); veBong(); if (bbCho && bbOn) moBB(bbCho); } else dongBB(true);
     keHint();
     if (scene === "ke-sach") shelfMaybe();
+    if (scene === "thu"){ moTrangThu(); document.title = "hộp thư · duyên"; } else if (scene !== "sach") document.title = "duyên · hôm nay mình viết";
   };
   if (first || still){ first = false; go(); return; }
   wash.animate([{opacity:0},{opacity:1, offset:.45},{opacity:1, offset:.55},{opacity:0}], {duration:1100, easing:"ease-in-out"});
@@ -1807,9 +1898,10 @@ document.addEventListener("visibilitychange", () => { if (document.hidden){ wate
 function route0(){ const s = document.body.dataset.scene; if (s === "nuoc") water.start(); if (s === "vuon") silk.start(); }
 /* shelf on phones: header backdrop once scrolled */
 const keEl = $("#s-ke-sach");
-function keHint(){ const on = document.body.dataset.scene === "ke-sach";
-  document.body.classList.toggle("cuon", on && keEl.scrollTop > 8); }
-keEl.addEventListener("scroll", keHint, {passive:true});
+const thuEl = $("#s-thu");
+function keHint(){ const sc = document.body.dataset.scene, el = sc === "ke-sach" ? keEl : sc === "thu" ? thuEl : null;
+  document.body.classList.toggle("cuon", !!el && el.scrollTop > 8); }
+keEl.addEventListener("scroll", keHint, {passive:true}); thuEl.addEventListener("scroll", keHint, {passive:true});
 placeFlowers(); shelfMaybe(); route();
 if (document.fonts) document.fonts.ready.then(() => { if (document.body.dataset.scene === "nuoc") placeFlowers(); });
 </script>

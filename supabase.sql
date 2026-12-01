@@ -289,3 +289,8 @@ create policy "gui loi nhan" on public.loi_nhan for insert to anon
 
 -- Lời nhắn đã dán lên trang trước đây chuyển thành bình luận của bài đó.
 update public.loi_nhan set binh_luan = true where not binh_luan and cong_khai and slug is not null;
+
+-- ---------- Hộp thư thành trang riêng: thư dài được tới 3000 chữ (bình luận vẫn 500) ----------
+alter table public.loi_nhan drop constraint if exists loi_nhan_loi_check;
+alter table public.loi_nhan add constraint loi_nhan_loi_check
+  check (char_length(loi) >= 1 and char_length(loi) <= case when slug is null then 3000 else 500 end);
