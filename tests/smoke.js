@@ -39,8 +39,6 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
     if (setup) await p.addInitScript(setup);
     await p.goto(URL); await p.waitForTimeout(1200); return p;
   }
-  async function send(p, name, text, pub) { await p.click('#b-nhan'); await p.fill('#ten-ban', name); await p.fill('#loi-nhan', text);
-    if (pub) await p.click('.ghim'); await p.click('#form button[type=submit]'); await p.waitForTimeout(1000); }
 
   let p = await open(false);
   const all = await p.evaluate(() => BOOKS.map(y => (buildBook(y), flow.innerText)).join(' '));
@@ -70,23 +68,29 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
   await p.click('#b-chia'); await p.waitForTimeout(200);
   check('share button reacts', await p.evaluate(() => document.getElementById('b-chia').classList.contains('xong') && !!document.getElementById('bao').textContent), await p.textContent('#bao'));
   for (const f of ['favicon.svg', 'favicon.png', 'apple-touch-icon.png', 'og.jpg']) check(`${f} served`, (await p.request.get(`http://localhost:${PORT}/${f}`)).ok());
-  await send(p, 'Mai', 'hello');
-  check('offline form says it was not sent', /chưa gửi/.test(await p.textContent('#form-msg')), await p.textContent('#form-msg'));
+  check('no comment button without Supabase', await p.evaluate(() => document.getElementById('b-nhan').hidden));
+  check('the old paper note form is gone', await p.evaluate(() => !document.getElementById('form') && !document.getElementById('dan-len')));
+  // desktop: contents + page slider in the bottom bar
+  await p.click('#nut-muc-2'); await p.waitForTimeout(150);
+  const muc = await p.evaluate(() => { const m = document.getElementById('muc'), r = m.getBoundingClientRect(), k = document.querySelector('.book').getBoundingClientRect();
+    return { open: !m.hidden && r.width > 100, leftPage: r.right <= k.left + k.width / 2 + 16, n: document.querySelectorAll('#muc-ds button').length, focus: document.activeElement.closest('#muc') !== null }; });
+  check('desktop: contents button opens the contents over the left page', muc.open && muc.leftPage && muc.n > 1 && muc.focus, muc);
+  const dich = await p.evaluate(() => { const bs = [...document.querySelectorAll('#muc-ds button')], b = bs[bs.length - 1]; b.click(); return +b.dataset.p; }); await p.waitForTimeout(200);
+  check('desktop: picking a post in the contents jumps there', await p.evaluate(d => document.getElementById('muc').hidden && B.page === d - d % 2, dich), dich);
+  await p.click('#nut-muc-2'); await p.keyboard.press('Escape'); await p.waitForTimeout(100);
+  check('desktop: Escape closes the contents back to its button', await p.evaluate(() => document.getElementById('muc').hidden && document.activeElement.id === 'nut-muc-2'));
+  const tr = await p.evaluate(() => { const t = document.getElementById('truot-2'); t.value = 1; t.dispatchEvent(new Event('input')); const lbl = document.getElementById('so-trang').textContent;
+    t.dispatchEvent(new Event('change')); return { vis: !t.hidden && t.getBoundingClientRect().width > 50, max: +t.max, pages: Math.ceil(B.pages / 2), lbl, page: B.page }; });
+  check('desktop: page slider previews and jumps to a spread', tr.vis && tr.max === tr.pages && /1 \//.test(tr.lbl) && tr.page === 0, tr);
 
-  p = await open(true);
-  await send(p, 'Mai', 'hello', true);
-  const ins = await p.evaluate(() => window.__ins);
-  check('public note inserted with only allowed columns', JSON.stringify(ins) === JSON.stringify([{ slug:'cach-don-dung-luong-macbook', ten:'Mai', loi:'hello', cong_khai:true }]), ins);
-  check('send confirms on the button', /chờ Duyên duyệt ✓/.test(await p.textContent('#b-nhan')), await p.textContent('#b-nhan'));
-  check('own note shows as waiting', /chờ Duyên duyệt/.test(await p.textContent('#giay')), await p.textContent('#giay'));
-  await send(p, 'Mai', 'again');
-  check('30s cooldown blocks a second send', (await p.evaluate(() => window.__ins.length)) === 1);
-  check('name is remembered for next time', (await p.evaluate(() => localStorage.getItem('duyen-ten'))) === '"Mai"');
-  const mine = await p.evaluate(() => localStorage.getItem('duyen-nhan-cua-toi'));
-
-  p = await open(true, `localStorage.setItem('duyen-nhan-cua-toi', ${JSON.stringify(mine)}); window.__rows=[{slug:'cach-don-dung-luong-macbook',ten:'Mai',loi:'hello'}];`);
-  check('approved note shows once', (await p.textContent('#b-an')) === 'Ẩn lời nhắn (1)', await p.textContent('#b-an'));
-  check('local waiting copy cleared after approval', (await p.evaluate(() => localStorage.getItem('duyen-nhan-cua-toi'))) === '{}');
+  p = await open(true, `window.__rows=[{slug:'cach-don-dung-luong-macbook',ten:'Mai',loi:'hello'}];`);
+  check('an old pinned note still shows once', (await p.textContent('#b-an')) === 'Ẩn lời nhắn (1)', await p.textContent('#b-an'));
+  check('pinned notes never say waiting', !/chờ/.test(await p.textContent('#giay')), await p.textContent('#giay'));
+  await p.click('#b-nhan'); await p.waitForTimeout(150);
+  check('bottom-bar button opens the comment card for the post being read', await p.isVisible('#bl-hop') && await p.evaluate(() => blSlug === currentPost().dataset.slug && document.activeElement.id === 'bl-loi'));
+  check('no "waiting for Duyên" / "shows right away" hints in the card', !/chờ|duyệt|hiện lên liền|hiện liền/.test(await p.textContent('#bl-hop')), await p.textContent('#bl-hop'));
+  await p.keyboard.press('Escape'); await p.waitForTimeout(100);
+  check('closing the card goes back to the bottom-bar button', await p.evaluate(() => document.activeElement.id === 'b-nhan'));
 
   p = await open(true, `window.__rows=[{slug:'cach-don-dung-luong-macbook',ten:'Mai',loi:'hay quá',tra_loi:'<b>cảm ơn</b> nha'}];`);
   const rep = await p.evaluate(() => { const t = document.querySelector('#giay .tl-duyen'); return t && [t.textContent, t.querySelector('b') === null]; });
@@ -100,13 +104,7 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
   await p.evaluate(() => document.getElementById('b-thich').click()); await p.waitForTimeout(200);
   check('unlike removes it', JSON.stringify(await like()) === '[false,"false","3"]' && JSON.stringify(await p.evaluate(() => window.__rpc.map(a => a.p_cong))) === '[1,-1]', await like());
 
-  p = await open(true); await send(p, '', 'không ký tên');
-  check('name is optional (sent as null)', JSON.stringify(await p.evaluate(() => window.__ins)) === JSON.stringify([{ slug:'cach-don-dung-luong-macbook', ten:null, loi:'không ký tên', cong_khai:false }]), await p.evaluate(() => window.__ins));
-  await p.waitForTimeout(800); check('note flies away after sending', await p.evaluate(() => document.getElementById('form').hidden));
 
-  p = await open(true); await p.evaluate(() => document.getElementById('web').value = 'http://x');
-  await send(p, 'bot', 'spam');
-  check('honeypot blocks bots', (await p.evaluate(() => (window.__ins || []).length)) === 0);
 
   p = await open(true);
   const desk = await p.evaluate(async () => { location.hash = '#nuoc'; await new Promise(r => setTimeout(r, 500));
@@ -162,7 +160,10 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
     check('comments: anonymous by default when not signed in', await c.evaluate(() => document.querySelector('[name=bl-la]:checked').value === 'an' && document.getElementById('bl-tk').hidden));
     await c.fill('#bl-loi', 'bình luận ẩn danh'); await c.fill('#bl-ten', 'Hoa'); await c.click('#bl-form button[type=submit]'); await c.waitForTimeout(400);
     check('comments: anonymous comment is sent as a public comment', JSON.stringify(await c.evaluate(() => window.__ins)) === JSON.stringify([{ slug:'cach-don-dung-luong-macbook', ten:'Hoa', loi:'bình luận ẩn danh', cong_khai:true, binh_luan:true }]), await c.evaluate(() => window.__ins));
-    check('comments: it shows as waiting, card closed', await c.isHidden('#bl-hop') && /Hoachờ Duyên đọc/.test(await c.textContent('#p-cach-don-dung-luong-macbook .binh-luan')));
+    check('comments: it shows right away, card closed', await c.isHidden('#bl-hop') && /Hoa\d\d\.\d\d\.\d\dbình luận ẩn danh/.test(await c.textContent('#p-cach-don-dung-luong-macbook .binh-luan')) && !/chờ/.test(await c.textContent('#p-cach-don-dung-luong-macbook .binh-luan')), await c.textContent('#p-cach-don-dung-luong-macbook .binh-luan'));
+    await c.evaluate(() => moHop('cach-don-dung-luong-macbook')); await c.evaluate(() => { localStorage.removeItem('duyen-gui-luc'); document.getElementById('bl-web').value = 'http://x'; });
+    await c.fill('#bl-loi', 'spam'); await c.click('#bl-form button[type=submit]'); await c.waitForTimeout(200);
+    check('comments: honeypot blocks bots', (await c.evaluate(() => window.__ins.length)) === 1);
     await c.context().close();
 
     c = await open(true, BLROWS);
@@ -192,29 +193,33 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
     check('comments: no comment section when Supabase is off', await c.evaluate(() => [...document.querySelectorAll('.binh-luan')].every(s => !s.innerHTML)));
     await c.context().close(); }
 
-  // thoughts: one bubble per thread on the pond, no labels; tapping one opens the thread with likes + comments
+  // thoughts: every thought is its own bubble (no threads on the site), a few random ones drift; tapping one opens it with likes + comments
   { const BB = `window.__bb=[{id:1,noi_dung:'trời <b>mưa</b> quá',tiep_cua:null,tao_luc:'2026-11-29T10:00:00Z'},{id:2,noi_dung:'mà vẫn thích',tiep_cua:1,tao_luc:'2026-11-29T10:05:00Z'},
       {id:3,noi_dung:'cái khác',tiep_cua:null,tao_luc:'2026-11-20T10:00:00Z'},{id:4,noi_dung:'con của chuỗi đã ẩn',tiep_cua:99,tao_luc:'2026-11-21T10:00:00Z'}];
       window.__likes=[{slug:'bb-1',so:2}];window.__bl=[{id:7,slug:'bb-1',ten:'Mai',loi:'mình cũng vậy',tra_loi:null,tao_luc:'2026-11-29T12:00:00Z',cua_ban:false}];`;
     let c = await open(true, BB);
     await c.evaluate(() => { location.hash = '#nuoc'; }); await c.waitForTimeout(700);
     const ao = await c.evaluate(() => { const bs = [...document.querySelectorAll('#bt-ao .bt-bong')]; return { n: bs.length, text: document.getElementById('bt-ao').innerText.trim(), lbl: bs.every(b => /ý nghĩ/.test(b.getAttribute('aria-label'))) }; });
-    check('thoughts: one bubble per visible thread, no visible text', ao.n === 2 && ao.text === '' && ao.lbl, ao);
-    await c.click('.bt-bong[data-bb="1"]'); await c.waitForSelector('#bt-giay:not([hidden])', { timeout: 3000 }).catch(() => {});
+    check('thoughts: every thought is its own bubble, no visible text', ao.n === 4 && ao.text === '' && ao.lbl, ao);
+    const p1 = await c.evaluate(() => [...document.querySelectorAll('#bt-ao .bt-bong')].map(b => b.style.left + b.style.top).join());
+    await c.waitForTimeout(600);
+    check('thoughts: bubbles drift', p1 !== await c.evaluate(() => [...document.querySelectorAll('#bt-ao .bt-bong')].map(b => b.style.left + b.style.top).join()));
+    await c.evaluate(() => { BAY.forEach(b => { b.v = 0; b.vx = b.vy = 0; }); }); await c.waitForTimeout(100);
+    await c.evaluate(() => { const b = document.querySelector('.bt-bong[data-bb="1"]'); b.click(); }); await c.waitForSelector('#bt-giay:not([hidden])', { timeout: 3000 }).catch(() => {});
     const giay = await c.evaluate(() => ({ open: !document.getElementById('bt-giay').hidden, n: document.querySelectorAll('#bt-ds .bt-mot').length, esc: !document.querySelector('#bt-ds b') && /trời <b>mưa<\/b> quá/.test(document.getElementById('bt-ds').textContent),
       like: document.querySelector('#bt-thich .so-thich').textContent, bl: /mình cũng vậy/.test(document.getElementById('bt-bl').textContent), hash: location.hash }));
-    check('thoughts: tapping a bubble opens the thread, escaped, with likes and comments', giay.open && giay.n === 2 && giay.esc && giay.like === '2' && giay.bl && giay.hash === '#bb-1', giay);
+    check('thoughts: tapping a bubble opens just that thought, escaped, with likes and comments', giay.open && giay.n === 1 && giay.esc && giay.like === '2' && giay.bl && giay.hash === '#bb-1', giay);
     await c.click('#bt-thich'); await c.waitForTimeout(200);
     check('thoughts: like uses the thought slug', JSON.stringify(await c.evaluate(() => window.__rpc)) === '[{"p_slug":"bb-1","p_cong":1}]' && (await c.textContent('#bt-thich .so-thich')) === '3');
     await c.click('#bt-bl .bl-viet'); await c.waitForTimeout(200);
     await c.fill('#bl-loi', 'trả lời ý nghĩ'); await c.click('#bl-form button[type=submit]'); await c.waitForTimeout(400);
-    check('thoughts: a reply is a comment on bb-<id>, shows as waiting in the slip', JSON.stringify((await c.evaluate(() => window.__ins))[0]) === JSON.stringify({ slug:'bb-1', ten:null, loi:'trả lời ý nghĩ', cong_khai:true, binh_luan:true })
-      && /chờ Duyên đọc/.test(await c.textContent('#bt-bl')) && await c.isVisible('#bt-giay'), await c.evaluate(() => window.__ins));
+    check('thoughts: a reply is a comment on bb-<id>, shows right away in the slip', JSON.stringify((await c.evaluate(() => window.__ins))[0]) === JSON.stringify({ slug:'bb-1', ten:null, loi:'trả lời ý nghĩ', cong_khai:true, binh_luan:true })
+      && /trả lời ý nghĩ/.test(await c.textContent('#bt-bl')) && await c.isVisible('#bt-giay'), await c.evaluate(() => window.__ins));
     await c.keyboard.press('Escape'); await c.waitForTimeout(100);
     check('thoughts: Escape closes the slip and clears the link', await c.isHidden('#bt-giay') && (await c.evaluate(() => location.hash)) === '', await c.evaluate(() => location.hash));
     await c.context().close();
-    c = await open(true, BB); await c.evaluate(() => { location.hash = '#bb-3'; }); await c.waitForTimeout(1400);
-    check('thoughts: a #bb-<id> link opens that thought on the pond', await c.evaluate(() => document.body.dataset.scene === 'nuoc' && !document.getElementById('bt-giay').hidden && /cái khác/.test(document.getElementById('bt-ds').textContent)));
+    c = await open(true, BB); await c.evaluate(() => { location.hash = '#bb-2'; }); await c.waitForTimeout(1400);
+    check('thoughts: a #bb-<id> link opens that thought on the pond (a former thread child too)', await c.evaluate(() => document.body.dataset.scene === 'nuoc' && !document.getElementById('bt-giay').hidden && document.getElementById('bt-ds').textContent.includes('mà vẫn thích') && !document.getElementById('bt-ds').textContent.includes('mưa')));
     await c.context().close();
     c = await open(true); await c.evaluate(() => { location.hash = '#nuoc'; }); await c.waitForTimeout(700);
     check('thoughts: no bubbles when there are none (or no table yet)', (await c.$$('#bt-ao .bt-bong')).length === 0);

@@ -105,10 +105,11 @@ I. Embeds and links lost in the WordPress import ✅
 - [X] `bong_bong` table (`noi_dung, tiep_cua, an, tao_luc`; anon reads non-hidden, only admin writes) in `supabase.sql`
 - [ ] **Owner:** run the "Thoughts / bong bóng" part of `supabase.sql` in SQL Editor (until then: no bubbles, admin tab says so)
 - [X] Admin "Thoughts" tab, first and focused: one box, ⌘/Ctrl+Enter, draft kept on the device, "+ continue" threads, hide/show a whole thread, delete (two clicks), "make it a post?" over 80 words
-- [X] Pond: one bubble per thread (newest 5), no labels; bubbles wobble, now and then one pops into a ripple and rises again; still with reduced motion
-- [X] Tap a bubble: paper slip with the thread, like (`luot_thich` slug `bb-<id>`), comments (`loi_nhan` slug `bb-<id>`, friend + anonymous); `#bb-<id>` links open it
+- [X] ~~Pond: one bubble per thread (newest 5)~~ → every thought is its own bubble; threads only exist in the admin
+- [X] Pond: 4 random thoughts (3 on phones) drift around open water, slip away from the mouse, now and then pop into a ripple and come back as another random one; no labels; still with reduced motion
+- [X] Tap a bubble: paper slip with just that thought, like (`luot_thich` slug `bb-<id>`), comments (`loi_nhan` slug `bb-<id>`, friend + anonymous); `#bb-<id>` links open it
 - [ ] Edit a thought after posting (now: delete and write again)
-- [ ] Older threads beyond the newest 5 aren't reachable on the site; add a way if Duyên wants an archive
+- [ ] Old `#bb-<id>` links to a former thread now open only its first thought (by design)
 
 ## Phase 3: Supabase does more
 
@@ -139,7 +140,11 @@ I. Embeds and links lost in the WordPress import ✅
 - [ ] Comments: "forgot password" (reset email + set a new password on the site), change display name
 - [ ] Custom SMTP for sign-up emails if many friends join (Supabase's built-in sender only sends a few per hour)
 - [ ] Email notification on new note (Database Webhook → Edge Function)
-- [ ] Show the inbox (`#hop-thu`) form again; its code is already there
+- [ ] Show the inbox (`#hop-thu`) form again; its code is already there. Now the only way to send Duyên a private letter, since the paper note form is gone
+- [X] Paper notes merged into comments: the bottom-bar button is now "Bình luận" and opens the comment card for the post being read; the "dán lên trang" form is gone. Anyone can comment and it shows right away (trigger `nguoi_gui` approves anonymous comments); Duyên deletes/hides spam in `quan-tri.html`. No "waiting for Duyên" copy anywhere. Old pinned notes still display until the SQL turns them into comments
+- [ ] **Owner:** run the "Bình luận không cần duyệt" part of `supabase.sql` (until then anonymous comments show for the writer but disappear on reload until approved)
+- [ ] Pinned paper notes on pages: maybe let Duyên pin her own notes from the admin (decide)
+- [X] Desktop book: contents button + page slider in the bottom bar; contents open over the left page, slider previews the post on that spread
 
 ## Later
 

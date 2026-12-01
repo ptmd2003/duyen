@@ -78,6 +78,9 @@ Supabase → SQL Editor: chạy lại cả file `supabase.sql` (có thêm phần
 - Lời đề từ của một cuốn: thêm `de:"..."` vào cuốn đó trong `SKIN`.
 
 ## Nhật ký cập nhật
+- 2026-12-01: Bong bóng giờ là từng ý nghĩ rời, không còn chuỗi trên trang (chuỗi chỉ Duyên thấy trong trang quản trị). Mỗi lần ghé, vài ý nghĩ ngẫu nhiên trôi lững lờ trên mặt hồ, rê chuột lại gần là né đi, thỉnh thoảng vỡ rồi nổi lên lại thành một ý nghĩ khác.
+- 2026-12-01: Gộp "để lại lời nhắn" vào bình luận. Nút dưới sách giờ là "Bình luận", ai cũng viết được, hiện liền, không cần chờ duyệt; Duyên xoá hoặc ẩn bình luận spam trong trang quản trị. Các lời nhắn đã dán lên trang trước đây sẽ thành bình luận của bài đó (sau khi chạy phần SQL mới).
+- 2026-12-01: Trên máy tính, thanh dưới sách có nút mục lục và thanh kéo để nhảy tới trang. Mục lục mở ra phủ lên trang trái, bấm tên bài là tới.
 - 2026-12-01: Có "bong bóng" cho những ý nghĩ vu vơ. Duyên ghi nhanh trong ngăn Thoughts của trang quản trị (mở ra là viết được liền, viết tiếp thành chuỗi như Threads). Trên mặt hồ, mỗi chuỗi là một bong bóng trong veo, thỉnh thoảng vỡ thành gợn nước; bấm vào thì đọc được cả chuỗi, thả tim và bình luận. Cần chạy lại `supabase.sql` (mục "Bật bong bóng").
 - 2026-12-01: Lời nhắn dán cạnh sách (trên máy tính) không còn che chữ nữa. Giấy gấp gọn, chỉ hiện 2 dòng ở mép trang; bấm vào thì mở ra đọc hết, bấm lần nữa thì gấp lại.
 - 2026-11-30: Cuối mỗi bài giờ có phần bình luận. Bạn bè tạo tài khoản (tên, email, mật khẩu) thì bình luận hiện liền, có chiếc lá nhỏ cạnh tên, và tự xoá được bình luận của mình. Ai không muốn đăng ký thì viết ẩn danh, chờ Duyên duyệt. Trả lời của Duyên hiện ngay dưới bình luận. Trang quản trị ghi rõ đâu là bình luận của bạn bè, đâu là ẩn danh. Cần làm các bước trong mục "Bật bình luận".

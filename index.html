@@ -215,33 +215,10 @@ mark.hl.on{background-size:100% 100%}
 .nut{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--paper-2);color:#26301F;font-size:15px;cursor:pointer;text-decoration:none}
 .nut.dam{background:#26301F;color:var(--paper-2);font-weight:500}
 .nut[hidden]{display:none}
-#so-trang{font-size:13px;letter-spacing:.12em;color:var(--cream);margin-right:auto}
-#form{position:absolute;z-index:9;right:clamp(14px,4vw,56px);bottom:84px;width:min(340px,calc(100vw - 28px));padding:20px;background:#FFFDF2;box-shadow:0 20px 40px rgba(20,40,15,.45);display:flex;flex-direction:column;gap:10px;transform:rotate(1deg)}
-#form[hidden]{display:none}
+#so-trang{font-size:13px;letter-spacing:.12em;color:var(--cream);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+.chon-trang{display:flex;align-items:center;gap:10px;min-width:0;margin-right:auto}
+#truot-2{width:clamp(90px,14vw,200px);height:36px;margin:0;accent-color:var(--paper-2);cursor:pointer}
 .an-chu{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#form{width:min(320px,calc(100vw - 28px));padding:18px 20px 10px;gap:4px;transform:rotate(-1.5deg);background-color:#FFFDF2;background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(110,130,90,.2) 31px 32px);background-position:0 17px;transition:box-shadow .2s}
-#form:focus-within{box-shadow:0 20px 40px rgba(20,40,15,.45),0 0 0 2px rgba(58,92,51,.4)}
-#form textarea{width:100%;min-height:128px;padding:0 2px;border:0;background:transparent;color:#26301F;font-family:var(--f-hand);font-size:19px;line-height:32px;resize:none;outline:none}
-#form textarea::placeholder,#form .ky input::placeholder{color:#8C9A80}
-#form .ky{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;font-family:var(--f-hand);font-size:17px;color:#4C5A41}
-#form .ky input{width:9em;padding:2px 0;border:0;border-bottom:1px dashed #9AA88C;background:transparent;color:#26301F;font-family:var(--f-hand);font-size:17px;outline:none}
-#form .ky input:focus{border-bottom-color:#3A5C33}
-.cuoi-giay{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
-.ghim{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-family:var(--f-ui);font-size:13px;color:#4C5A41;cursor:pointer;flex-wrap:wrap}
-.ghim input{position:absolute;width:1px;height:1px;opacity:0}
-.ghim svg{transition:transform .25s,color .25s}
-.ghim input:checked + svg{color:#C2566E;transform:rotate(-24deg)}
-.ghim input:checked ~ span{color:#26301F}
-.ghim small{display:none;font-size:11px;opacity:.75}
-.ghim input:checked ~ small{display:inline}
-.ghim:has(input:focus-visible){outline:2px solid #3A5C33;outline-offset:2px;border-radius:6px}
-.gui{flex:none;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:#26301F;color:#FBF8EC;cursor:pointer;transition:transform .2s}
-.gui:hover,.gui:focus-visible{transform:translate(2px,-2px) rotate(-10deg)}
-.gui[disabled]{opacity:.5}
-#form.bay{animation:bay .7s cubic-bezier(.5,0,.7,.4) forwards}
-@keyframes bay{to{transform:translate(60px,-160px) rotate(16deg) scale(.5);opacity:0}}
-#form p{font-size:13px;line-height:1.45;color:#4C5A41}
-#form p[role=alert]{color:#8A2E3C}
 /* comments at the end of a post + the comment card (friend or anonymous) */
 .binh-luan{margin-top:1.3em;padding-top:.9em;border-top:1px dashed rgba(76,90,65,.38);font-size:.86em}
 .binh-luan:empty{display:none}
@@ -288,7 +265,7 @@ mark.hl.on{background-size:100% 100%}
 .bl-nut{flex:none;min-height:44px;padding:0 22px;border:0;border-radius:999px;background:#26301F;color:#FBF8EC;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
 .bl-nut[disabled]{opacity:.5}
 
-/* thoughts: bubbles on the pond, each opens a paper slip with the thread, likes and comments */
+/* thoughts: bubbles drifting on the pond, each opens a paper slip with one thought, a like and comments */
 #bt-ao{position:absolute;inset:0;pointer-events:none}
 .bt-bong{position:absolute;width:calc(var(--d)*1px);height:calc(var(--d)*1px);margin:calc(var(--d)*-.5px) 0 0 calc(var(--d)*-.5px);padding:0;border:0;border-radius:50%;background:none;pointer-events:auto;cursor:pointer;animation:bt-len 3.2s cubic-bezier(.2,.7,.3,1) both}
 .bt-bong::before{content:"";position:absolute;inset:-12px;border-radius:50%}
@@ -709,7 +686,8 @@ body.cuon[data-scene="ke-sach"] .top{background:rgba(228,233,212,.9);-webkit-bac
 .thanh.tren{top:0;box-shadow:0 1px 0 rgba(76,90,65,.15)}
 .thanh.duoi-sach{bottom:0;flex-wrap:wrap;row-gap:0;padding-top:8px;box-shadow:0 -1px 0 rgba(76,90,65,.15)}
 .book.chrome .thanh{opacity:1;visibility:visible;transition:opacity .25s}
-.book[data-n="2"] .thanh,.book[data-n="2"] #muc{display:none}
+.book[data-n="2"] .thanh{display:none}
+.book[data-n="2"] #muc{right:50%;z-index:12;padding-top:6px}
 #nut-muc{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:#26301F;cursor:pointer}
 #ten-sach{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 #ten-dang{flex:1 1 100%;font-family:var(--f-display);font-size:14px;color:#26301F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -726,7 +704,7 @@ body.cuon[data-scene="ke-sach"] .top{background:rgba(228,233,212,.9);-webkit-bac
 #muc-ds small{flex:none;font-family:var(--f-ui);font-size:12px;color:#6B7C5E}
 #an-nhan{margin-left:auto;min-height:44px;padding:0 6px;border:0;background:none;color:#4C5A41;font-family:var(--f-ui);font-size:12px;letter-spacing:.04em;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 #an-nhan[hidden]{display:none}
-@media (max-width:819px){#so-trang,#b-an{display:none!important}.duoi{justify-content:flex-end}}
+@media (max-width:819px){#so-trang,#b-an,.chon-trang{display:none!important}.duoi{justify-content:flex-end}}
 .nut-thich svg{fill:transparent;transition:fill .2s}
 .nut-thich.da{color:#C2566E}.nut-thich.da svg{fill:currentColor}
 .nut-thich.nay svg{animation:dap .45s ease}
@@ -811,23 +789,12 @@ body.lat-trang #giay{opacity:0;transition:opacity .12s}
     <div id="muc" role="dialog" aria-label="Mục lục" hidden><div class="muc-dau"><b>Mục lục</b><button id="dong-muc" type="button" aria-label="Đóng mục lục">×</button></div><ol id="muc-ds"></ol></div>
     <div id="giay"></div>
   </div>
-  <form id="form" hidden novalidate aria-label="Lời nhắn cho Duyên">
-    <label class="an-chu" for="loi-nhan">Lời nhắn</label>
-    <textarea id="loi-nhan" rows="4" maxlength="200" placeholder="viết gì đó cho Duyên…"></textarea>
-    <div class="ky"><span aria-hidden="true">—</span><label class="an-chu" for="ten-ban">Tên bạn (không bắt buộc)</label><input id="ten-ban" type="text" placeholder="ký tên" maxlength="40" autocomplete="off"></div>
-    <input id="web" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-    <p id="form-msg" hidden></p>
-    <div class="cuoi-giay">
-      <label class="ghim"><input id="dan-len" type="checkbox"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg><span>dán lên trang</span><small>· Duyên duyệt trước</small></label>
-      <button class="gui" type="submit" aria-label="Gửi lời nhắn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg></button>
-    </div>
-  </form>
   <div class="duoi">
-    <span id="so-trang"></span>
+    <div class="chon-trang"><button class="nut nut-tron" id="nut-muc-2" type="button" aria-label="Mục lục" aria-controls="muc"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button><input id="truot-2" type="range" min="1" max="1" value="1" aria-label="Kéo để tới trang"><span id="so-trang"></span></div>
     <button class="nut" id="b-an" type="button" hidden></button>
     <button class="nut nut-tron nut-thich" id="b-thich" type="button" aria-pressed="false" aria-label="Thích bài này" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.2-9.6C1.6 7.4 3.8 4 7.2 4c2 0 3.5 1.1 4.8 2.8C13.3 5.1 14.8 4 16.8 4c3.4 0 5.6 3.4 4.4 6.9-1.7 5-9.2 9.6-9.2 9.6z"/></svg><span class="so-thich"></span></button>
     <button class="nut nut-tron" id="b-chia" type="button" aria-label="Chia sẻ bài này" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
-    <button class="nut dam" id="b-nhan" type="button" aria-expanded="false" aria-controls="form">Để lại lời nhắn</button>
+    <button class="nut dam" id="b-nhan" type="button" aria-haspopup="dialog" hidden>Bình luận</button>
     <span id="bao" class="an-chu" aria-live="polite"></span>
   </div>
 </section>
@@ -886,7 +853,7 @@ body.lat-trang #giay{opacity:0;transition:opacity .12s}
     <label class="bl-o">email<input id="bl-email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false"></label>
     <label class="bl-o">mật khẩu<input id="bl-mk" type="password" autocomplete="current-password"></label>
     <p class="bl-msg" id="bl-tk-msg" hidden></p>
-    <div class="bl-cuoi"><small id="bl-tk-ghi">bạn bè bình luận là hiện liền, khỏi chờ duyệt</small><button class="bl-nut" id="bl-tk-nut" type="submit">vào</button></div>
+    <div class="bl-cuoi"><small id="bl-tk-ghi"></small><button class="bl-nut" id="bl-tk-nut" type="submit">vào</button></div>
   </form>
   <form id="bl-form" novalidate aria-label="Bình luận">
     <p class="bl-la-ban" id="bl-la-ban" hidden></p>
@@ -1292,17 +1259,23 @@ function thanhDoc(on){ if (B.n !== 1) on = false; book.classList.toggle("chrome"
 trang.addEventListener("click", e => { if (B.n !== 1 || e.target.closest("a,button,input,label,mark,[data-go]")) return; thanhDoc(!book.classList.contains("chrome")); });
 truot.addEventListener("input", () => syncChrome(+truot.value - 1));
 truot.addEventListener("change", () => showPage(+truot.value - 1));
-$("#nut-muc").onclick = () => { const cp = currentPost();
+let mucTu = null;
+$("#nut-muc").onclick = $("#nut-muc-2").onclick = e => { const cp = currentPost(); mucTu = e.currentTarget;
   $("#muc-ds").innerHTML = $$(".bai", flow).map(a => { const q = pageOf(a.firstElementChild); return `<li><button type="button" data-p="${q}"${a === cp ? ' aria-current="true"' : ""}><span>${esc(tenBai(a))}</span><small>${q + 1}</small></button></li>`; }).join("");
   $("#muc").hidden = false; ($("#muc-ds [aria-current]") || $("#muc-ds button") || $("#dong-muc")).focus(); };
 $("#muc-ds").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (!b) return; $("#muc").hidden = true; thanhDoc(false); showPage(+b.dataset.p); });
-$("#dong-muc").onclick = () => { $("#muc").hidden = true; $("#nut-muc").focus(); };
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#muc").hidden){ $("#muc").hidden = true; $("#nut-muc").focus(); } });
+const dongMuc = () => { $("#muc").hidden = true; (mucTu || $("#nut-muc")).focus({preventScroll:true}); };
+$("#dong-muc").onclick = dongMuc;
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#muc").hidden) dongMuc(); });
+// desktop: drag the slider in the bottom bar to a spread; the label previews which post is there
+const truot2 = $("#truot-2"), soTrang = p => `${tenBai(postAt(p + B.n - 1)) || bookName(B.year)} · ${Math.floor(p / B.n) + 1} / ${Math.ceil(B.pages / B.n)}`;
+truot2.addEventListener("input", () => { $("#so-trang").textContent = soTrang((+truot2.value - 1) * B.n); });
+truot2.addEventListener("change", () => showPage((+truot2.value - 1) * B.n));
 function showPage(p){
   B.page = Math.max(0, Math.min(B.pages - 1, p)); if (B.n === 2) B.page -= B.page % 2;
   flow.style.transform = `translateX(${-B.page * B.pw}px)`; book.style.setProperty("--con", B.pages > B.n ? (1 - (B.page + B.n) / B.pages).toFixed(3) : 0); flow.parentNode.scrollLeft = 0; scrollTo(0,0);
   $("#g-truoc").disabled = B.page === 0; $("#g-sau").disabled = B.page + B.n >= B.pages;
-  $("#so-trang").textContent = (B.n === 1 ? "" : `${bookName(B.year)} · `) + `${Math.floor(B.page / B.n) + 1} / ${Math.ceil(B.pages / B.n)}`;
+  $("#so-trang").textContent = B.n === 1 ? "" : soTrang(B.page); truot2.max = Math.ceil(B.pages / B.n); truot2.value = Math.floor(B.page / B.n) + 1; truot2.hidden = B.pages <= B.n;
   setTimeout(() => $$("mark.hl", flow).forEach(m => { const q = pageOf(m); if (q >= B.page && q < B.page + B.n) m.classList.add("on"); }), 60);
   drawNotes();
   const cp = currentPost(), dau = store.get("duyen-dau") || {}, cpost = cp && POSTS.find(x => x.s === cp.dataset.slug);
@@ -1422,16 +1395,16 @@ function openBook(year, slug){
   requestAnimationFrame(() => { sizeBook();
     let p = 0; if (slug){ flow.style.transform = "translateX(0)"; const a = document.getElementById("p-" + slug); if (a) p = pageOf(a.firstElementChild); } showPage(p); });
 }
-/* comments at the end of each post (loi_nhan rows with binh_luan). Friends sign in with their own client (SBF, session kept in
-   localStorage "duyen-ban-be") and their comments show right away; anonymous ones go through SB and wait for Duyên. */
-const BL = {}, CUA_TOI = new Set(), MINE_BL = store.get("duyen-bl-cua-toi") || {};
-let blOn = false, SBF = null, BAN = null, blSlug = null, xoaBl = null, tkMoi = false;
-for (const s in MINE_BL){ MINE_BL[s] = MINE_BL[s].filter(x => Date.now() - (x.l || 0) < 14 * 864e5); if (!MINE_BL[s].length) delete MINE_BL[s]; }
+/* comments at the end of each post (loi_nhan rows with binh_luan). Anyone can write and it shows right away; Duyên deletes spam
+   in quan-tri.html. Friends sign in with their own client (SBF, session kept in localStorage "duyen-ban-be"), sign with their
+   account name and can delete their own; anonymous ones go through SB. */
+const BL = {}, CUA_TOI = new Set();
+let blOn = false, SBF = null, BAN = null, blSlug = null, xoaBl = null, tkMoi = false, blTu = null;
 const ngayNgan = t => { const d = new Date(t); return isNaN(d) ? "" : [d.getDate(), d.getMonth() + 1].map(x => String(x).padStart(2, "0")).join(".") + "." + String(d.getFullYear()).slice(2); };
 function blHTML(slug){ if (!blOn) return "";
-  const list = (BL[slug] || []).concat(MINE_BL[slug] || []);
+  const list = BL[slug] || [];
   return `<h3 class="bl-dau">bình luận${list.length ? `<small>${list.length}</small>` : ""}</h3>` + (list.length ? `<ol class="bl-ds">` + list.map(c =>
-    `<li class="bl-mot"><div class="bl-ai"><b>${esc(c.t)}</b>${c.ban ? `<span class="bl-la" title="bạn của Duyên">${LA}<span class="an-chu">bạn của Duyên</span></span>` : ""}<small>${c.w ? "chờ Duyên đọc" : ngayNgan(c.l)}</small></div><p>${esc(c.m)}</p>` +
+    `<li class="bl-mot"><div class="bl-ai"><b>${esc(c.t)}</b>${c.ban ? `<span class="bl-la" title="bạn của Duyên">${LA}<span class="an-chu">bạn của Duyên</span></span>` : ""}<small>${ngayNgan(c.l)}</small></div><p>${esc(c.m)}</p>` +
     (c.r ? `<p class="bl-tl"><b>Duyên</b> ${esc(c.r)}</p>` : "") + (c.id && CUA_TOI.has(c.id) ? `<button type="button" class="bl-xoa" data-bl-xoa="${c.id}">xoá</button>` : "") + `</li>`).join("") + `</ol>` : "") +
     `<button type="button" class="bl-viet" data-bl-viet="${esc(slug)}">${list.length ? "viết thêm" : "viết bình luận"}</button>`;
 }
@@ -1447,10 +1420,9 @@ async function taiBL(){
   try { const {data, error} = await SB.from("loi_nhan").select("id,slug,ten,loi,tra_loi,tao_luc,cua_ban").eq("binh_luan", true).eq("cong_khai", true).eq("da_duyet", true).order("tao_luc", {ascending:true}).limit(1000);
     if (error || !Array.isArray(data)) throw error; for (const k in BL) delete BL[k];
     data.forEach(c => (BL[c.slug] = BL[c.slug] || []).push({id:c.id, t:c.ten || "một người bạn", m:c.loi, r:c.tra_loi || "", l:c.tao_luc, ban:!!c.cua_ban}));
-    for (const s in MINE_BL){ MINE_BL[s] = MINE_BL[s].filter(x => !(BL[s] || []).some(c => !c.ban && c.m === x.m)); if (!MINE_BL[s].length) delete MINE_BL[s]; }
-    store.set("duyen-bl-cua-toi", MINE_BL); blOn = true;
+    blOn = true; store.set("duyen-bl-cua-toi", null);
   } catch(e){ blOn = false; }   // no binh_luan column yet (SQL not run): no comment section at all
-  veBL(); }
+  veBL(); paintLikes(); }
 function batDauBan(c){
   try { SBF = window.supabase.createClient(c.url, c.key, {auth:{storageKey:"duyen-ban-be", persistSession:true, autoRefreshToken:true, detectSessionInUrl:true}});
     if (!SBF.auth || !SBF.auth.onAuthStateChange){ SBF = null; return; }
@@ -1467,18 +1439,17 @@ function veHop(){ if ($("#bl-hop").hidden) return; const ban = laBan();
   $("#bl-tk").hidden = !ban || !!BAN; $("#bl-form").hidden = ban && !BAN; $("#bl-o-an").hidden = ban;
   $("#bl-la-ban").hidden = !(ban && BAN);
   if (ban && BAN) $("#bl-la-ban").innerHTML = `đang viết với tên <b>${esc(BAN.ten)}</b> · <button type="button" id="bl-thoat">đăng xuất</button>`;
-  $("#bl-ghi").textContent = ban ? "hiện lên liền" : "Duyên đọc xong mới hiện lên nha";
   $$("#bl-tk .bl-tab button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.tk === "moi") === tkMoi));
   $("#bl-o-ten").hidden = !tkMoi; $("#bl-tk-nut").textContent = tkMoi ? "làm bạn" : "vào";
   $("#bl-mk").autocomplete = tkMoi ? "new-password" : "current-password";
-  $("#bl-tk-ghi").textContent = tkMoi ? "tên này hiện trên bình luận của bạn" : "bạn bè bình luận là hiện liền, khỏi chờ duyệt"; }
+  $("#bl-tk-ghi").textContent = tkMoi ? "tên này hiện trên bình luận của bạn" : ""; }
 function moHop(slug){ blSlug = slug; const p = POSTS.find(x => x.s === slug), y = /^bb-/.test(slug);
   $("#bl-bai").textContent = p ? p.t : y ? tenBB(slug) : ""; $("#bl-loi").placeholder = y ? "bạn nghĩ sao…" : "bạn nghĩ gì về bài này…";
   const la = BAN ? "ban" : (store.get("duyen-bl-la") === "ban" && SBF ? "ban" : "an");
   $(`#bl-hop [name=bl-la][value=${la}]`).checked = true; $("#bl-hop [name=bl-la][value=ban]").disabled = !SBF;
   $("#bl-msg").hidden = $("#bl-tk-msg").hidden = true; if (!$("#bl-ten").value) $("#bl-ten").value = store.get("duyen-ten") || "";
   $("#bl-hop").hidden = false; veHop(); (laBan() && !BAN ? $(tkMoi ? "#bl-tk-ten" : "#bl-email") : $("#bl-loi")).focus(); }
-function dongHop(){ $("#bl-hop").hidden = true; const b = blSlug && document.querySelector(`[data-bl-viet="${blSlug}"]`); if (b) b.focus({preventScroll:true}); }
+function dongHop(){ $("#bl-hop").hidden = true; const b = blTu && !blTu.hidden ? blTu : blSlug && document.querySelector(`[data-bl-viet="${blSlug}"]`); blTu = null; if (b) b.focus({preventScroll:true}); }
 const baoLoi = (el, t) => { el.hidden = false; el.setAttribute("role", "alert"); el.textContent = t; };
 const loiTk = e => { const m = String((e && e.message) || "");
   if (/invalid login/i.test(m)) return "email hoặc mật khẩu chưa đúng.";
@@ -1489,7 +1460,7 @@ const loiTk = e => { const m = String((e && e.message) || "");
   if (/password/i.test(m)) return "mật khẩu này yếu quá, thử cái dài hơn nha.";
   return "chưa được, bạn thử lại sau nha."; };
 /* notes: shared through Supabase when config.js has keys; otherwise kept in this browser */
-let SB = null; const MINE = store.get("duyen-nhan-cua-toi") || {};
+let SB = null; store.set("duyen-nhan-cua-toi", null);
 (async function(){ const c = window.DUYEN_SB || {}; if (!c.url || !c.key || !window.supabase) return;
   try { SB = window.supabase.createClient(c.url, c.key, {auth:{persistSession:false}}); loadLikes(); taiBL(); taiBB(); batDauBan(c);
     // paper notes only (not comments); before the comments SQL is run there is no binh_luan column, so ask without it
@@ -1498,13 +1469,11 @@ let SB = null; const MINE = store.get("duyen-nhan-cua-toi") || {};
     let {data, error} = await hoi(true); if (error) ({data, error} = await hoi(false));
     if (error) throw error; for (const k in notes) delete notes[k];
     data.forEach(n => (notes[n.slug] = notes[n.slug] || []).push({t:n.ten || "một người bạn", m:n.loi, r:n.tra_loi || ""}));
-    for (const s in MINE){ MINE[s] = MINE[s].filter(x => !(notes[s] || []).some(n => n.m === x.m && n.t === x.t)); if (!MINE[s].length) delete MINE[s]; }
-    store.set("duyen-nhan-cua-toi", MINE);
     if (document.body.dataset.scene === "sach") drawNotes();
   } catch(e){ SB = null; } })();
 async function guiLoiNhan(row){ if (!SB) return false; const {error} = await SB.from("loi_nhan").insert(row); if (error) throw error; return true; }
 function drawNotes(){
-  const cur = currentPost(), slug = cur ? cur.dataset.slug : "", list = (notes[slug] || []).concat(MINE[slug] || []), box = $("#giay"), b = $("#b-an");
+  const cur = currentPost(), slug = cur ? cur.dataset.slug : "", list = notes[slug] || [], box = $("#giay"), b = $("#b-an");
   b.hidden = !list.length; b.textContent = (B.show ? "Ẩn" : "Hiện") + ` lời nhắn (${list.length})`;
   const b2 = $("#an-nhan"); b2.hidden = !list.length; b2.textContent = (B.show ? "ẩn" : "hiện") + ` lời nhắn (${list.length})`; b2.setAttribute("aria-pressed", !B.show);
   box.innerHTML = "";
@@ -1518,7 +1487,7 @@ function drawNotes(){
     d.title = n.m; d.tabIndex = 0; d.setAttribute("role", "button"); d.setAttribute("aria-expanded", "false"); d._dat = dat;
     d.onclick = () => { const mo = !d.classList.contains("mo"); $$(".giay", box).forEach(x => { const m = x === d && mo; x.classList.toggle("mo", m); x.setAttribute("aria-expanded", m); x._dat(m); }); };
     d.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); d.click(); } };
-    d.innerHTML = `<span class="loi">${esc(n.m)}</span><small>${esc(n.t)}${n.w ? " · chờ Duyên duyệt" : ""}</small>${n.r ? `<span class="tl-duyen">Duyên: ${esc(n.r)}</span>` : ""}`; box.appendChild(d); });
+    d.innerHTML = `<span class="loi">${esc(n.m)}</span><small>${esc(n.t)}</small>${n.r ? `<span class="tl-duyen">Duyên: ${esc(n.r)}</span>` : ""}`; box.appendChild(d); });
 }
 $("#b-an").onclick = $("#an-nhan").onclick = () => { B.show = !B.show; drawNotes(); };
 /* share the post being read: phone share sheet, else copy the link */
@@ -1529,7 +1498,7 @@ $("#b-chia").onclick = async () => { const slug = postSlug(), b = $("#b-chia"); 
   $("#bao").textContent = b.title = ok ? "Đã chép link bài" : "Link bài ở thanh địa chỉ"; b.classList.add("xong"); setTimeout(() => b.classList.remove("xong"), 1800); };
 /* likes: counts live in Supabase (luot_thich); which posts I liked is kept in this browser */
 const LIKES = {}, MY_LIKES = new Set(store.get("duyen-thich") || []); let likesOn = false;
-function paintLikes(){ const b = $("#b-thich"), s = postSlug(); $("#b-chia").hidden = !s; b.hidden = !likesOn || !s; if (!s) return;
+function paintLikes(){ const b = $("#b-thich"), s = postSlug(); $("#b-chia").hidden = !s; $("#b-nhan").hidden = !blOn || !s; b.hidden = !likesOn || !s; if (!s) return;
   const mine = MY_LIKES.has(s), n = LIKES[s] || 0; b.dataset.thich = s; b.setAttribute("aria-pressed", mine); b.classList.toggle("da", mine);
   b.querySelector(".so-thich").textContent = n ? n : ""; b.setAttribute("aria-label", (mine ? "Bỏ thích" : "Thích") + " bài này" + (n ? `, ${n} lượt thích` : "")); }
 async function loadLikes(){ try { const {data, error} = await SB.from("luot_thich").select("slug,so"); if (error || !Array.isArray(data)) throw error;
@@ -1542,34 +1511,11 @@ async function bamThich(s, b, ve){ if (!s || !SB) return; const mine = MY_LIKES.
   catch(err){ mine ? MY_LIKES.add(s) : MY_LIKES.delete(s); LIKES[s] = Math.max(0, (LIKES[s] || 0) - d); store.set("duyen-thich", [...MY_LIKES]); }
   ve(); }
 $("#b-thich").addEventListener("click", () => bamThich($("#b-thich").dataset.thich, $("#b-thich"), paintLikes));
-new MutationObserver(() => { const o = !$("#form").hidden; $("#b-nhan").textContent = o ? "Đóng" : "Để lại lời nhắn"; $("#b-nhan").setAttribute("aria-expanded", o); }).observe($("#form"), {attributes:true, attributeFilter:["hidden"]});
-$("#b-nhan").onclick = () => { const f = $("#form"); f.hidden = !f.hidden; $("#form-msg").hidden = true;
-  if (!f.hidden){ if (!$("#ten-ban").value) $("#ten-ban").value = store.get("duyen-ten") || ""; $("#loi-nhan").focus(); } };
-$("#loi-nhan").addEventListener("keydown", e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)){ e.preventDefault(); $("#form").requestSubmit(); } });
-/* the note folds and flies away once it is sent */
-function bayDi(done){ const f = $("#form"); if (still){ f.hidden = true; done(); return; }
-  f.classList.add("bay"); f.addEventListener("animationend", () => { f.classList.remove("bay"); f.hidden = true; done(); }, {once:true}); }
-function baoNhe(text){ const b = $("#b-nhan"); setTimeout(() => { $("#bao").textContent = text; b.textContent = text; }, 0); setTimeout(() => { if ($("#form").hidden) b.textContent = "Để lại lời nhắn"; }, 2600); }
-$("#form").addEventListener("submit", async e => {
-  e.preventDefault(); const t = $("#ten-ban").value.trim(), m = $("#loi-nhan").value.trim(), msg = $("#form-msg"), btn = e.target.querySelector("button[type=submit]");
-  if (!m){ msg.hidden = false; msg.setAttribute("role","alert"); msg.textContent = "Bạn chưa viết gì nè."; $("#loi-nhan").focus(); return; }
-  msg.removeAttribute("role"); const cur = currentPost(), slug = cur ? cur.dataset.slug : "", chung = $("#dan-len").checked;
-  if ($("#web").value){ $("#form").hidden = true; return; }
-  const last = store.get("duyen-gui-luc") || 0;
-  if (Date.now() - last < 30000){ msg.hidden = false; msg.setAttribute("role","alert"); msg.textContent = "Bạn vừa gửi rồi, đợi chút xíu nha."; return; }
-  btn.disabled = true;
-  try { const sent = await guiLoiNhan({slug, ten:t || null, loi:m, cong_khai:chung});
-    if (!sent){ msg.hidden = false; msg.setAttribute("role","alert"); msg.textContent = "Hộp thư chưa mở nên lời nhắn chưa gửi đi được."; btn.disabled = false; return; }
-    store.set("duyen-gui-luc", Date.now()); if (t) store.set("duyen-ten", t);
-    $("#loi-nhan").value = ""; $("#dan-len").checked = false;
-    bayDi(() => { if (chung){ (MINE[slug] = MINE[slug] || []).push({t: t || "một người bạn", m, w:1}); store.set("duyen-nhan-cua-toi", MINE); B.show = true; drawNotes(); baoNhe("Đã dán, chờ Duyên duyệt ✓"); }
-      else baoNhe("Đã gửi cho Duyên ✓"); });
-  } catch(err){ msg.hidden = false; msg.setAttribute("role","alert"); msg.textContent = "Chưa gửi được, bạn thử lại sau nha."; }
-  btn.disabled = false;
-});
+// the bottom-bar button opens the comment card for the post being read (comments live at the end of the post)
+$("#b-nhan").onclick = () => { const slug = postSlug(); if (slug){ blTu = $("#b-nhan"); moHop(slug); } };
 /* comments: open the card, switch friend/anonymous, sign in or sign up, send, delete your own */
 async function blBam(e){
-  const v = e.target.closest("[data-bl-viet]"); if (v){ moHop(v.dataset.blViet); return; }
+  const v = e.target.closest("[data-bl-viet]"); if (v){ blTu = null; moHop(v.dataset.blViet); return; }
   const x = e.target.closest("[data-bl-xoa]"); if (!x || !SBF) return; const id = +x.dataset.blXoa;
   if (xoaBl !== id){ xoaBl = id; x.textContent = "bấm lần nữa để xoá"; setTimeout(() => { if (xoaBl === id && document.contains(x)){ xoaBl = null; x.textContent = "xoá"; } }, 4000); return; }
   xoaBl = null; x.disabled = true;
@@ -1612,39 +1558,64 @@ $("#bl-form").addEventListener("submit", async e => {
       (BL[slug] = BL[slug] || []).push({id:r.id, t:r.ten || BAN.ten, m, r:"", l:r.tao_luc || new Date().toISOString(), ban:true});
     } else { const t = $("#bl-ten").value.trim(); if (!SB) throw new Error("offline");
       const {error} = await SB.from("loi_nhan").insert({slug, ten:t || null, loi:m, cong_khai:true, binh_luan:true}); if (error) throw error;
-      if (t) store.set("duyen-ten", t); (MINE_BL[slug] = MINE_BL[slug] || []).push({t:t || "một người bạn", m, w:1, l:Date.now()}); store.set("duyen-bl-cua-toi", MINE_BL); }
+      if (t) store.set("duyen-ten", t); (BL[slug] = BL[slug] || []).push({t:t || "một người bạn", m, r:"", l:new Date().toISOString(), ban:false}); }
     store.set("duyen-gui-luc", Date.now()); store.set("duyen-bl-la", ban ? "ban" : "an"); $("#bl-loi").value = "";
-    dongHop(); veBL(`#p-${slug} .bl-mot:last-child`); $("#bao").textContent = ban ? "Đã đăng bình luận" : "Đã gửi, chờ Duyên đọc";
+    dongHop(); veBL(`#p-${slug} .bl-mot:last-child`); $("#bao").textContent = "Đã đăng bình luận";
   } catch(err){ baoLoi(msg, /trung/.test((err && err.message) || "") ? "bình luận này gửi rồi nè." : "chưa gửi được, bạn thử lại sau nha."); }
   nut.disabled = false; });
 
 /* ---------- thoughts: bubbles on the pond ----------
-   bong_bong rows; a thought with tiep_cua continues the thread that starts at that id. One bubble per thread (newest 5),
-   no labels. Tap one: it pops and a paper slip shows the thread, a like and the comments (slug "bb-<first id>"). */
-let BB = [], bbOn = false, bbCho = null, bbMo = null, bbTam = 0;
-const BT_SPOTS = [[13,72],[27,84],[7,90],[36,70],[21,62]], BT_SPOTS_M = [[86,47],[91,62],[80,92],[70,79],[93,84]];
+   bong_bong rows. On the site every thought is its own bubble (threads are only for Duyên in quan-tri.html). A few random
+   thoughts drift around the pond, slip away from the mouse, and now and then pop and come back as another one. No labels.
+   Catch one: it pops and a paper slip shows that thought, a like and the comments (slug "bb-<id>"). */
+let BB = [], bbOn = false, bbCho = null, bbMo = null, bbTam = 0, bbRaf = 0, bbT = 0, BAY = [], chuot = null;
 const lucNao = t => { const s = (Date.now() - new Date(t)) / 1e3; if (!(s >= 0)) return ngayNgan(t);
   return s < 60 ? "vừa xong" : s < 3600 ? `${s / 60 | 0} phút trước` : s < 86400 ? `${s / 3600 | 0} giờ trước` : s < 172800 ? "hôm qua" : s < 6048e2 ? `${s / 86400 | 0} ngày trước` : ngayNgan(t); };
-const tenBB = slug => { const c = BB.find(x => "bb-" + x.id === slug), t = c ? c.ds[0].noi_dung.replace(/\s+/g, " ") : ""; return t.length > 70 ? t.slice(0, 68) + "…" : t; };
+const tenBB = slug => { const c = BB.find(x => "bb-" + x.id === slug), t = c ? c.noi_dung.replace(/\s+/g, " ") : ""; return t.length > 70 ? t.slice(0, 68) + "…" : t; };
 async function taiBB(){
-  try { const {data, error} = await SB.from("bong_bong").select("id,noi_dung,tiep_cua,tao_luc").order("tao_luc", {ascending:true}).limit(1000);
-    if (error || !Array.isArray(data)) throw error;
-    BB = data.filter(x => !x.tiep_cua).map(g => ({id:g.id, ds:[g].concat(data.filter(x => x.tiep_cua === g.id))}));
-    BB.forEach(c => c.moi = c.ds[c.ds.length - 1].tao_luc); BB.sort((a, b) => a.moi < b.moi ? 1 : -1); bbOn = BB.length > 0;
+  try { const {data, error} = await SB.from("bong_bong").select("id,noi_dung,tao_luc").order("tao_luc", {ascending:false}).limit(1000);
+    if (error || !Array.isArray(data)) throw error; BB = data; bbOn = BB.length > 0;
   } catch(e){ BB = []; bbOn = false; }   // no bong_bong table yet (SQL not run): no bubbles
-  veBong(); if (bbCho && document.body.dataset.scene === "nuoc") moBB(bbCho); }
-function veBong(){ const ao = $("#bt-ao"), m = innerWidth < 760, S = m ? BT_SPOTS_M : BT_SPOTS;
-  if (!bbOn){ ao.innerHTML = ""; ao.dataset.co = ""; return; }
-  const ds = BB.slice(0, 5), co = ds.map(c => c.id).join() + (m ? "m" : "");
-  if (ao.dataset.co !== co){ const r = rng(77);
-    ao.innerHTML = ds.map((c, i) => `<button type="button" class="bt-bong" data-bb="${c.id}" aria-label="Một ý nghĩ của Duyên, ${esc(lucNao(c.moi))}" style="--d:${(m ? 22 : 26) + Math.min(c.ds.length, 4) * 4 + (i ? 0 : 6)};--t:${(2.6 + r() * 2.4).toFixed(1)};animation-delay:${(i * .5).toFixed(1)}s"><i></i></button>`).join("");
+  $("#bt-ao").dataset.co = ""; veBong(); if (bbCho && document.body.dataset.scene === "nuoc") moBB(bbCho); }
+// where bubbles may drift (px inside #bt-ao): the open water away from the lily pads
+function vung(){ const ao = $("#bt-ao"), w = ao.clientWidth, h = ao.clientHeight;
+  return innerWidth < 760 ? {x0:w * .66, x1:w * .95, y0:h * .42, y1:h * .95} : {x0:w * .05, x1:w * .5, y0:h * .64, y1:h * .93}; }
+// a random thought that isn't floating right now
+function ngauNhien(){ const dang = new Set(BAY.map(b => b.id)), ds = BB.filter(x => !dang.has(x.id)); return (ds.length ? ds : BB)[Math.random() * (ds.length || BB.length) | 0]; }
+function datBong(b, c, z, day){ b.id = c.id; b.el.dataset.bb = c.id; b.el.setAttribute("aria-label", `Một ý nghĩ của Duyên, ${lucNao(c.tao_luc)}`);
+  b.x = z.x0 + Math.random() * (z.x1 - z.x0); b.y = day ? z.y1 - Math.random() * (z.y1 - z.y0) * .25 : z.y0 + Math.random() * (z.y1 - z.y0);
+  b.g = Math.random() * Math.PI * 2; b.v = 14 + Math.random() * 22; b.vx = b.vy = 0; b.el.style.left = b.x + "px"; b.el.style.top = b.y + "px"; }
+function veBong(){ const ao = $("#bt-ao"), m = innerWidth < 760;
+  if (!bbOn){ ao.innerHTML = ""; ao.dataset.co = ""; BAY = []; return; }
+  const z = vung(), co = (m ? "m" : "d") + BB.length;
+  if (ao.dataset.co !== co){ BAY = [];
+    ao.innerHTML = Array.from({length: Math.min(BB.length, m ? 3 : 4)}, (_, i) => `<button type="button" class="bt-bong" style="--d:${(m ? 22 : 26) + (Math.random() * 9 | 0)};--t:${(2.6 + Math.random() * 2.4).toFixed(1)};animation-delay:${(i * .6).toFixed(1)}s"><i></i></button>`).join("");
+    $$(".bt-bong", ao).forEach(el => { const b = {el}; BAY.push(b); datBong(b, ngauNhien(), z); });
     ao.dataset.co = co; }
-  $$(".bt-bong", ao).forEach((b, i) => { b.style.left = S[i][0] + "%"; b.style.top = S[i][1] + "%"; });
-  clearTimeout(bbTam); if (!still) bbTam = setTimeout(voNgauNhien, 6000 + Math.random() * 5000); }
-// pop a bubble (ring on the water), then it rises again from below
-function vo(b){ const k = b.getBoundingClientRect(); water.ripple(k.left + k.width / 2, k.top + k.height / 2);
-  if (still) return; b.classList.add("vo");
-  setTimeout(() => { b.classList.remove("vo"); b.style.animation = "none"; void b.offsetWidth; b.style.animation = ""; b.style.animationDelay = (.6 + Math.random()).toFixed(1) + "s"; }, 360); }
+  else BAY.forEach(b => { b.x = Math.min(z.x1, Math.max(z.x0, b.x)); b.y = Math.min(z.y1, Math.max(z.y0, b.y)); b.el.style.left = b.x + "px"; b.el.style.top = b.y + "px"; });
+  clearTimeout(bbTam); if (!still){ bbTam = setTimeout(voNgauNhien, 6000 + Math.random() * 5000); if (!bbRaf){ bbT = 0; bbRaf = requestAnimationFrame(troi); } } }
+// drift: each bubble wanders on its own heading, bounces off the edges of the water and flees a nearby mouse
+function troi(t){ bbRaf = 0; if (document.body.dataset.scene !== "nuoc" || !BAY.length) return;
+  const dt = bbT ? Math.min(.05, (t - bbT) / 1000) : 0, z = vung(); bbT = t;
+  if (!document.hidden && $("#bt-giay").hidden) BAY.forEach(b => { if (b.vo) return;
+    b.g += (Math.random() - .5) * 2.4 * dt;
+    b.vx += (Math.cos(b.g) * b.v - b.vx) * dt * .8; b.vy += (Math.sin(b.g) * b.v - b.vy) * dt * .8;
+    if (chuot){ const dx = b.x - chuot.x, dy = b.y - chuot.y, r = Math.hypot(dx, dy);
+      if (r > 0 && r < 120){ const f = (120 - r) / 120 * 1100 * dt; b.vx += dx / r * f; b.vy += dy / r * f; } }
+    const v = Math.hypot(b.vx, b.vy); if (v > 240){ b.vx *= 240 / v; b.vy *= 240 / v; }
+    b.x += b.vx * dt; b.y += b.vy * dt;
+    if (b.x < z.x0 || b.x > z.x1){ b.x = Math.min(z.x1, Math.max(z.x0, b.x)); b.vx = -b.vx; b.g = Math.atan2(b.vy, b.vx); }
+    if (b.y < z.y0 || b.y > z.y1){ b.y = Math.min(z.y1, Math.max(z.y0, b.y)); b.vy = -b.vy; b.g = Math.atan2(b.vy, b.vx); }
+    b.el.style.left = b.x + "px"; b.el.style.top = b.y + "px"; });
+  bbRaf = requestAnimationFrame(troi); }
+$("#s-nuoc").addEventListener("pointermove", e => { if (e.pointerType !== "mouse"){ chuot = null; return; }
+  const k = $("#bt-ao").getBoundingClientRect(); chuot = {x: e.clientX - k.left, y: e.clientY - k.top}; });
+$("#s-nuoc").addEventListener("pointerleave", () => { chuot = null; });
+// pop a bubble (ring on the water); it rises again from below somewhere else, as another random thought
+function vo(el){ const k = el.getBoundingClientRect(); water.ripple(k.left + k.width / 2, k.top + k.height / 2);
+  if (still) return; const b = BAY.find(x => x.el === el); el.classList.add("vo"); if (b) b.vo = true;
+  setTimeout(() => { el.classList.remove("vo"); if (b){ b.vo = false; datBong(b, ngauNhien(), vung(), true); }
+    el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; el.style.animationDelay = (.6 + Math.random()).toFixed(1) + "s"; }, 360); }
 function voNgauNhien(){ const ds = $$(".bt-bong");
   if (ds.length && document.body.dataset.scene === "nuoc" && $("#bt-giay").hidden && !document.hidden) vo(ds[Math.random() * ds.length | 0]);
   bbTam = setTimeout(voNgauNhien, 7000 + Math.random() * 7000); }
@@ -1653,13 +1624,13 @@ function veThichBB(){ const b = $("#bt-thich"), s = b.dataset.thich, mine = MY_L
   b.setAttribute("aria-label", (mine ? "Bỏ thích" : "Thích") + " ý nghĩ này" + (n ? `, ${n} lượt thích` : "")); }
 function moBB(id){ const c = BB.find(x => x.id === id); bbCho = null; if (!c) return;
   bbMo = id; const slug = "bb-" + id;
-  $("#bt-ds").innerHTML = c.ds.map(x => `<li class="bt-mot"><p>${links(esc(x.noi_dung))}</p><small>${esc(lucNao(x.tao_luc))}</small></li>`).join("");
+  $("#bt-ds").innerHTML = `<li class="bt-mot"><p>${links(esc(c.noi_dung))}</p><small>${esc(lucNao(c.tao_luc))}</small></li>`;
   $("#bt-thich").dataset.thich = slug; veThichBB(); $("#bt-bl").dataset.bl = slug; $("#bt-bl").innerHTML = blHTML(slug);
   $("#bt-giay").hidden = false; $("#bt-giay .bt-to").scrollTop = 0; history.replaceState(null, "", "#" + slug); $("#bt-giay .bl-dong").focus(); }
 function dongBB(im){ if ($("#bt-giay").hidden) return; $("#bt-giay").hidden = true; $("#bt-bl").dataset.bl = "";
   if (im) return; if (/^#bb-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
-  const b = $(`.bt-bong[data-bb="${bbMo}"]`); if (b) b.focus({preventScroll:true}); }
-$("#bt-ao").addEventListener("click", e => { const b = e.target.closest(".bt-bong"); if (!b) return; vo(b); const id = +b.dataset.bb; setTimeout(() => moBB(id), still ? 0 : 220); });
+  const b = $(`.bt-bong[data-bb="${bbMo}"]`) || $(".bt-bong"); if (b) b.focus({preventScroll:true}); }
+$("#bt-ao").addEventListener("click", e => { const b = e.target.closest(".bt-bong"); if (!b) return; const id = +b.dataset.bb; vo(b); setTimeout(() => moBB(id), still ? 0 : 220); });
 $("#bt-giay .bl-dong").onclick = () => dongBB();
 $("#bt-giay").addEventListener("click", e => { if (e.target === e.currentTarget) dongBB(); });
 $("#bt-thich").addEventListener("click", () => bamThich($("#bt-thich").dataset.thich, $("#bt-thich"), veThichBB));
@@ -1715,7 +1686,7 @@ function route(){
     $$(".scene").forEach(s => s.classList.toggle("on", s.id === "s-" + scene));
     $$(".top nav a").forEach(a => a.dataset.nav === (scene === "sach" || scene === "ke-sach" ? "viet" : scene) ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
     scene === "nuoc" ? water.start() : water.stop(); scene === "vuon" ? silk.start() : silk.stop();
-    $("#form").hidden = true; $$(".gay.ra").forEach(g => g.classList.remove("ra"));
+    $$(".gay.ra").forEach(g => g.classList.remove("ra"));
     if (scene === "sach") openBook(arg, slug);
     if (scene === "nuoc"){ placeFlowers(); veBong(); if (bbCho && bbOn) moBB(bbCho); } else dongBB(true);
     keHint();

@@ -249,3 +249,34 @@ create policy "quan tri bong bong" on public.bong_bong for all to authenticated 
 revoke all on public.bong_bong from anon, authenticated;
 grant select on public.bong_bong to anon;
 grant select, insert, update, delete on public.bong_bong to authenticated;
+
+-- ---------- Bình luận không cần duyệt (chạy lại được nhiều lần) ----------
+-- Lời nhắn dán giấy gộp vào bình luận: ai cũng bình luận được, hiện liền, Duyên xoá/ẩn bất cứ lúc nào trong quan-tri.html.
+-- Thư riêng (hộp thư, slug null) vẫn chỉ Duyên đọc.
+create or replace function public.loi_nhan_nguoi_gui() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare uid uuid := auth.uid(); t text;
+begin
+  if uid is null then
+    new.user_id := null; new.cua_ban := false;
+    -- bình luận ẩn danh hiện liền; thư riêng / lời nhắn cũ vẫn chờ như trước
+    new.da_duyet := coalesce(new.binh_luan, false);
+  else
+    select left(nullif(btrim(raw_user_meta_data->>'ten'), ''), 40) into t from auth.users where id = uid;
+    new.user_id := uid; new.cua_ban := true; new.binh_luan := true; new.cong_khai := true; new.da_duyet := true;
+    new.ten := coalesce(t, 'một người bạn');
+  end if;
+  if new.binh_luan and (new.slug is null or not new.cong_khai) then
+    raise exception 'binh luan phai thuoc mot bai va cong khai' using errcode = 'P0001';
+  end if;
+  return new;
+end $$;
+revoke all on function public.loi_nhan_nguoi_gui() from public, anon, authenticated;
+
+-- Người ẩn danh: bình luận (trigger tự duyệt) hoặc thư riêng (chờ). Không ai tự đặt da_duyet được vì anon không có quyền ghi cột đó.
+drop policy if exists "gui loi nhan" on public.loi_nhan;
+create policy "gui loi nhan" on public.loi_nhan for insert to anon
+  with check (user_id is null and not cua_ban and (da_duyet = false or (binh_luan and cong_khai and slug is not null)));
+
+-- Lời nhắn đã dán lên trang trước đây chuyển thành bình luận của bài đó.
+update public.loi_nhan set binh_luan = true where not binh_luan and cong_khai and slug is not null;
