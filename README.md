@@ -78,6 +78,7 @@ Supabase → SQL Editor: chạy lại cả file `supabase.sql` (có thêm phần
 - Lời đề từ của một cuốn: thêm `de:"..."` vào cuốn đó trong `SKIN`.
 
 ## Nhật ký cập nhật
+- 2026-12-03: Bong bóng bay mượt hơn: không còn vỡ lốp bốp ngay lúc mở trang, cái mới nhú lên đúng từ dưới đáy, bay lên chậm rồi nhanh dần chứ không đều đều như máy, hết nhún lên nhún xuống, và chuột đẩy nhẹ hơn.
 - 2026-12-03: Bong bóng trên hồ giờ nổi thật: nhiều hơn hẳn (10–22 cái tuỳ màn hình, rải khắp hồ chứ không dồn một góc), mỗi cái nhú lên từ dưới, lắc lư bay lên rồi tới một độ cao ngẫu nhiên thì vỡ, xong lại nổi lên từ dưới thành một ý khác. Rê chuột gần thì bong bóng vẫn né.
 - 2026-12-01: Hộp thư giờ là một trang riêng (bấm "mailbox" trên thanh trên cùng, hoặc link `#thu`), không còn là cái hộp nhỏ bật lên nữa. Trên trang là một tờ thư kẻ dòng có tem, "Gửi Duyên," rồi viết bao nhiêu cũng được (tới 3000 chữ, bình luận vẫn 500). Gửi xong tờ thư gấp lại bay đi. Bạn bè đăng nhập thì thấy các thư mình đã gửi và lời Duyên hồi âm nằm ngay bên cạnh. Ô bình luận vẫn là hộp nhỏ như cũ.
 - 2026-12-01: Sửa lỗi tạo tài khoản/đăng nhập báo "email chưa đúng nè" dù email đúng (hay gặp trên iPhone, trong trình duyệt của Messenger): trang tự bỏ dấu cách và ký tự vô hình bàn phím lỡ chèn vào email, và dòng báo lỗi tự biến mất khi bạn gõ lại.

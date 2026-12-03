@@ -231,7 +231,7 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
     await c.evaluate(() => { location.hash = '#nuoc'; }); await c.waitForTimeout(700);
     const ao = await c.evaluate(() => { const bs = [...document.querySelectorAll('#bt-ao .bt-bong')]; return { n: bs.length, ids: [...new Set(bs.map(b => b.dataset.bb))].sort().join(), text: document.getElementById('bt-ao').innerText.trim(), lbl: bs.every(b => /ý nghĩ/.test(b.getAttribute('aria-label'))) }; });
     check('thoughts: a pond full of bubbles, every thought among them, no visible text', ao.n >= 10 && ao.ids === '1,2,3,4' && ao.text === '' && ao.lbl, ao);
-    const len = await c.evaluate(() => new Promise(ok => { const y0 = BAY.map(b => b.y); setTimeout(() => ok(BAY.filter((b, i) => !b.vo && b.y < y0[i] - 1).length), 1500); }));
+    const len = await c.evaluate(() => new Promise(ok => { BAY.forEach(b => { b.cho = 0; b.tuoi = 9; }); const y0 = BAY.map(b => b.y); setTimeout(() => ok(BAY.filter((b, i) => !b.vo && b.y < y0[i] - 1).length), 1500); }));
     check('thoughts: bubbles rise', len >= 3, len);
     await c.evaluate(() => { const b = window.__b = BAY.find(x => !x.vo && x.y > x.dinh + 60); b.dinh = 1e6; });
     const no = await c.waitForFunction(() => window.__b.vo && window.__b.el.classList.contains('vo'), null, { timeout: 4000 }).then(() => ({ vo: true }), () => ({ vo: false }));

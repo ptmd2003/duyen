@@ -317,7 +317,7 @@ mark.hl.on{background-size:100% 100%}
 .bt-bong:focus-visible{outline:2px solid #3A5C33;outline-offset:6px}
 .bt-bong.vo{pointer-events:none;animation:bt-vo .34s ease-out forwards}
 @keyframes bt-len{from{opacity:0;scale:.15}to{opacity:1;scale:1}}
-@keyframes bt-lac{from{transform:translate(-3px,3px) scale(1,.97)}to{transform:translate(3px,-5px) scale(.97,1.02)}}
+@keyframes bt-lac{from{transform:scale(1.04,.96)}to{transform:scale(.97,1.03)}}
 @keyframes bt-vo{50%{opacity:.9;scale:1.25}to{opacity:0;scale:1.6}}
 #bt-giay{position:fixed;inset:0;z-index:55;display:grid;place-items:center;padding:16px;background:rgba(20,35,18,.32)}
 #bt-giay[hidden]{display:none}
@@ -1713,7 +1713,9 @@ function datBong(b, duoi, tre){ const ao = $("#bt-ao"), w = ao.clientWidth, h = 
   b.d = d; b.el.style.setProperty("--d", d.toFixed(0)); b.el.style.setProperty("--t", (2 + Math.random() * 2.5).toFixed(1));
   b.x0 = w * (.04 + Math.random() * .92); b.y = duoi ? h * (.86 + Math.random() * .24) : h * (.2 + Math.random() * .85);
   b.vu = 16 + d * .9 + Math.random() * 16;                 // px/s up; big ones rise a bit faster
-  b.dinh = h * (.1 + Math.random() * .42);                 // where it pops
+  b.dinh = h * (.1 + Math.random() * .42);                 // where it pops (a first-draw bubble always gets some rise before that)
+  if (!duoi) b.dinh = Math.max(h * .04, Math.min(b.dinh, b.y - h * .18));
+  b.tuoi = 0; b.cho = tre || 0;                            // age (for the slow start); wait hidden until its pop-in
   b.pha = Math.random() * Math.PI * 2; b.tan = .5 + Math.random() * .9; b.bien = 5 + Math.random() * 16;
   b.ox = b.oy = b.vx = b.vy = 0; b.vo = false; b.el.classList.remove("vo");
   b.el.style.animation = "none"; void b.el.offsetWidth; b.el.style.animation = ""; b.el.style.animationDelay = (tre || 0).toFixed(2) + "s";
@@ -1732,11 +1734,13 @@ function veBong(){ const ao = $("#bt-ao");
 function troi(t){ bbRaf = 0; if (document.body.dataset.scene !== "nuoc" || !BAY.length) return;
   const dt = bbT ? Math.min(.05, (t - bbT) / 1000) : 0, w = $("#bt-ao").clientWidth; bbT = t;
   if (!document.hidden && $("#bt-giay").hidden) BAY.forEach(b => { if (b.vo) return;
-    b.y -= b.vu * dt; b.pha += b.tan * dt;
+    if (b.cho > 0){ b.cho -= dt; return; }
+    b.tuoi += dt; b.pha += b.tan * dt;
+    b.y -= b.vu * Math.min(1, .3 + b.tuoi * .45) * (1 + .15 * Math.sin(b.pha * 1.7)) * dt;   // eases into its rise, never quite steady
     if (chuot){ const dx = b.x - chuot.x, dy = b.y + b.oy - chuot.y, r = Math.hypot(dx, dy);
-      if (r > 0 && r < 110){ const f = (110 - r) / 110 * 900 * dt; b.vx += dx / r * f; b.vy += dy / r * f; } }
+      if (r > 0 && r < 110){ const f = (110 - r) / 110 * 600 * dt; b.vx += dx / r * f; b.vy += dy / r * f; } }
     const k = Math.max(0, 1 - 2.2 * dt); b.vx *= k; b.vy *= k; b.ox += b.vx * dt; b.oy += b.vy * dt;
-    b.ox *= 1 - .4 * dt; b.oy *= 1 - .4 * dt;               // drift back to its lane once the mouse has gone
+    b.ox *= 1 - 1.1 * dt; b.oy *= 1 - 1.1 * dt;               // drift back to its lane once the mouse has gone
     datViTri(b, w);
     if (b.y + b.oy < b.dinh) vo(b.el); });
   bbRaf = requestAnimationFrame(troi); }
