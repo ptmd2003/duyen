@@ -106,7 +106,7 @@ I. Embeds and links lost in the WordPress import ✅
 - [ ] **Owner:** run the "Thoughts / bong bóng" part of `supabase.sql` in SQL Editor (until then: no bubbles, admin tab says so)
 - [X] Admin "Thoughts" tab, first and focused: one box, ⌘/Ctrl+Enter, draft kept on the device, "+ continue" threads, hide/show a whole thread, delete (two clicks), "make it a post?" over 80 words
 - [X] ~~Pond: one bubble per thread (newest 5)~~ → every thought is its own bubble; threads only exist in the admin
-- [X] Pond: 4 random thoughts (3 on phones) drift around open water, slip away from the mouse, now and then pop into a ripple and come back as another random one; no labels; still with reduced motion
+- [X] ~~Pond: 4 random thoughts drift around open water~~ → (2026-12-03) 10–22 bubbles (by screen size) rise from the bottom over the whole pond, sway, slip away from the mouse, pop at a random height into a ripple and rise again from below as another random thought (repeats once all are up); no labels; still with reduced motion
 - [X] Tap a bubble: paper slip with just that thought, like (`luot_thich` slug `bb-<id>`), comments (`loi_nhan` slug `bb-<id>`, friend + anonymous); `#bb-<id>` links open it
 - [ ] Edit a thought after posting (now: delete and write again)
 - [ ] Old `#bb-<id>` links to a former thread now open only its first thought (by design)

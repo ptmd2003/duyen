@@ -310,15 +310,15 @@ mark.hl.on{background-size:100% 100%}
 
 /* thoughts: bubbles drifting on the pond, each opens a paper slip with one thought, a like and comments */
 #bt-ao{position:absolute;inset:0;pointer-events:none}
-.bt-bong{position:absolute;width:calc(var(--d)*1px);height:calc(var(--d)*1px);margin:calc(var(--d)*-.5px) 0 0 calc(var(--d)*-.5px);padding:0;border:0;border-radius:50%;background:none;pointer-events:auto;cursor:pointer;animation:bt-len 3.2s cubic-bezier(.2,.7,.3,1) both}
+.bt-bong{position:absolute;left:0;top:0;width:calc(var(--d)*1px);height:calc(var(--d)*1px);margin:calc(var(--d)*-.5px) 0 0 calc(var(--d)*-.5px);padding:0;border:0;border-radius:50%;background:none;pointer-events:auto;cursor:pointer;will-change:transform;animation:bt-len .7s cubic-bezier(.3,1.6,.5,1) both}
 .bt-bong::before{content:"";position:absolute;inset:-12px;border-radius:50%}
 .bt-bong i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,0) 22%),radial-gradient(circle at 70% 78%,rgba(255,236,246,.55),rgba(255,255,255,0) 40%),radial-gradient(circle,rgba(255,255,255,.06) 52%,rgba(226,240,255,.5) 70%,rgba(206,190,246,.6) 86%,rgba(255,255,255,.85) 100%);box-shadow:0 4px 10px rgba(40,90,60,.18);animation:bt-lac calc(var(--t)*1s) ease-in-out infinite alternate;animation-delay:calc(var(--t)*-.4s)}
 .bt-bong:hover i,.bt-bong:focus-visible i{box-shadow:0 0 0 3px rgba(255,255,255,.5),0 6px 14px rgba(40,90,60,.25)}
 .bt-bong:focus-visible{outline:2px solid #3A5C33;outline-offset:6px}
-.bt-bong.vo{animation:bt-vo .34s ease-out forwards}
-@keyframes bt-len{from{opacity:0;transform:translateY(70px) scale(.4)}to{opacity:1;transform:none}}
+.bt-bong.vo{pointer-events:none;animation:bt-vo .34s ease-out forwards}
+@keyframes bt-len{from{opacity:0;scale:.15}to{opacity:1;scale:1}}
 @keyframes bt-lac{from{transform:translate(-3px,3px) scale(1,.97)}to{transform:translate(3px,-5px) scale(.97,1.02)}}
-@keyframes bt-vo{to{opacity:0;transform:scale(1.5)}}
+@keyframes bt-vo{50%{opacity:.9;scale:1.25}to{opacity:0;scale:1.6}}
 #bt-giay{position:fixed;inset:0;z-index:55;display:grid;place-items:center;padding:16px;background:rgba(20,35,18,.32)}
 #bt-giay[hidden]{display:none}
 .bt-to{position:relative;width:min(440px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:26px 24px 18px;background:#FFFDF2;box-shadow:0 22px 44px rgba(20,40,15,.42);transform:rotate(.5deg);color:#26301F;font-family:var(--f-ui);animation:bt-mo .38s cubic-bezier(.2,.8,.3,1)}
@@ -1695,7 +1695,7 @@ $("#bl-form").addEventListener("submit", async e => {
    bong_bong rows. On the site every thought is its own bubble (threads are only for Duyên in quan-tri.html). A few random
    thoughts drift around the pond, slip away from the mouse, and now and then pop and come back as another one. No labels.
    Catch one: it pops and a paper slip shows that thought, a like and the comments (slug "bb-<id>"). */
-let BB = [], bbOn = false, bbCho = null, bbMo = null, bbTam = 0, bbRaf = 0, bbT = 0, BAY = [], chuot = null;
+let BB = [], bbOn = false, bbCho = null, bbMo = null, bbRaf = 0, bbT = 0, BAY = [], chuot = null;
 const lucNao = t => { const s = (Date.now() - new Date(t)) / 1e3; if (!(s >= 0)) return ngayNgan(t);
   return s < 60 ? "vừa xong" : s < 3600 ? `${s / 60 | 0} phút trước` : s < 86400 ? `${s / 3600 | 0} giờ trước` : s < 172800 ? "hôm qua" : s < 6048e2 ? `${s / 86400 | 0} ngày trước` : ngayNgan(t); };
 const tenBB = slug => { const c = BB.find(x => "bb-" + x.id === slug), t = c ? c.noi_dung.replace(/\s+/g, " ") : ""; return t.length > 70 ? t.slice(0, 68) + "…" : t; };
@@ -1704,48 +1704,50 @@ async function taiBB(){
     if (error || !Array.isArray(data)) throw error; BB = data; bbOn = BB.length > 0;
   } catch(e){ BB = []; bbOn = false; }   // no bong_bong table yet (SQL not run): no bubbles
   $("#bt-ao").dataset.co = ""; veBong(); if (bbCho && document.body.dataset.scene === "nuoc") moBB(bbCho); }
-// where bubbles may drift (px inside #bt-ao): the open water away from the lily pads
-function vung(){ const ao = $("#bt-ao"), w = ao.clientWidth, h = ao.clientHeight;
-  return innerWidth < 760 ? {x0:w * .66, x1:w * .95, y0:h * .42, y1:h * .95} : {x0:w * .05, x1:w * .5, y0:h * .64, y1:h * .93}; }
-// a random thought that isn't floating right now
+// a random thought that isn't floating right now (repeats once every thought is already up)
 function ngauNhien(){ const dang = new Set(BAY.map(b => b.id)), ds = BB.filter(x => !dang.has(x.id)); return (ds.length ? ds : BB)[Math.random() * (ds.length || BB.length) | 0]; }
-function datBong(b, c, z, day){ b.id = c.id; b.el.dataset.bb = c.id; b.el.setAttribute("aria-label", `Một ý nghĩ của Duyên, ${lucNao(c.tao_luc)}`);
-  b.x = z.x0 + Math.random() * (z.x1 - z.x0); b.y = day ? z.y1 - Math.random() * (z.y1 - z.y0) * .25 : z.y0 + Math.random() * (z.y1 - z.y0);
-  b.g = Math.random() * Math.PI * 2; b.v = 14 + Math.random() * 22; b.vx = b.vy = 0; b.el.style.left = b.x + "px"; b.el.style.top = b.y + "px"; }
-function veBong(){ const ao = $("#bt-ao"), m = innerWidth < 760;
+// (re)launch a bubble as a random thought. duoi: it rises in from the bottom edge; otherwise it starts anywhere (first draw)
+function datBong(b, duoi, tre){ const ao = $("#bt-ao"), w = ao.clientWidth, h = ao.clientHeight, c = ngauNhien(), m = innerWidth < 760;
+  b.id = c.id; b.el.dataset.bb = c.id; b.el.setAttribute("aria-label", `Một ý nghĩ của Duyên, ${lucNao(c.tao_luc)}`);
+  const d = (m ? 16 : 18) + Math.random() * (m ? 16 : 22);
+  b.d = d; b.el.style.setProperty("--d", d.toFixed(0)); b.el.style.setProperty("--t", (2 + Math.random() * 2.5).toFixed(1));
+  b.x0 = w * (.04 + Math.random() * .92); b.y = duoi ? h * (.86 + Math.random() * .24) : h * (.2 + Math.random() * .85);
+  b.vu = 16 + d * .9 + Math.random() * 16;                 // px/s up; big ones rise a bit faster
+  b.dinh = h * (.1 + Math.random() * .42);                 // where it pops
+  b.pha = Math.random() * Math.PI * 2; b.tan = .5 + Math.random() * .9; b.bien = 5 + Math.random() * 16;
+  b.ox = b.oy = b.vx = b.vy = 0; b.vo = false; b.el.classList.remove("vo");
+  b.el.style.animation = "none"; void b.el.offsetWidth; b.el.style.animation = ""; b.el.style.animationDelay = (tre || 0).toFixed(2) + "s";
+  datViTri(b, w); }
+function datViTri(b, w){ b.x = Math.min(w - b.d / 2, Math.max(b.d / 2, b.x0 + Math.sin(b.pha) * b.bien + b.ox)); b.el.style.transform = `translate(${b.x.toFixed(1)}px,${(b.y + b.oy).toFixed(1)}px)`; }
+function veBong(){ const ao = $("#bt-ao");
   if (!bbOn){ ao.innerHTML = ""; ao.dataset.co = ""; BAY = []; return; }
-  const z = vung(), co = (m ? "m" : "d") + BB.length;
+  const w = ao.clientWidth, h = ao.clientHeight, n = Math.max(10, Math.min(22, Math.round(w * h / 58000))), co = n + ":" + BB.length;
   if (ao.dataset.co !== co){ BAY = [];
-    ao.innerHTML = Array.from({length: Math.min(BB.length, m ? 3 : 4)}, (_, i) => `<button type="button" class="bt-bong" style="--d:${(m ? 22 : 26) + (Math.random() * 9 | 0)};--t:${(2.6 + Math.random() * 2.4).toFixed(1)};animation-delay:${(i * .6).toFixed(1)}s"><i></i></button>`).join("");
-    $$(".bt-bong", ao).forEach(el => { const b = {el}; BAY.push(b); datBong(b, ngauNhien(), z); });
+    ao.innerHTML = `<button type="button" class="bt-bong"><i></i></button>`.repeat(n);
+    $$(".bt-bong", ao).forEach((el, i) => { const b = {el}; BAY.push(b); datBong(b, false, still ? 0 : i * .12); });
     ao.dataset.co = co; }
-  else BAY.forEach(b => { b.x = Math.min(z.x1, Math.max(z.x0, b.x)); b.y = Math.min(z.y1, Math.max(z.y0, b.y)); b.el.style.left = b.x + "px"; b.el.style.top = b.y + "px"; });
-  clearTimeout(bbTam); if (!still){ bbTam = setTimeout(voNgauNhien, 6000 + Math.random() * 5000); if (!bbRaf){ bbT = 0; bbRaf = requestAnimationFrame(troi); } } }
-// drift: each bubble wanders on its own heading, bounces off the edges of the water and flees a nearby mouse
+  else BAY.forEach(b => { b.x0 = Math.min(w, b.x0); datViTri(b, w); });
+  if (!still && !bbRaf){ bbT = 0; bbRaf = requestAnimationFrame(troi); } }
+// rise: each bubble floats up, swaying, slips away from a nearby mouse, and pops at its own height; then it comes back from below
 function troi(t){ bbRaf = 0; if (document.body.dataset.scene !== "nuoc" || !BAY.length) return;
-  const dt = bbT ? Math.min(.05, (t - bbT) / 1000) : 0, z = vung(); bbT = t;
+  const dt = bbT ? Math.min(.05, (t - bbT) / 1000) : 0, w = $("#bt-ao").clientWidth; bbT = t;
   if (!document.hidden && $("#bt-giay").hidden) BAY.forEach(b => { if (b.vo) return;
-    b.g += (Math.random() - .5) * 2.4 * dt;
-    b.vx += (Math.cos(b.g) * b.v - b.vx) * dt * .8; b.vy += (Math.sin(b.g) * b.v - b.vy) * dt * .8;
-    if (chuot){ const dx = b.x - chuot.x, dy = b.y - chuot.y, r = Math.hypot(dx, dy);
-      if (r > 0 && r < 120){ const f = (120 - r) / 120 * 1100 * dt; b.vx += dx / r * f; b.vy += dy / r * f; } }
-    const v = Math.hypot(b.vx, b.vy); if (v > 240){ b.vx *= 240 / v; b.vy *= 240 / v; }
-    b.x += b.vx * dt; b.y += b.vy * dt;
-    if (b.x < z.x0 || b.x > z.x1){ b.x = Math.min(z.x1, Math.max(z.x0, b.x)); b.vx = -b.vx; b.g = Math.atan2(b.vy, b.vx); }
-    if (b.y < z.y0 || b.y > z.y1){ b.y = Math.min(z.y1, Math.max(z.y0, b.y)); b.vy = -b.vy; b.g = Math.atan2(b.vy, b.vx); }
-    b.el.style.left = b.x + "px"; b.el.style.top = b.y + "px"; });
+    b.y -= b.vu * dt; b.pha += b.tan * dt;
+    if (chuot){ const dx = b.x - chuot.x, dy = b.y + b.oy - chuot.y, r = Math.hypot(dx, dy);
+      if (r > 0 && r < 110){ const f = (110 - r) / 110 * 900 * dt; b.vx += dx / r * f; b.vy += dy / r * f; } }
+    const k = Math.max(0, 1 - 2.2 * dt); b.vx *= k; b.vy *= k; b.ox += b.vx * dt; b.oy += b.vy * dt;
+    b.ox *= 1 - .4 * dt; b.oy *= 1 - .4 * dt;               // drift back to its lane once the mouse has gone
+    datViTri(b, w);
+    if (b.y + b.oy < b.dinh) vo(b.el); });
   bbRaf = requestAnimationFrame(troi); }
 $("#s-nuoc").addEventListener("pointermove", e => { if (e.pointerType !== "mouse"){ chuot = null; return; }
   const k = $("#bt-ao").getBoundingClientRect(); chuot = {x: e.clientX - k.left, y: e.clientY - k.top}; });
 $("#s-nuoc").addEventListener("pointerleave", () => { chuot = null; });
-// pop a bubble (ring on the water); it rises again from below somewhere else, as another random thought
+// pop a bubble (ring on the water); after a breath it rises again from the bottom as another random thought
 function vo(el){ const k = el.getBoundingClientRect(); water.ripple(k.left + k.width / 2, k.top + k.height / 2);
-  if (still) return; const b = BAY.find(x => x.el === el); el.classList.add("vo"); if (b) b.vo = true;
-  setTimeout(() => { el.classList.remove("vo"); if (b){ b.vo = false; datBong(b, ngauNhien(), vung(), true); }
-    el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; el.style.animationDelay = (.6 + Math.random()).toFixed(1) + "s"; }, 360); }
-function voNgauNhien(){ const ds = $$(".bt-bong");
-  if (ds.length && document.body.dataset.scene === "nuoc" && $("#bt-giay").hidden && !document.hidden) vo(ds[Math.random() * ds.length | 0]);
-  bbTam = setTimeout(voNgauNhien, 7000 + Math.random() * 7000); }
+  if (still) return; const b = BAY.find(x => x.el === el); if (!b || b.vo) return; b.vo = true;
+  el.style.animationDelay = "0s"; el.classList.add("vo");
+  setTimeout(() => { if (BAY.includes(b)) datBong(b, true, Math.random() * 1.5); }, 380); }
 function veThichBB(){ const b = $("#bt-thich"), s = b.dataset.thich, mine = MY_LIKES.has(s), n = LIKES[s] || 0; b.hidden = !likesOn;
   b.setAttribute("aria-pressed", mine); b.classList.toggle("da", mine); b.querySelector(".so-thich").textContent = n ? n : "";
   b.setAttribute("aria-label", (mine ? "Bỏ thích" : "Thích") + " ý nghĩ này" + (n ? `, ${n} lượt thích` : "")); }

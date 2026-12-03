@@ -49,7 +49,7 @@ Mọi bình luận đều nằm trong `quan-tri.html` → Mailbox, ghi rõ "comm
 - Mở `quan-tri.html`: ngăn **Thoughts** mở ra đầu tiên, con trỏ nằm sẵn trong ô viết. Gõ xong bấm "Let it float ○" (hoặc ⌘/Ctrl + Enter). Đang gõ dở mà tắt trang thì lần sau mở lại vẫn còn.
 - Viết tiếp một ý cũ: bấm "+ continue" dưới ý đó, rồi viết như thường. Các ý nối nhau thành một chuỗi.
 - Viết dài quá 80 chữ thì hiện "make it a post?": bấm vào là chữ chuyển sang ô viết bài.
-- Trên trang: mỗi chuỗi là một bong bóng trên mặt hồ (5 chuỗi mới nhất), không có chữ nào chỉ dẫn. Thỉnh thoảng một bong bóng vỡ thành gợn nước rồi nổi lên lại. Bấm vào thì mở tờ giấy có cả chuỗi, nút thích và bình luận.
+- Trên trang: mỗi ý là một bong bóng, không có chữ nào chỉ dẫn. Cả hồ có chừng 10–22 bong bóng (tuỳ màn hình) nổi từ dưới lên, lắc lư, tới một độ cao ngẫu nhiên thì vỡ thành gợn nước rồi nổi lên lại từ dưới, thành một ý khác. Bấm vào thì mở tờ giấy có ý đó, nút thích và bình luận.
 - Bình luận trên bong bóng là bình luận bình thường (bạn bè hiện liền, ẩn danh chờ duyệt), nằm trong Mailbox với chữ "on the thought …".
 - "Hide" ẩn cả chuỗi khỏi hồ, "Show again" cho hiện lại; "delete" xoá một ý (xoá ý đầu tiên là xoá cả chuỗi).
 - Link riêng cho một chuỗi: `…/duyen/#bb-<số>` (nút "View ↗").
@@ -78,6 +78,7 @@ Supabase → SQL Editor: chạy lại cả file `supabase.sql` (có thêm phần
 - Lời đề từ của một cuốn: thêm `de:"..."` vào cuốn đó trong `SKIN`.
 
 ## Nhật ký cập nhật
+- 2026-12-03: Bong bóng trên hồ giờ nổi thật: nhiều hơn hẳn (10–22 cái tuỳ màn hình, rải khắp hồ chứ không dồn một góc), mỗi cái nhú lên từ dưới, lắc lư bay lên rồi tới một độ cao ngẫu nhiên thì vỡ, xong lại nổi lên từ dưới thành một ý khác. Rê chuột gần thì bong bóng vẫn né.
 - 2026-12-01: Hộp thư giờ là một trang riêng (bấm "mailbox" trên thanh trên cùng, hoặc link `#thu`), không còn là cái hộp nhỏ bật lên nữa. Trên trang là một tờ thư kẻ dòng có tem, "Gửi Duyên," rồi viết bao nhiêu cũng được (tới 3000 chữ, bình luận vẫn 500). Gửi xong tờ thư gấp lại bay đi. Bạn bè đăng nhập thì thấy các thư mình đã gửi và lời Duyên hồi âm nằm ngay bên cạnh. Ô bình luận vẫn là hộp nhỏ như cũ.
 - 2026-12-01: Sửa lỗi tạo tài khoản/đăng nhập báo "email chưa đúng nè" dù email đúng (hay gặp trên iPhone, trong trình duyệt của Messenger): trang tự bỏ dấu cách và ký tự vô hình bàn phím lỡ chèn vào email, và dòng báo lỗi tự biến mất khi bạn gõ lại.
 - 2026-12-01: Hộp tài khoản bạn bè nói thẳng hơn: hai ngăn là "đăng nhập" và "tạo tài khoản", nút cũng ghi y vậy. Nút và ô nhập nhỏ lại cho vừa điện thoại. Khi Supabase hết lượt gửi thư xác nhận (thư miễn phí chỉ được khoảng 2 thư/giờ), trang báo rõ là thử lại sau chừng 1 tiếng thay vì "đông quá".

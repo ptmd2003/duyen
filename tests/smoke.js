@@ -229,12 +229,16 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
       window.__likes=[{slug:'bb-1',so:2}];window.__bl=[{id:7,slug:'bb-1',ten:'Mai',loi:'mình cũng vậy',tra_loi:null,tao_luc:'2026-11-29T12:00:00Z',cua_ban:false}];`;
     let c = await open(true, BB);
     await c.evaluate(() => { location.hash = '#nuoc'; }); await c.waitForTimeout(700);
-    const ao = await c.evaluate(() => { const bs = [...document.querySelectorAll('#bt-ao .bt-bong')]; return { n: bs.length, text: document.getElementById('bt-ao').innerText.trim(), lbl: bs.every(b => /ý nghĩ/.test(b.getAttribute('aria-label'))) }; });
-    check('thoughts: every thought is its own bubble, no visible text', ao.n === 4 && ao.text === '' && ao.lbl, ao);
-    const p1 = await c.evaluate(() => [...document.querySelectorAll('#bt-ao .bt-bong')].map(b => b.style.left + b.style.top).join());
-    await c.waitForTimeout(600);
-    check('thoughts: bubbles drift', p1 !== await c.evaluate(() => [...document.querySelectorAll('#bt-ao .bt-bong')].map(b => b.style.left + b.style.top).join()));
-    await c.evaluate(() => { BAY.forEach(b => { b.v = 0; b.vx = b.vy = 0; }); }); await c.waitForTimeout(100);
+    const ao = await c.evaluate(() => { const bs = [...document.querySelectorAll('#bt-ao .bt-bong')]; return { n: bs.length, ids: [...new Set(bs.map(b => b.dataset.bb))].sort().join(), text: document.getElementById('bt-ao').innerText.trim(), lbl: bs.every(b => /ý nghĩ/.test(b.getAttribute('aria-label'))) }; });
+    check('thoughts: a pond full of bubbles, every thought among them, no visible text', ao.n >= 10 && ao.ids === '1,2,3,4' && ao.text === '' && ao.lbl, ao);
+    const len = await c.evaluate(() => new Promise(ok => { const y0 = BAY.map(b => b.y); setTimeout(() => ok(BAY.filter((b, i) => !b.vo && b.y < y0[i] - 1).length), 1500); }));
+    check('thoughts: bubbles rise', len >= 3, len);
+    await c.evaluate(() => { const b = window.__b = BAY.find(x => !x.vo && x.y > x.dinh + 60); b.dinh = 1e6; });
+    const no = await c.waitForFunction(() => window.__b.vo && window.__b.el.classList.contains('vo'), null, { timeout: 4000 }).then(() => ({ vo: true }), () => ({ vo: false }));
+    await c.waitForFunction(() => !window.__b.vo, null, { timeout: 4000 }).catch(() => {});
+    const lai = await c.evaluate(() => { const b = window.__b, h = document.getElementById('bt-ao').clientHeight; return { vo: b.vo, duoi: b.y > h * .7 }; });
+    check('thoughts: a bubble pops at its height and comes back from the bottom', no.vo && !lai.vo && lai.duoi, [no, lai]);
+    await c.evaluate(() => { BAY.forEach(b => { b.vu = 0; b.dinh = -1e9; b.vx = b.vy = 0; }); }); await c.waitForTimeout(100);
     await c.evaluate(() => { const b = document.querySelector('.bt-bong[data-bb="1"]'); b.click(); }); await c.waitForSelector('#bt-giay:not([hidden])', { timeout: 3000 }).catch(() => {});
     const giay = await c.evaluate(() => ({ open: !document.getElementById('bt-giay').hidden, n: document.querySelectorAll('#bt-ds .bt-mot').length, esc: !document.querySelector('#bt-ds b') && /trời <b>mưa<\/b> quá/.test(document.getElementById('bt-ds').textContent),
       like: document.querySelector('#bt-thich .so-thich').textContent, bl: /mình cũng vậy/.test(document.getElementById('bt-bl').textContent), hash: location.hash }));
