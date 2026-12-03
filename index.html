@@ -3,6 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://jrhaxqrfnnfesspkjaqt.supabase.co" crossorigin>
+<script src="config.js"></script>
+<script>
+/* start fetching posts + reading log first thing, before fonts and the big <style> (an inline script waits for any stylesheet above it); the loader at the end of <body> waits for it.
+   Until the app runs the page shows only the water colour (html.cho), so nobody sees a half-built page. */
+(function(){ var c = window.DUYEN_SB || {}; if (!c.url || !c.key || !window.fetch || !window.AbortController) return;
+  var ctl = new AbortController(), h = {apikey: c.key, Authorization: "Bearer " + c.key};
+  var lay = function(q){ return fetch(c.url + "/rest/v1/" + q, {headers: h, signal: ctl.signal}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); };
+  document.documentElement.classList.add("cho");
+  window.LAY_SB = {ctl: ctl, p: Promise.all([lay("bai_viet?select=slug,tieu_de,ngay,muc,doan,cau_noi_bat,anh,anh_mo_ta&order=ngay.desc,tao_luc.desc"), lay("sach_doc?select=ten,tac_gia,dang_doc,nam,diem,doc_lai&order=thu_tu.asc,id.asc")])};
+})();
+</script>
 <title>duyên · hôm nay mình viết</title>
 <meta name="description" content="Nhật ký, ghi chú và sổ đọc sách của Duyên. Ghé đọc rồi để lại lời nhắn nha.">
 <meta name="theme-color" content="#3A5C33">
@@ -23,7 +35,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Mynerve&family=Lora:ital@0;1&family=Playfair+Display:ital@0;1&family=Josefin+Sans:wght@400;600&family=Quicksand:wght@500&family=Prata&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Spectral:ital@0;1&family=Shippori+Mincho:wght@500&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Mynerve&family=Lora:ital@0;1&family=Josefin+Sans:wght@400;600&family=Prata&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Spectral:ital@0;1&family=Shippori+Mincho:wght@500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Mynerve&family=Lora:ital@0;1&family=Josefin+Sans:wght@400;600&family=Prata&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Spectral:ital@0;1&family=Shippori+Mincho:wght@500&display=swap"></noscript>
 <style>
 /* layout: one screen, five surfaces (water, wall, paper, garden, window); one light falls on all of them */
 :root{
@@ -105,19 +118,7 @@ body[data-light="toi"] .chao::before{opacity:0}
 #s-ke-sach h1{position:absolute;left:clamp(18px,5vw,72px);top:clamp(96px,17vh,150px);max-width:min(520px,80vw)}
 .ke{position:absolute;left:0;right:0;bottom:0;height:17%;background:linear-gradient(180deg,#EEF2DF 0%,#C8D5B5 12%,#B9C9A5 100%);box-shadow:0 -10px 24px rgba(60,80,50,.18)}
 .nha{margin:18px 0 0;font-family:var(--f-display);font-size:clamp(22px,2.7vw,36px);line-height:1.15;letter-spacing:-.01em}
-#rem{position:fixed;inset:0;z-index:90;pointer-events:none}
 html.cho body > *{visibility:hidden}
-#rem .canh{position:absolute;top:0;bottom:0;width:calc(50% + 180px);overflow:hidden;will-change:transform,clip-path;background:rgba(214,234,208,.5);backdrop-filter:blur(16px) saturate(1.1);-webkit-backdrop-filter:blur(16px) saturate(1.1);transition:opacity 2.6s ease 1s}
-#rem .canh.t{left:0}#rem .canh.p{right:0}
-#rem.mo .canh{opacity:.2}
-#rem .day{rotate:var(--xoay,0deg)}
-#rem .day{position:absolute;top:-30px;width:2px;background:#4F7F45;transform-origin:top center;animation:du 6s ease-in-out infinite alternate}
-#rem .day i{position:absolute;left:-7px;width:15px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;transform-origin:top center}
-body.mo-dau .chao h1{animation:hien-chu 1.8s ease 2.3s both}
-body.mo-dau .chao .nha{animation:hien-chu 1.8s ease 3.5s both}
-body.mo-dau #hoa,body.mo-dau .top{animation:hien-mo 1.6s ease 4.4s both}
-@keyframes hien-chu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@keyframes hien-mo{from{opacity:0}to{opacity:1}}
 .gay-hang{position:absolute;left:50%;bottom:17%;transform:translateX(-36%);display:flex;align-items:flex-end;gap:calc(6px*var(--k,1))}
 @media (max-width:820px){.gay-hang{transform:translateX(-50%)}}
 .gay{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(30px*var(--k,1)) 6px calc(22px*var(--k,1));border-radius:3px;text-decoration:none;box-shadow:8px 0 14px rgba(40,60,35,.25);transition:transform .45s cubic-bezier(.2,.8,.2,1);cursor:pointer}
@@ -764,18 +765,6 @@ body.cuon[data-scene="ke-sach"] .top .brand{font-size:22px}
 .book[data-n="1"] .goc::after{display:none}
 body.lat-trang #giay{opacity:0;transition:opacity .12s}
 </style>
-<link rel="preconnect" href="https://jrhaxqrfnnfesspkjaqt.supabase.co" crossorigin>
-<script src="config.js"></script>
-<script>
-/* start fetching posts + reading log now, alongside fonts and scripts; the loader at the end of <body> waits for it.
-   Until the app runs the page shows only the water colour (html.cho), so nobody sees a half-built page before the curtain. */
-(function(){ var c = window.DUYEN_SB || {}; if (!c.url || !c.key || !window.fetch || !window.AbortController) return;
-  var ctl = new AbortController(), h = {apikey: c.key, Authorization: "Bearer " + c.key};
-  var lay = function(q){ return fetch(c.url + "/rest/v1/" + q, {headers: h, signal: ctl.signal}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); };
-  document.documentElement.classList.add("cho");
-  window.LAY_SB = {ctl: ctl, p: Promise.all([lay("bai_viet?select=slug,tieu_de,ngay,muc,doan,cau_noi_bat,anh,anh_mo_ta&order=ngay.desc,tao_luc.desc"), lay("sach_doc?select=ten,tac_gia,dang_doc,nam,diem,doc_lai&order=thu_tu.asc,id.asc")])};
-})();
-</script>
 </head>
 <body data-scene="nuoc" data-light="sang">
 
@@ -1094,8 +1083,6 @@ const SKIN = {
   "tieng-nhat":{ten:"Japanese", bg:"#D6C8DA,#E5D9E8 18%,#DDD0E1 82%,#CCBDD1", fg:"#5E4A66", pat:"", h:420},
   "ghi-chu":{ten:"Little Notes", bg:"#C5D3B8,#D6E1CB 18%,#CEDAC2 82%,#BCCBAE", fg:"#3F5238", pat:"repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0 7px,rgba(0,0,0,0) 7px 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 7px,rgba(0,0,0,0) 7px 14px)", h:400}
 };
-const FONT = {"nhat-ky":"'Playfair Display',Georgia,serif","nk-2021":"'Playfair Display',Georgia,serif","nk-2022":"Mynerve,var(--f-ui)","nk-2023":"'Josefin Sans',var(--f-ui)","nk-2024":"Lora,Georgia,serif","nk-2025":"'Cormorant Garamond',Georgia,serif","nk-2026":"Quicksand,var(--f-ui)",
-  "lon-len":"Lora,Georgia,serif","marketing":"'Josefin Sans',var(--f-ui)","doc-sach":"Prata,Georgia,serif","tieng-nhat":"Spectral,Georgia,serif","ghi-chu":"Mynerve,var(--f-ui)"};
 const BOOKS = (NAM_NK.length ? ["nhat-ky"] : []).concat(["lon-len","marketing","doc-sach","tieng-nhat","ghi-chu"].filter(k => POSTS.some(p => bookOf(p) === k)));
 /* "tat-ca": every post in one book, newest first (what a flower on the pond opens); the shelf books are the categories */
 const byYear = k => k === "tat-ca" ? POSTS.slice().sort((a,b) => a.d < b.d ? 1 : -1) : POSTS.filter(p => bookOf(p) === k).sort((a,b) => a.d < b.d ? -1 : 1);
@@ -1539,7 +1526,6 @@ function veTrangThu(){ if (!trangThu()) return; $("#s-thu [name=ht-la][value=ban
   const ban = htLaBan();
   $("#bl-tk").hidden = !ban || !!BAN; $("#ht-nut").hidden = ban && !BAN; $("#ht-o-an").hidden = ban; $("#ht-ban").hidden = !(ban && BAN);
   if (ban && BAN) $("#ht-ban").innerHTML = `ký tên <b>${esc(BAN.ten)}</b> · <a href="ban-be.html">sổ của bạn</a> · <button type="button" id="ht-thoat">đăng xuất</button>`;
-  $("#ht-ghi").textContent = ban && BAN ? "thư nằm lại bên cạnh, Duyên hồi âm là bạn đọc được" : "";
   $("#ht-cu").hidden = !(ban && BAN); if (ban && BAN){ if (THU) veThu(); else taiThu(); }
   veTk(); }
 function moHop(slug){ blSlug = slug; const p = POSTS.find(x => x.s === slug), y = /^bb-/.test(slug);
@@ -1828,43 +1814,6 @@ function route(){
 }
 $("#gay").addEventListener("click", e => { const g = e.target.closest(".gay"); if (g) g.classList.add("ra"); });
 (function(){
-  const h = (location.hash || "").slice(1); if (still || (h && h !== "nuoc")) return;
-  const rem = document.createElement("div"); rem.id = "rem"; rem.setAttribute("aria-hidden","true");
-  const r = rng(314), gr = ["#3F6B3A","#5E8E4E","#7FAE62","#4F7F45","#95C277","#2F5630"]; let html = "";
-  const M = 180, half = innerWidth / 2;
-  ["t","p"].forEach(side => { let d = "";
-    for (let k = 0; k < 19; k++){ const f = (k + .2 + r()*.6) / 15, x = (side === "t" ? f * half : M + (1 - f) * half) / (half + M) * 100, len = innerHeight * (.72 + r()*.4); let lv = "";
-      for (let y = 6 + r()*20; y < len; y += 20 + r()*12){ const sd = r() < .5 ? -1 : 1, lh = 34 + r()*34;
-        lv += `<i style="top:${y|0}px;height:${lh|0}px;background:${gr[(r()*6)|0]};transform:rotate(${(sd*(14 + r()*30))|0}deg);opacity:${(.78 + r()*.22).toFixed(2)}${r() < .22 ? ";filter:blur(2px)" : ""}"></i>`; }
-      d += `<div class="day" data-gan="${Math.min(1, f).toFixed(3)}" style="left:${x.toFixed(1)}%;height:${len|0}px;--a:${(-1.5 - r()*2).toFixed(1)}deg;--b:${(1.5 + r()*2.5).toFixed(1)}deg;animation-duration:${(4.5 + r()*4).toFixed(1)}s;animation-delay:-${(r()*5).toFixed(1)}s">${lv}</div>`; }
-    html += `<div class="canh ${side}">${d}</div>`; });
-  rem.innerHTML = html; document.body.appendChild(rem); document.body.classList.add("mo-dau");
-  /* open like silk: the seam is a moving wave (same shape as the garden's silk), the bottom trails the top,
-     and strands near the seam swing outward as the curtain parts */
-  const [L, R] = rem.querySelectorAll(".canh"), days = [...rem.querySelectorAll(".day")].map(el => ({el, g: +el.dataset.gan, s: el.parentNode === L ? -1 : 1}));
-  const wave = (y, t, k) => Math.sin(y*.006 + t*.5 + k)*20 + Math.sin(y*.017 - t*.8 + k*2)*8;
-  const ease = q => q < .5 ? 4*q*q*q : 1 - Math.pow(-2*q + 2, 3) / 2, T0 = performance.now(), OPEN = 1100, DUR = 3400;
-  (function tick(now){ if (!rem.isConnected) return;
-    const t = (now - T0) / 1000, q = Math.min(1, Math.max(0, (now - T0 - OPEN) / DUR)), e = ease(q), puff = Math.sin(Math.PI * q), H = innerHeight;
-    const amp = .45 + 1.3 * puff, lag = 110 * puff, shift = (half + M + 60) * e;
-    let pl = [], pr = [];
-    for (let y = -12; y <= H + 12; y += 24){ const yy = Math.max(0, Math.min(H, y)), trail = (yy / H) * lag;
-      const w = wave(yy, t, 0) * amp;
-      pl.push(`${(half + 3 + w + trail).toFixed(1)}px ${yy}px`);
-      pr.push(`${(M - 3 + w - trail).toFixed(1)}px ${yy}px`); }
-    L.style.clipPath = `polygon(0 0, ${pl.join(",")}, 0 100%)`;
-    R.style.clipPath = `polygon(${pr.join(",")}, 100% 100%, 100% 0)`;
-    L.style.transform = `translateX(${-shift}px)`; R.style.transform = `translateX(${shift}px)`;
-    const fade = 150 * puff, a = (1 - .85 * puff).toFixed(3);
-    L.style.webkitMaskImage = L.style.maskImage = `linear-gradient(to right,#000 ${(half - fade).toFixed(0)}px,rgba(0,0,0,${a}) ${(half + 70).toFixed(0)}px)`;
-    R.style.webkitMaskImage = R.style.maskImage = `linear-gradient(to right,rgba(0,0,0,${a}) ${(M - 70).toFixed(0)}px,#000 ${(M + fade).toFixed(0)}px)`;
-    days.forEach(d => d.el.style.setProperty("--xoay", (d.s * -1) * Math.pow(d.g, 2) * 16 * puff + "deg"));
-    requestAnimationFrame(tick); })(T0);
-  setTimeout(() => rem.classList.add("mo"), OPEN);
-  setTimeout(() => { rem.remove(); }, 5200);
-  setTimeout(() => document.body.classList.remove("mo-dau"), 7000);
-})();
-(function(){
   let ac = null, on = false, tm = 0; const N = [293.66,329.63,369.99,440,493.88,587.33,659.25,739.99];
   const note = (f, v) => { const t = ac.currentTime, g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + 3.4); g.connect(ac.destination);
     [["triangle",1,1],["sine",2,.3]].forEach(([ty, mul, lv]) => { const o = ac.createOscillator(), og = ac.createGain(); o.type = ty; o.frequency.value = f * mul; og.gain.value = lv; o.connect(og); og.connect(g); o.start(t); o.stop(t + 3.5); }); };
@@ -1903,7 +1852,9 @@ const thuEl = $("#s-thu");
 function keHint(){ const sc = document.body.dataset.scene, el = sc === "ke-sach" ? keEl : sc === "thu" ? thuEl : null;
   document.body.classList.toggle("cuon", !!el && el.scrollTop > 8); }
 keEl.addEventListener("scroll", keHint, {passive:true}); thuEl.addEventListener("scroll", keHint, {passive:true});
-placeFlowers(); shelfMaybe(); route();
+/* route() places the flowers / builds the shelf for the scene it opens; the shelf otherwise waits for an idle moment after the pond is up (startup is CPU-bound on phones) */
+route();
+setTimeout(() => (window.requestIdleCallback || (f => f()))(() => shelfMaybe(), {timeout:2000}), 1500);
 if (document.fonts) document.fonts.ready.then(() => { if (document.body.dataset.scene === "nuoc") placeFlowers(); });
 </script>
 <script>

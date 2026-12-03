@@ -156,4 +156,7 @@ I. Embeds and links lost in the WordPress import ✅
 - [ ] Split `index.html` into `style.css`, `app.js`, `data.js` (only if editing gets painful)
 - [ ] Diary search / tag filter, RSS feed
 - [ ] Per-post link previews (needs a static HTML page per post, since crawlers ignore `#bai-` hashes)
+- [x] Faster first load (2026-12-03): posts fetch starts first thing in `<head>` (it used to wait behind the Google Fonts CSS), fonts CSS no longer render-blocking, unused Playfair/Quicksand + dead `FONT` dropped, bookshelf built after the curtain instead of at startup, duplicate `placeFlowers()` removed. Phone 4G median: app ready 4.1s → 2.9s
+- [x] Intro curtain (`#rem`) and the `mo-dau` staggered fade-in removed (2026-12-03, Duyên's call): the pond shows as soon as the app runs
+- [ ] Startup is still CPU-bound on phones: the water canvas `size()`, `placeFlowers` layout
 - [ ] Lighthouse pass (performance, a11y), image sizes
