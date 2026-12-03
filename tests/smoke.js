@@ -234,25 +234,27 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
     const len = await c.evaluate(() => new Promise(ok => { BAY.forEach(b => { b.cho = 0; b.tuoi = 9; b.dinh = -1e9; }); const y0 = BAY.map(b => b.y);
       setTimeout(() => ok(BAY.filter((b, i) => !b.vo && b.y < y0[i] - 1).length), 1500); }));
     check('thoughts: bubbles float up', len >= 3, len);
-    await c.evaluate(() => { const b = window.__b = BAY.find(x => !x.vo), k = b.el.getBoundingClientRect(); window.__tam = [k.left + k.width / 2, k.top + k.height / 2]; b.vu = 0; b.bien = 0; b.dinh = 1e6; });
-    const no = await c.waitForFunction(() => window.__b.vo && window.__b.el.classList.contains('vo'), null, { timeout: 4000 }).then(() => ({ vo: true }), () => ({ vo: false }));
-    await c.waitForTimeout(200);
-    const lech = await c.evaluate(() => { const k = window.__b.el.getBoundingClientRect(); return Math.round(Math.hypot(k.left + k.width / 2 - window.__tam[0], k.top + k.height / 2 - window.__tam[1])); });
-    check('thoughts: a popping bubble stays where it is (no sliding off)', lech < 6, lech);
+    // stop the rise and sway first and let it settle (turning the sway off snaps it to its lane), then pop it. The pop animation is frozen mid-way
+    // and measured in-page, so a slow machine (few frames, or the relaunch 380ms later) can't hide or fake a slide
+    const pop = await c.evaluate(() => new Promise(ok => { const b = window.__b = BAY.find(x => !x.vo), tam = () => { const k = b.el.getBoundingClientRect(); return [k.left + k.width / 2, k.top + k.height / 2]; };
+      b.vu = 0; b.bien = 0; let t0 = null, n = 0;
+      const f = () => { n++;
+        if (n === 3){ t0 = tam(); b.dinh = 1e6; }
+        else if (n > 3 && b.vo && b.el.classList.contains('vo')){ const a = b.el.getAnimations().find(x => x.animationName === 'bt-vo');
+          if (!a) return ok({ vo: true, anim: false }); a.pause(); a.currentTime = 250; const [x, y] = tam(), sc = getComputedStyle(b.el).scale; a.play();
+          return ok({ vo: true, scale: sc, lech: Math.round(Math.hypot(x - t0[0], y - t0[1])) }); }
+        if (n > 240) return ok({ vo: false }); requestAnimationFrame(f); };
+      requestAnimationFrame(f); }));
+    const no = { vo: pop.vo };
+    check('thoughts: a popping bubble grows in place (no sliding off)', pop.vo && parseFloat(pop.scale) > 1.2 && pop.lech < 3, pop);
     await c.waitForFunction(() => !window.__b.vo, null, { timeout: 4000 }).catch(() => {});
     const lai = await c.evaluate(() => { const b = window.__b, h = document.getElementById('bt-ao').clientHeight; return { vo: b.vo, duoi: b.y > h * .7 }; });
     check('thoughts: a bubble pops at its height and another comes up from the bottom', no.vo && !lai.vo && lai.duoi, [no, lai]);
     await c.evaluate(() => { BAY.forEach(b => { b.vu = 0; b.dinh = -1e9; }); }); await c.waitForTimeout(100);
     await c.evaluate(() => { const b = document.querySelector('.bt-bong[data-bb="1"]'); b.click(); }); await c.waitForSelector('#bt-giay:not([hidden])', { timeout: 3000 }).catch(() => {});
     const giay = await c.evaluate(() => ({ open: !document.getElementById('bt-giay').hidden, n: document.querySelectorAll('#bt-ds .bt-mot').length, esc: !document.querySelector('#bt-ds b') && /trời <b>mưa<\/b> quá/.test(document.getElementById('bt-ds').textContent),
-      like: document.querySelector('#bt-thich .so-thich').textContent, bl: /mình cũng vậy/.test(document.getElementById('bt-bl').textContent), hash: location.hash }));
-    check('thoughts: tapping a bubble opens just that thought, escaped, with likes and comments', giay.open && giay.n === 1 && giay.esc && giay.like === '2' && giay.bl && giay.hash === '#bb-1', giay);
-    await c.click('#bt-thich'); await c.waitForTimeout(200);
-    check('thoughts: like uses the thought slug', JSON.stringify(await c.evaluate(() => window.__rpc)) === '[{"p_slug":"bb-1","p_cong":1}]' && (await c.textContent('#bt-thich .so-thich')) === '3');
-    await c.click('#bt-bl .bl-viet'); await c.waitForTimeout(200);
-    await c.fill('#bl-loi', 'trả lời ý nghĩ'); await c.click('#bl-form button[type=submit]'); await c.waitForTimeout(400);
-    check('thoughts: a reply is a comment on bb-<id>, shows right away in the slip', JSON.stringify((await c.evaluate(() => window.__ins))[0]) === JSON.stringify({ slug:'bb-1', ten:null, loi:'trả lời ý nghĩ', cong_khai:true, binh_luan:true })
-      && /trả lời ý nghĩ/.test(await c.textContent('#bt-bl')) && await c.isVisible('#bt-giay'), await c.evaluate(() => window.__ins));
+      like: !document.querySelector('#bt-giay .bt-thich, #bt-giay [aria-pressed]'), bl: !document.querySelector('#bt-giay .binh-luan, #bt-giay .bl-viet') && !/mình cũng vậy/.test(document.getElementById('bt-giay').textContent), hash: location.hash }));
+    check('thoughts: tapping a bubble opens just that thought, escaped, no likes or comments', giay.open && giay.n === 1 && giay.esc && giay.like && giay.bl && giay.hash === '#bb-1', giay);
     await c.keyboard.press('Escape'); await c.waitForTimeout(100);
     check('thoughts: Escape closes the slip and clears the link', await c.isHidden('#bt-giay') && (await c.evaluate(() => location.hash)) === '', await c.evaluate(() => location.hash));
     await c.context().close();

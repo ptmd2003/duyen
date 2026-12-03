@@ -78,6 +78,7 @@ Supabase → SQL Editor: chạy lại cả file `supabase.sql` (có thêm phần
 - Lời đề từ của một cuốn: thêm `de:"..."` vào cuốn đó trong `SKIN`.
 
 ## Nhật ký cập nhật
+- 2026-12-03: Bong bóng ý nghĩ giờ chỉ còn ý nghĩ thôi: bỏ chỗ bình luận và nút thích. Bình luận cũ trên ý nghĩ vẫn còn trong trang quản trị.
 - 2026-12-03: Sửa lỗi bong bóng bị trượt: lúc vỡ, bong bóng văng ra xa thay vì vỡ tại chỗ, còn cái mới thì trượt từ góc trên bên trái xuống chỗ của nó. Giờ vỡ là biến mất ngay tại chỗ, cái mới nhú lên đúng chỗ của nó.
 - 2026-12-03: Trang hộp thư bỏ câu "thư nằm lại bên cạnh, Duyên hồi âm là bạn đọc được" dưới khung viết thư.
 - 2026-12-03: Bỏ màn rèm lá lúc mở trang: vào là thấy hồ, lời chào và hoa liền, không phải đợi rèm mở với chữ hiện dần nữa (trước đây mất khoảng 4–5 giây).

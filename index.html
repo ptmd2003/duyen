@@ -330,14 +330,6 @@ mark.hl.on{background-size:100% 100%}
 .bt-mot:not(:last-child)::after{content:"";position:absolute;left:7.5px;top:21px;bottom:2px;width:1px;background:rgba(91,74,138,.35)}
 .bt-mot p{margin:0;font-family:var(--f-hand);font-size:19px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere}
 .bt-mot small{display:block;margin-top:2px;font-size:11px;letter-spacing:.06em;color:#7A8A6A}
-.bt-duoi{display:flex;align-items:center;gap:8px;margin:4px 0 2px;padding-top:6px;border-top:1px dashed rgba(76,90,65,.3)}
-.bt-thich{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px 0 4px;border:0;background:none;color:#4C5A41;font:inherit;font-size:14px;cursor:pointer}
-.bt-thich svg{fill:transparent;transition:fill .2s}
-.bt-thich.da{color:#C2566E}.bt-thich.da svg{fill:currentColor}
-.bt-thich.nay svg{animation:dap .45s ease}
-#bt-giay .binh-luan{margin-top:.6em;font-size:15px}
-#bt-giay .bl-mot p{margin:.25em 0 0;white-space:pre-line;overflow-wrap:anywhere}
-#bt-giay .bl-mot .bl-tl{margin-top:.4em;padding-left:.8em;border-left:2px solid #CFC6F2;color:#5B4A8A;font-size:.95em}
 @media (prefers-reduced-motion: reduce){.bt-bong,.bt-bong i,.bt-to{animation:none}}
 
 /* garden */
@@ -895,8 +887,6 @@ body.lat-trang #giay{opacity:0;transition:opacity .12s}
 <div id="bt-giay" role="dialog" aria-modal="true" aria-label="Ý nghĩ của Duyên" hidden><div class="bt-to">
   <button class="bl-dong" type="button" aria-label="Đóng">×</button>
   <ol class="bt-ds" id="bt-ds"></ol>
-  <div class="bt-duoi"><button class="bt-thich" id="bt-thich" type="button" aria-pressed="false" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.2-9.6C1.6 7.4 3.8 4 7.2 4c2 0 3.5 1.1 4.8 2.8C13.3 5.1 14.8 4 16.8 4c3.4 0 5.6 3.4 4.4 6.9-1.7 5-9.2 9.6-9.2 9.6z"/></svg><span class="so-thich"></span></button></div>
-  <section class="binh-luan" id="bt-bl" aria-label="Bình luận"></section>
 </div></div>
 
 <div id="bl-hop" role="dialog" aria-modal="true" aria-labelledby="bl-tieu" hidden><div class="bl-giay">
@@ -1468,7 +1458,7 @@ function blHTML(slug){ if (!blOn) return "";
     `<button type="button" class="bl-viet" data-bl-viet="${esc(slug)}">${list.length ? "viết thêm" : "viết bình luận"}</button>`;
 }
 // redraw every comment list in the open book and keep the reader on the same page (or move to `toi`)
-function veBL(toi){ const bt = $("#bt-bl"); if (bt.dataset.bl) bt.innerHTML = blHTML(bt.dataset.bl);
+function veBL(toi){
   const secs = $$(".binh-luan", flow); if (!secs.length) return;
   if (B.busy){ setTimeout(() => veBL(toi), 300); return; }
   const sach = document.body.dataset.scene === "sach", cur = sach && currentPost(), off = cur ? B.page - pageOf(cur.firstElementChild) : 0;
@@ -1528,10 +1518,10 @@ function veTrangThu(){ if (!trangThu()) return; $("#s-thu [name=ht-la][value=ban
   if (ban && BAN) $("#ht-ban").innerHTML = `ký tên <b>${esc(BAN.ten)}</b> · <a href="ban-be.html">sổ của bạn</a> · <button type="button" id="ht-thoat">đăng xuất</button>`;
   $("#ht-cu").hidden = !(ban && BAN); if (ban && BAN){ if (THU) veThu(); else taiThu(); }
   veTk(); }
-function moHop(slug){ blSlug = slug; const p = POSTS.find(x => x.s === slug), y = /^bb-/.test(slug);
+function moHop(slug){ blSlug = slug; const p = POSTS.find(x => x.s === slug);
   $("#bl-form").before($("#bl-tk"));
-  $("#bl-bai").textContent = p ? p.t : y ? tenBB(slug) : "";
-  $("#bl-loi").placeholder = y ? "bạn nghĩ sao…" : "bạn nghĩ gì về bài này…";
+  $("#bl-bai").textContent = p ? p.t : "";
+  $("#bl-loi").placeholder = "bạn nghĩ gì về bài này…";
   const la = BAN ? "ban" : (store.get("duyen-bl-la") === "ban" && SBF ? "ban" : "an");
   $(`#bl-hop [name=bl-la][value=${la}]`).checked = true; $("#bl-hop [name=bl-la][value=ban]").disabled = !SBF;
   $("#bl-msg").hidden = $("#bl-tk-msg").hidden = true; if (!$("#bl-ten").value) $("#bl-ten").value = store.get("duyen-ten") || "";
@@ -1611,7 +1601,7 @@ async function blBam(e){
   try { const {error} = await SBF.from("loi_nhan").delete().eq("id", id); if (error) throw error;
     for (const s in BL) BL[s] = BL[s].filter(c => c.id !== id); CUA_TOI.delete(id); veBL(); $("#bao").textContent = "Đã xoá bình luận"; }
   catch(err){ x.disabled = false; x.textContent = "chưa xoá được, thử lại nha"; } }
-flow.addEventListener("click", blBam); $("#bt-bl").addEventListener("click", blBam);
+flow.addEventListener("click", blBam);
 $("#bl-hop .bl-dong").onclick = dongHop;
 $("#bl-hop").addEventListener("click", async e => {
   if (e.target === e.currentTarget){ dongHop(); return; }
@@ -1680,11 +1670,10 @@ $("#bl-form").addEventListener("submit", async e => {
 /* ---------- thoughts: bubbles on the pond ----------
    bong_bong rows. On the site every thought is its own bubble (threads are only for Duyên in quan-tri.html). A few random
    thoughts drift around the pond, slip away from the mouse, and now and then pop and come back as another one. No labels.
-   Catch one: it pops and a paper slip shows that thought, a like and the comments (slug "bb-<id>"). */
+   Catch one: it pops and a paper slip shows just that thought (link "#bb-<id>"); no likes or comments, they are just passing thoughts. */
 let BB = [], bbOn = false, bbCho = null, bbMo = null, bbRaf = 0, bbT = 0, BAY = [];
 const lucNao = t => { const s = (Date.now() - new Date(t)) / 1e3; if (!(s >= 0)) return ngayNgan(t);
   return s < 60 ? "vừa xong" : s < 3600 ? `${s / 60 | 0} phút trước` : s < 86400 ? `${s / 3600 | 0} giờ trước` : s < 172800 ? "hôm qua" : s < 6048e2 ? `${s / 86400 | 0} ngày trước` : ngayNgan(t); };
-const tenBB = slug => { const c = BB.find(x => "bb-" + x.id === slug), t = c ? c.noi_dung.replace(/\s+/g, " ") : ""; return t.length > 70 ? t.slice(0, 68) + "…" : t; };
 async function taiBB(){
   try { const {data, error} = await SB.from("bong_bong").select("id,noi_dung,tao_luc").order("tao_luc", {ascending:false}).limit(1000);
     if (error || !Array.isArray(data)) throw error; BB = data; bbOn = BB.length > 0;
@@ -1732,22 +1721,17 @@ function troi(t){ bbRaf = 0; if (document.body.dataset.scene !== "nuoc" || !BAY.
 function vo(el){ if (still) return; const b = BAY.find(x => x.el === el); if (!b || b.vo) return; b.vo = true;
   el.style.animationDelay = "0s"; el.classList.add("vo");
   setTimeout(() => { if (BAY.includes(b)) datBong(b, true, Math.random() * 1.5); }, 380); }
-function veThichBB(){ const b = $("#bt-thich"), s = b.dataset.thich, mine = MY_LIKES.has(s), n = LIKES[s] || 0; b.hidden = !likesOn;
-  b.setAttribute("aria-pressed", mine); b.classList.toggle("da", mine); b.querySelector(".so-thich").textContent = n ? n : "";
-  b.setAttribute("aria-label", (mine ? "Bỏ thích" : "Thích") + " ý nghĩ này" + (n ? `, ${n} lượt thích` : "")); }
 function moBB(id){ const c = BB.find(x => x.id === id); bbCho = null; if (!c) return;
   bbMo = id; const slug = "bb-" + id;
   $("#bt-ds").innerHTML = `<li class="bt-mot"><p>${links(esc(c.noi_dung))}</p><small>${esc(lucNao(c.tao_luc))}</small></li>`;
-  $("#bt-thich").dataset.thich = slug; veThichBB(); $("#bt-bl").dataset.bl = slug; $("#bt-bl").innerHTML = blHTML(slug);
   $("#bt-giay").hidden = false; $("#bt-giay .bt-to").scrollTop = 0; history.replaceState(null, "", "#" + slug); $("#bt-giay .bl-dong").focus(); }
-function dongBB(im){ if ($("#bt-giay").hidden) return; $("#bt-giay").hidden = true; $("#bt-bl").dataset.bl = "";
+function dongBB(im){ if ($("#bt-giay").hidden) return; $("#bt-giay").hidden = true;
   if (im) return; if (/^#bb-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
   const b = $(`.bt-bong[data-bb="${bbMo}"]`) || $(".bt-bong"); if (b) b.focus({preventScroll:true}); }
 $("#bt-ao").addEventListener("pointerdown", e => { if (e.target.closest(".bt-bong")) e.stopPropagation(); });   // tapping a bubble doesn't ripple the water
 $("#bt-ao").addEventListener("click", e => { const b = e.target.closest(".bt-bong"); if (!b) return; const id = +b.dataset.bb; vo(b); setTimeout(() => moBB(id), still ? 0 : 220); });
 $("#bt-giay .bl-dong").onclick = () => dongBB();
 $("#bt-giay").addEventListener("click", e => { if (e.target === e.currentTarget) dongBB(); });
-$("#bt-thich").addEventListener("click", () => bamThich($("#bt-thich").dataset.thich, $("#bt-thich"), veThichBB));
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#bl-hop").hidden) dongBB(); });
 addEventListener("resize", () => { if (document.body.dataset.scene === "nuoc") veBong(); });
 

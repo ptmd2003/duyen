@@ -107,7 +107,7 @@ I. Embeds and links lost in the WordPress import ✅
 - [X] Admin "Thoughts" tab, first and focused: one box, ⌘/Ctrl+Enter, draft kept on the device, "+ continue" threads, hide/show a whole thread, delete (two clicks), "make it a post?" over 80 words
 - [X] ~~Pond: one bubble per thread (newest 5)~~ → every thought is its own bubble; threads only exist in the admin
 - [X] ~~Pond: 4 random thoughts drift around open water~~ → (2026-12-03, after a few tries: surfacing in place, 70% transparent) 10–22 bubbles (by screen size) pop in near the bottom, float up with a gentle sway, pop at a random height, another rises from below as another random thought (repeats once all are up); full opacity; no mouse dodging and no water ripples (pops used to take the shader's 8 ripple slots from the mouse wake); no labels; still with reduced motion
-- [X] Tap a bubble: paper slip with just that thought, like (`luot_thich` slug `bb-<id>`), comments (`loi_nhan` slug `bb-<id>`, friend + anonymous); `#bb-<id>` links open it
+- [X] Tap a bubble: paper slip with just that thought; `#bb-<id>` links open it. ~~Likes and comments on thoughts~~ removed 2026-12-03 (just random thoughts; old `bb-` rows stay in `luot_thich`/`loi_nhan`)
 - [ ] Edit a thought after posting (now: delete and write again)
 - [ ] Old `#bb-<id>` links to a former thread now open only its first thought (by design)
 
