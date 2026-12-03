@@ -78,6 +78,7 @@ Supabase → SQL Editor: chạy lại cả file `supabase.sql` (có thêm phần
 - Lời đề từ của một cuốn: thêm `de:"..."` vào cuốn đó trong `SKIN`.
 
 ## Nhật ký cập nhật
+- 2026-12-03: Sửa lỗi bong bóng bị trượt: lúc vỡ, bong bóng văng ra xa thay vì vỡ tại chỗ, còn cái mới thì trượt từ góc trên bên trái xuống chỗ của nó. Giờ vỡ là biến mất ngay tại chỗ, cái mới nhú lên đúng chỗ của nó.
 - 2026-12-03: Bong bóng rõ lại như cũ (không mờ nữa) và lại nổi từ dưới lên trên, lắc lư rồi vỡ. Giờ không còn giành gợn nước với chuột nên nhìn êm hơn.
 - 2026-12-03: Bong bóng không còn đụng tới mặt nước: trước đây mỗi lần bong bóng vỡ lại tạo một gợn nước, chiếm chỗ của vệt gợn chạy theo chuột nên vệt đó cứ bị cắt ngang, nhìn rất lạ. Giờ mặt nước chỉ gợn theo chuột, bong bóng vỡ riêng của nó.
 - 2026-12-03: Bong bóng trong hơn (mờ 70%) và chỉ trôi thật chậm theo nước: bỏ chuyện né chuột và né lá sen/lời chào (mấy cái này làm bong bóng bị giật đi).

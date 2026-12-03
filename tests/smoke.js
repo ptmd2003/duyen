@@ -234,8 +234,11 @@ let failed = 0; const check = (name, ok, got) => { console.log(`${ok ? 'ok  ' : 
     const len = await c.evaluate(() => new Promise(ok => { BAY.forEach(b => { b.cho = 0; b.tuoi = 9; b.dinh = -1e9; }); const y0 = BAY.map(b => b.y);
       setTimeout(() => ok(BAY.filter((b, i) => !b.vo && b.y < y0[i] - 1).length), 1500); }));
     check('thoughts: bubbles float up', len >= 3, len);
-    await c.evaluate(() => { const b = window.__b = BAY.find(x => !x.vo); b.dinh = 1e6; });
+    await c.evaluate(() => { const b = window.__b = BAY.find(x => !x.vo), k = b.el.getBoundingClientRect(); window.__tam = [k.left + k.width / 2, k.top + k.height / 2]; b.vu = 0; b.bien = 0; b.dinh = 1e6; });
     const no = await c.waitForFunction(() => window.__b.vo && window.__b.el.classList.contains('vo'), null, { timeout: 4000 }).then(() => ({ vo: true }), () => ({ vo: false }));
+    await c.waitForTimeout(200);
+    const lech = await c.evaluate(() => { const k = window.__b.el.getBoundingClientRect(); return Math.round(Math.hypot(k.left + k.width / 2 - window.__tam[0], k.top + k.height / 2 - window.__tam[1])); });
+    check('thoughts: a popping bubble stays where it is (no sliding off)', lech < 6, lech);
     await c.waitForFunction(() => !window.__b.vo, null, { timeout: 4000 }).catch(() => {});
     const lai = await c.evaluate(() => { const b = window.__b, h = document.getElementById('bt-ao').clientHeight; return { vo: b.vo, duoi: b.y > h * .7 }; });
     check('thoughts: a bubble pops at its height and another comes up from the bottom', no.vo && !lai.vo && lai.duoi, [no, lai]);
