@@ -1742,9 +1742,9 @@ function troi(t){ bbRaf = 0; if (document.body.dataset.scene !== "nuoc" || !BAY.
     datViTri(b);
     if (b.tuoi > b.song || b.x < 0 || b.x > w || b.y < h * .08 || b.y > h) vo(b.el); });
   bbRaf = requestAnimationFrame(troi); }
-// pop a bubble (ring on the water); after a breath another one surfaces somewhere else as another random thought
-function vo(el){ const k = el.getBoundingClientRect(); water.ripple(k.left + k.width / 2, k.top + k.height / 2);
-  if (still) return; const b = BAY.find(x => x.el === el); if (!b || b.vo) return; b.vo = true;
+// pop a bubble; after a breath another one surfaces somewhere else as another random thought.
+// Bubbles leave the water alone: the water only has 8 ripple slots, and pops used to steal them from the mouse's wake
+function vo(el){ if (still) return; const b = BAY.find(x => x.el === el); if (!b || b.vo) return; b.vo = true;
   el.style.animationDelay = "0s"; el.classList.add("vo");
   setTimeout(() => { if (BAY.includes(b)) datBong(b, .4 + Math.random() * 2.2); }, 380); }
 function veThichBB(){ const b = $("#bt-thich"), s = b.dataset.thich, mine = MY_LIKES.has(s), n = LIKES[s] || 0; b.hidden = !likesOn;
@@ -1758,6 +1758,7 @@ function moBB(id){ const c = BB.find(x => x.id === id); bbCho = null; if (!c) re
 function dongBB(im){ if ($("#bt-giay").hidden) return; $("#bt-giay").hidden = true; $("#bt-bl").dataset.bl = "";
   if (im) return; if (/^#bb-/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
   const b = $(`.bt-bong[data-bb="${bbMo}"]`) || $(".bt-bong"); if (b) b.focus({preventScroll:true}); }
+$("#bt-ao").addEventListener("pointerdown", e => { if (e.target.closest(".bt-bong")) e.stopPropagation(); });   // tapping a bubble doesn't ripple the water
 $("#bt-ao").addEventListener("click", e => { const b = e.target.closest(".bt-bong"); if (!b) return; const id = +b.dataset.bb; vo(b); setTimeout(() => moBB(id), still ? 0 : 220); });
 $("#bt-giay .bl-dong").onclick = () => dongBB();
 $("#bt-giay").addEventListener("click", e => { if (e.target === e.currentTarget) dongBB(); });

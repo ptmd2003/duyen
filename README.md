@@ -49,7 +49,7 @@ Mọi bình luận đều nằm trong `quan-tri.html` → Mailbox, ghi rõ "comm
 - Mở `quan-tri.html`: ngăn **Thoughts** mở ra đầu tiên, con trỏ nằm sẵn trong ô viết. Gõ xong bấm "Let it float ○" (hoặc ⌘/Ctrl + Enter). Đang gõ dở mà tắt trang thì lần sau mở lại vẫn còn.
 - Viết tiếp một ý cũ: bấm "+ continue" dưới ý đó, rồi viết như thường. Các ý nối nhau thành một chuỗi.
 - Viết dài quá 80 chữ thì hiện "make it a post?": bấm vào là chữ chuyển sang ô viết bài.
-- Trên trang: mỗi ý là một bong bóng, không có chữ nào chỉ dẫn. Cả hồ có chừng 10–22 bong bóng (tuỳ màn hình), trong veo (mờ 70%), hay nổi lên từng cụm nhỏ, trôi thật chậm theo nước, một lúc thì vỡ thành gợn nước rồi chỗ khác lại nổi lên một bong bóng mới, thành một ý khác. Bấm vào thì mở tờ giấy có ý đó, nút thích và bình luận.
+- Trên trang: mỗi ý là một bong bóng, không có chữ nào chỉ dẫn. Cả hồ có chừng 10–22 bong bóng (tuỳ màn hình), trong veo (mờ 70%), hay nổi lên từng cụm nhỏ, trôi thật chậm theo nước, một lúc thì vỡ (bong bóng không làm gợn nước, mặt nước chỉ gợn theo chuột) rồi chỗ khác lại nổi lên một bong bóng mới, thành một ý khác. Bấm vào thì mở tờ giấy có ý đó, nút thích và bình luận.
 - Bình luận trên bong bóng là bình luận bình thường (bạn bè hiện liền, ẩn danh chờ duyệt), nằm trong Mailbox với chữ "on the thought …".
 - "Hide" ẩn cả chuỗi khỏi hồ, "Show again" cho hiện lại; "delete" xoá một ý (xoá ý đầu tiên là xoá cả chuỗi).
 - Link riêng cho một chuỗi: `…/duyen/#bb-<số>` (nút "View ↗").
@@ -78,6 +78,7 @@ Supabase → SQL Editor: chạy lại cả file `supabase.sql` (có thêm phần
 - Lời đề từ của một cuốn: thêm `de:"..."` vào cuốn đó trong `SKIN`.
 
 ## Nhật ký cập nhật
+- 2026-12-03: Bong bóng không còn đụng tới mặt nước: trước đây mỗi lần bong bóng vỡ lại tạo một gợn nước, chiếm chỗ của vệt gợn chạy theo chuột nên vệt đó cứ bị cắt ngang, nhìn rất lạ. Giờ mặt nước chỉ gợn theo chuột, bong bóng vỡ riêng của nó.
 - 2026-12-03: Bong bóng trong hơn (mờ 70%) và chỉ trôi thật chậm theo nước: bỏ chuyện né chuột và né lá sen/lời chào (mấy cái này làm bong bóng bị giật đi).
 - 2026-12-03: Bong bóng không còn trượt từ dưới lên trên nữa (nhìn từ trên xuống mặt hồ thì trông như bị kéo đi). Giờ bong bóng nổi lên ngay trên mặt nước, hay đi thành cụm nhỏ, lắc lư trôi chầm chậm, một lúc thì vỡ, rồi chỗ khác lại nổi lên cái mới. Không nổi đè lên lá sen hay lời chào.
 - 2026-12-03: Bong bóng bay mượt hơn: không còn vỡ lốp bốp ngay lúc mở trang, cái mới nhú lên đúng từ dưới đáy, bay lên chậm rồi nhanh dần chứ không đều đều như máy, hết nhún lên nhún xuống, và chuột đẩy nhẹ hơn.
